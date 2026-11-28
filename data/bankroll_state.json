@@ -42,8 +42,8 @@
       "risk_status": "DRAWDOWN_THROTTLED",
       "model_projected_spread": 0.3,
       "edge_points": 5.2,
-      "cover_prob_pct": 55.5,
-      "ev_pct": 6.02,
+      "cover_prob_pct": 56.6,
+      "ev_pct": 8.04,
       "se_pred": 14.94,
       "se_mean": 0.55,
       "pi_80": [
@@ -51,8 +51,8 @@
         18.9
       ],
       "triggered_rule_id": "NONE",
-      "gemini_confidence": 72,
-      "gemini_reasoning": "Calibrated Student-t cover probability of 55.5% (+6.02% shrunk EV vs 52.4% breakeven, SE_pred=14.94) passes injury & fatigue audit for Washington Wizards.",
+      "gemini_confidence": 75,
+      "gemini_reasoning": "Calibrated Student-t cover probability of 56.6% (+8.04% shrunk EV vs 52.4% breakeven, SE_pred=14.94) passes injury & fatigue audit for Washington Wizards.",
       "status": "PENDING"
     },
     {
@@ -3269,5 +3269,5 @@
       "note": "Day Settlement: 8 bets (2W-6L, $-147.28)"
     }
   ],
-  "last_updated": "2026-11-28T20:52:43.088431+00:00"
+  "last_updated": "2026-11-28T21:31:13.864283+00:00"
 }
