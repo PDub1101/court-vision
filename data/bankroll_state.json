@@ -1,60 +1,31 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 945.34,
-    "available_cash": 928.04,
-    "in_play_equity": 17.3,
-    "total_profit_loss": -54.66,
-    "roi_percent": -5.47,
+    "current_balance": 946.08,
+    "available_cash": 946.08,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -53.92,
+    "roi_percent": -5.39,
     "currency": "USD"
   },
   "metrics": {
-    "total_bets": 66,
-    "wins": 34,
-    "losses": 32,
+    "total_bets": 68,
+    "wins": 35,
+    "losses": 33,
     "pushes": 0,
     "win_rate_percent": 51.5,
-    "current_streak": "L2",
+    "current_streak": "W1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -24.42,
-    "average_edge_points": 7.03,
-    "clv_beat_rate_percent": 20.0,
-    "current_drawdown_percent": 24.42,
-    "in_play_exposure_percent": 1.83,
-    "average_clv_points": -2.0
+    "average_edge_points": 6.98,
+    "clv_beat_rate_percent": 16.7,
+    "current_drawdown_percent": 24.36,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -1.7
   },
-  "active_bets": [
-    {
-      "bet_id": "bet_20261128_205212_was",
-      "game_id": "espn_nba_401910046",
-      "date_placed": "2026-11-28 20:52:12",
-      "matchup": "Orlando Magic @ Washington Wizards",
-      "selection": "Washington Wizards",
-      "line": 5.5,
-      "odds": -110,
-      "sportsbook": "Draft Kings",
-      "stake": 7.85,
-      "units": 0.83,
-      "potential_profit": 7.14,
-      "quarter_kelly_pct": 1.66,
-      "bet_bankroll_pct": 0.83,
-      "risk_status": "DRAWDOWN_THROTTLED",
-      "model_projected_spread": 0.3,
-      "edge_points": 5.2,
-      "cover_prob_pct": 56.6,
-      "ev_pct": 8.04,
-      "se_pred": 14.94,
-      "se_mean": 0.55,
-      "pi_80": [
-        -19.4,
-        18.9
-      ],
-      "triggered_rule_id": "NONE",
-      "gemini_confidence": 75,
-      "gemini_reasoning": "Calibrated Student-t cover probability of 56.6% (+8.04% shrunk EV vs 52.4% breakeven, SE_pred=14.94) passes injury & fatigue audit for Washington Wizards.",
-      "status": "PENDING"
-    },
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261128_205222_chi",
       "game_id": "espn_nba_401910048",
@@ -83,10 +54,58 @@
       "triggered_rule_id": "NONE",
       "gemini_confidence": 74,
       "gemini_reasoning": "Calibrated Student-t cover probability of 56.4% (+7.62% shrunk EV vs 52.4% breakeven, SE_pred=14.96) passes injury & fatigue audit for Chicago Bulls.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 1.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "DraftKings",
+      "result": "WON",
+      "final_score": "Indiana Pacers 107 - Chicago Bulls 108",
+      "cover_margin": 2.5,
+      "net_pnl": 8.59,
+      "bankroll_after": 946.08,
+      "settled_at": "2026-11-29 03:42:21"
+    },
+    {
+      "bet_id": "bet_20261128_205212_was",
+      "game_id": "espn_nba_401910046",
+      "date_placed": "2026-11-28 20:52:12",
+      "matchup": "Orlando Magic @ Washington Wizards",
+      "selection": "Washington Wizards",
+      "line": 5.5,
+      "odds": -110,
+      "sportsbook": "Draft Kings",
+      "stake": 7.85,
+      "units": 0.83,
+      "potential_profit": 7.14,
+      "quarter_kelly_pct": 1.66,
+      "bet_bankroll_pct": 0.83,
+      "risk_status": "DRAWDOWN_THROTTLED",
+      "model_projected_spread": 0.3,
+      "edge_points": 5.2,
+      "cover_prob_pct": 56.6,
+      "ev_pct": 8.04,
+      "se_pred": 14.94,
+      "se_mean": 0.55,
+      "pi_80": [
+        -19.4,
+        18.9
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 75,
+      "gemini_reasoning": "Calibrated Student-t cover probability of 56.6% (+8.04% shrunk EV vs 52.4% breakeven, SE_pred=14.94) passes injury & fatigue audit for Washington Wizards.",
+      "status": "SETTLED",
+      "closing_line": 6.5,
+      "clv_points": -1.0,
+      "beat_clv": false,
+      "closing_provider": "DraftKings",
+      "result": "LOST",
+      "final_score": "Orlando Magic 116 - Washington Wizards 91",
+      "cover_margin": -19.5,
+      "net_pnl": -7.85,
+      "bankroll_after": 937.49,
+      "settled_at": "2026-11-29 03:42:21"
+    },
     {
       "bet_id": "bet_20261126_164805_gol",
       "game_id": "espn_nba_401909336",
@@ -3267,7 +3286,41 @@
         }
       ],
       "note": "Day Settlement: 8 bets (2W-6L, $-147.28)"
+    },
+    {
+      "date": "2026-11-29",
+      "balance": 946.08,
+      "pnl": 0.74,
+      "bets": [
+        {
+          "bet_id": "bet_20261128_205212_was",
+          "matchup": "Orlando Magic @ Washington Wizards",
+          "selection": "Washington Wizards",
+          "line": 5.5,
+          "odds": -110,
+          "stake": 7.85,
+          "units": 0.83,
+          "result": "LOST",
+          "net_pnl": -7.85,
+          "final_score": "Orlando Magic 116 - Washington Wizards 91",
+          "sportsbook": "Draft Kings"
+        },
+        {
+          "bet_id": "bet_20261128_205222_chi",
+          "matchup": "Indiana Pacers @ Chicago Bulls",
+          "selection": "Chicago Bulls",
+          "line": 1.5,
+          "odds": -110,
+          "stake": 9.45,
+          "units": 1.0,
+          "result": "WON",
+          "net_pnl": 8.59,
+          "final_score": "Indiana Pacers 107 - Chicago Bulls 108",
+          "sportsbook": "Draft Kings"
+        }
+      ],
+      "note": "Day Settlement: 2 bets (1W-1L, +$0.74)"
     }
   ],
-  "last_updated": "2026-11-28T21:31:13.864283+00:00"
+  "last_updated": "2026-11-29T03:42:26.924805+00:00"
 }

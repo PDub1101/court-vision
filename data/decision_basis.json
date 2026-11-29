@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": 41.7,
-    "mad": 11.98,
-    "tracking_signal": 3.48,
+    "cfe": 13.5,
+    "mad": 12.04,
+    "tracking_signal": 1.12,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.95,
-    "interval_coverage_50_pct": 36.9,
-    "interval_coverage_80_pct": 60.0,
-    "interval_coverage_95_pct": 83.1,
+    "out_of_sample_rmse": 15.04,
+    "interval_coverage_50_pct": 37.3,
+    "interval_coverage_80_pct": 59.7,
+    "interval_coverage_95_pct": 83.6,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -962,6 +962,32 @@
         "captured_50": false,
         "captured_80": false,
         "captured_95": false
+      },
+      {
+        "date": "2026-11-29",
+        "matchup": "Orlando Magic @ Washington Wizards",
+        "predicted_home_margin": -0.3,
+        "observed_home_margin": -25,
+        "residual_e": -24.7,
+        "studentized_r": -1.65,
+        "se_pred": 14.94,
+        "se_mean": 0.55,
+        "captured_50": false,
+        "captured_80": false,
+        "captured_95": true
+      },
+      {
+        "date": "2026-11-29",
+        "matchup": "Indiana Pacers @ Chicago Bulls",
+        "predicted_home_margin": 4.5,
+        "observed_home_margin": 1,
+        "residual_e": -3.5,
+        "studentized_r": -0.23,
+        "se_pred": 14.96,
+        "se_mean": 0.91,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -997,5 +1023,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-11-28T13:30:04Z"
+  "last_updated": "2026-11-29T03:42:21Z"
 }
