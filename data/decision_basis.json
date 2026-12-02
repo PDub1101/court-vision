@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": 13.5,
-    "mad": 12.04,
-    "tracking_signal": 1.12,
+    "cfe": 22.7,
+    "mad": 12.0,
+    "tracking_signal": 1.89,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 15.04,
-    "interval_coverage_50_pct": 37.3,
-    "interval_coverage_80_pct": 59.7,
-    "interval_coverage_95_pct": 83.6,
+    "out_of_sample_rmse": 14.97,
+    "interval_coverage_50_pct": 38.2,
+    "interval_coverage_80_pct": 60.3,
+    "interval_coverage_95_pct": 83.8,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -988,6 +988,19 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-02",
+        "matchup": "New York Knicks @ Chicago Bulls",
+        "predicted_home_margin": -3.2,
+        "observed_home_margin": 6,
+        "residual_e": 9.2,
+        "studentized_r": 0.61,
+        "se_pred": 14.96,
+        "se_mean": 0.88,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1023,5 +1036,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-11-29T03:42:21Z"
+  "last_updated": "2026-12-02T11:44:43Z"
 }

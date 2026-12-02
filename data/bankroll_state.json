@@ -1,30 +1,31 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 946.08,
-    "available_cash": 938.09,
-    "in_play_equity": 7.99,
-    "total_profit_loss": -53.92,
-    "roi_percent": -5.39,
+    "current_balance": 953.34,
+    "available_cash": 953.34,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -46.66,
+    "roi_percent": -4.67,
     "currency": "USD"
   },
   "metrics": {
-    "total_bets": 68,
-    "wins": 35,
+    "total_bets": 69,
+    "wins": 36,
     "losses": 33,
     "pushes": 0,
-    "win_rate_percent": 51.5,
-    "current_streak": "W1",
+    "win_rate_percent": 52.2,
+    "current_streak": "W2",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -24.42,
-    "average_edge_points": 6.98,
+    "average_edge_points": 6.96,
     "clv_beat_rate_percent": 16.7,
-    "current_drawdown_percent": 24.36,
-    "in_play_exposure_percent": 0.84,
-    "average_clv_points": -1.7
+    "current_drawdown_percent": 23.78,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -1.55
   },
-  "active_bets": [
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261201_220640_chi",
       "game_id": "espn_nba_401910071",
@@ -53,10 +54,18 @@
       "triggered_rule_id": "NONE",
       "gemini_confidence": 72,
       "gemini_reasoning": "Calibrated Student-t cover probability of 55.6% (+6.16% shrunk EV vs 52.4% breakeven, SE_pred=14.96) passes injury & fatigue audit for Chicago Bulls.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 8.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "DraftKings",
+      "result": "WON",
+      "final_score": "New York Knicks 117 - Chicago Bulls 123",
+      "cover_margin": 14.5,
+      "net_pnl": 7.26,
+      "bankroll_after": 953.34,
+      "settled_at": "2026-12-02 11:44:43"
+    },
     {
       "bet_id": "bet_20261128_205222_chi",
       "game_id": "espn_nba_401910048",
@@ -3351,7 +3360,28 @@
         }
       ],
       "note": "Day Settlement: 2 bets (1W-1L, +$0.74)"
+    },
+    {
+      "date": "2026-12-02",
+      "balance": 953.34,
+      "pnl": 7.26,
+      "bets": [
+        {
+          "bet_id": "bet_20261201_220640_chi",
+          "matchup": "New York Knicks @ Chicago Bulls",
+          "selection": "Chicago Bulls",
+          "line": 8.5,
+          "odds": -110,
+          "stake": 7.99,
+          "units": 0.84,
+          "result": "WON",
+          "net_pnl": 7.26,
+          "final_score": "New York Knicks 117 - Chicago Bulls 123",
+          "sportsbook": "DraftKings"
+        }
+      ],
+      "note": "WON: Chicago Bulls (New York Knicks 117 - Chicago Bulls 123)"
     }
   ],
-  "last_updated": "2026-12-01T22:06:40.685646+00:00"
+  "last_updated": "2026-12-02T11:44:48.753555+00:00"
 }
