@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 953.34,
-    "available_cash": 953.34,
-    "in_play_equity": 0.0,
+    "available_cash": 946.76,
+    "in_play_equity": 6.58,
     "total_profit_loss": -46.66,
     "roi_percent": -4.67,
     "currency": "USD"
@@ -21,10 +21,41 @@
     "average_edge_points": 6.96,
     "clv_beat_rate_percent": 16.7,
     "current_drawdown_percent": 23.78,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 0.69,
     "average_clv_points": -1.55
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20261202_213037_min",
+      "game_id": "espn_nba_401910084",
+      "date_placed": "2026-12-02 21:30:37",
+      "matchup": "Minnesota Timberwolves @ LA Clippers",
+      "selection": "Minnesota Timberwolves",
+      "line": -5.5,
+      "odds": -110,
+      "sportsbook": "DraftKings",
+      "stake": 6.58,
+      "units": 0.69,
+      "potential_profit": 5.98,
+      "quarter_kelly_pct": 1.38,
+      "bet_bankroll_pct": 0.69,
+      "risk_status": "DRAWDOWN_THROTTLED",
+      "model_projected_spread": 10.2,
+      "edge_points": 4.7,
+      "cover_prob_pct": 55.0,
+      "ev_pct": 5.01,
+      "se_pred": 14.95,
+      "se_mean": 0.78,
+      "pi_80": [
+        -29.3,
+        9.0
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 70,
+      "gemini_reasoning": "Calibrated Student-t cover probability of 55.0% (+5.01% shrunk EV vs 52.4% breakeven, SE_pred=14.95) passes injury & fatigue audit for Minnesota Timberwolves.",
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261201_220640_chi",
@@ -3383,5 +3414,5 @@
       "note": "WON: Chicago Bulls (New York Knicks 117 - Chicago Bulls 123)"
     }
   ],
-  "last_updated": "2026-12-02T18:12:12.824548+00:00"
+  "last_updated": "2026-12-02T21:30:37.818457+00:00"
 }
