@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": 22.7,
-    "mad": 12.0,
-    "tracking_signal": 1.89,
+    "cfe": 30.9,
+    "mad": 11.94,
+    "tracking_signal": 2.59,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.97,
-    "interval_coverage_50_pct": 38.2,
-    "interval_coverage_80_pct": 60.3,
-    "interval_coverage_95_pct": 83.8,
+    "out_of_sample_rmse": 14.89,
+    "interval_coverage_50_pct": 39.1,
+    "interval_coverage_80_pct": 60.9,
+    "interval_coverage_95_pct": 84.1,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1001,6 +1001,19 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-03",
+        "matchup": "Minnesota Timberwolves @ LA Clippers",
+        "predicted_home_margin": -10.2,
+        "observed_home_margin": -2,
+        "residual_e": 8.2,
+        "studentized_r": 0.55,
+        "se_pred": 14.95,
+        "se_mean": 0.78,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1036,5 +1049,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-02T11:44:43Z"
+  "last_updated": "2026-12-03T15:48:35Z"
 }

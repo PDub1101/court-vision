@@ -1,30 +1,31 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 953.34,
+    "current_balance": 946.76,
     "available_cash": 946.76,
-    "in_play_equity": 6.58,
-    "total_profit_loss": -46.66,
-    "roi_percent": -4.67,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -53.24,
+    "roi_percent": -5.32,
     "currency": "USD"
   },
   "metrics": {
-    "total_bets": 69,
+    "total_bets": 70,
     "wins": 36,
-    "losses": 33,
+    "losses": 34,
     "pushes": 0,
-    "win_rate_percent": 52.2,
-    "current_streak": "W2",
+    "win_rate_percent": 51.4,
+    "current_streak": "L1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -24.42,
-    "average_edge_points": 6.96,
-    "clv_beat_rate_percent": 16.7,
-    "current_drawdown_percent": 23.78,
-    "in_play_exposure_percent": 0.69,
-    "average_clv_points": -1.55
+    "average_edge_points": 6.93,
+    "clv_beat_rate_percent": 14.3,
+    "current_drawdown_percent": 24.31,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -1.58
   },
-  "active_bets": [
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261202_213037_min",
       "game_id": "espn_nba_401910084",
@@ -53,10 +54,18 @@
       "triggered_rule_id": "NONE",
       "gemini_confidence": 70,
       "gemini_reasoning": "Calibrated Student-t cover probability of 55.0% (+5.01% shrunk EV vs 52.4% breakeven, SE_pred=14.95) passes injury & fatigue audit for Minnesota Timberwolves.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": -3.5,
+      "clv_points": -2.0,
+      "beat_clv": false,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Minnesota Timberwolves 124 - LA Clippers 122",
+      "cover_margin": -3.5,
+      "net_pnl": -6.58,
+      "bankroll_after": 946.76,
+      "settled_at": "2026-12-03 15:48:35"
+    },
     {
       "bet_id": "bet_20261201_220640_chi",
       "game_id": "espn_nba_401910071",
@@ -3412,7 +3421,28 @@
         }
       ],
       "note": "WON: Chicago Bulls (New York Knicks 117 - Chicago Bulls 123)"
+    },
+    {
+      "date": "2026-12-03",
+      "balance": 946.76,
+      "pnl": -6.58,
+      "bets": [
+        {
+          "bet_id": "bet_20261202_213037_min",
+          "matchup": "Minnesota Timberwolves @ LA Clippers",
+          "selection": "Minnesota Timberwolves",
+          "line": -5.5,
+          "odds": -110,
+          "stake": 6.58,
+          "units": 0.69,
+          "result": "LOST",
+          "net_pnl": -6.58,
+          "final_score": "Minnesota Timberwolves 124 - LA Clippers 122",
+          "sportsbook": "DraftKings"
+        }
+      ],
+      "note": "LOST: Minnesota Timberwolves (Minnesota Timberwolves 124 - LA Clippers 122)"
     }
   ],
-  "last_updated": "2026-12-03T04:45:17.824827+00:00"
+  "last_updated": "2026-12-03T15:48:41.968243+00:00"
 }
