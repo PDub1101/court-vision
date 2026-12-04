@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": 30.9,
-    "mad": 11.94,
-    "tracking_signal": 2.59,
+    "cfe": 17.3,
+    "mad": 11.97,
+    "tracking_signal": 1.45,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.89,
-    "interval_coverage_50_pct": 39.1,
-    "interval_coverage_80_pct": 60.9,
-    "interval_coverage_95_pct": 84.1,
+    "out_of_sample_rmse": 14.88,
+    "interval_coverage_50_pct": 38.6,
+    "interval_coverage_80_pct": 61.4,
+    "interval_coverage_95_pct": 84.3,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1014,6 +1014,19 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-04",
+        "matchup": "Cleveland Cavaliers @ Chicago Bulls",
+        "predicted_home_margin": 1.6,
+        "observed_home_margin": -12,
+        "residual_e": -13.6,
+        "studentized_r": -0.91,
+        "se_pred": 14.95,
+        "se_mean": 0.78,
+        "captured_50": false,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1049,5 +1062,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-03T15:48:35Z"
+  "last_updated": "2026-12-04T11:31:04Z"
 }
