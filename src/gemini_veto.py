@@ -17,6 +17,13 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 DECISION_BASIS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "decision_basis.json")
 
+# Model chain: prioritize fast, reliable Flash-Lite with retry backoff, then 3.8 Flash
+GEMINI_MODEL_CHAIN = [
+    {"model": "gemini-3.5-flash-lite", "timeout_ms": 15000, "attempts": 3, "initial_delay": 1.0, "thinking_level": None},
+    {"model": "gemini-3.1-flash-lite", "timeout_ms": 15000, "attempts": 2, "initial_delay": 1.0, "thinking_level": None},
+    {"model": "gemini-3.8-flash", "timeout_ms": 20000, "attempts": 1, "initial_delay": None, "thinking_level": "LOW"},
+]
+
 
 def load_decision_basis():
     if os.path.exists(DECISION_BASIS_PATH):
@@ -54,18 +61,15 @@ def audit_with_gemini(candidate, injury_context=""):
     try:
         from google import genai
         from google.genai import types
+    except Exception as e:
+        print(f"[CourtVision Veto] google-genai import failed ({type(e).__name__}: {e}).")
+        return fallback_context_check(candidate, learned_rules, injury_meta=injury_meta)
 
-        http_options = types.HttpOptions(
-            timeout=12000,
-            retry_options=types.HttpRetryOptions(attempts=1)
-        )
-        client = genai.Client(api_key=GEMINI_API_KEY, http_options=http_options)
+    rules_text = "\n".join(
+        [f"- [{r['rule_id']} | {r['category']}]: {r['rule_statement']} (Delta: {r['parameter_delta']})" for r in learned_rules]
+    )
 
-        rules_text = "\n".join(
-            [f"- [{r['rule_id']} | {r['category']}]: {r['rule_statement']} (Delta: {r['parameter_delta']})" for r in learned_rules]
-        )
-
-        prompt = f"""
+    prompt = f"""
 You are the Lead Qualitative Risk Auditor for CourtVision (`courtvision_ridge_holt_v2`), an NBA spread forecasting engine.
 Your ONLY job is to decide whether to APPROVE ("BET", strictly 1 Unit) or REJECT ("VETO", 0 Units) this quantitative candidate based on live injuries, rotation context, and schedule fatigue. Never scale unit size above 1.
 
@@ -106,26 +110,50 @@ Return ONLY valid JSON matching this schema:
   "reasoning": "<Concise 2-sentence explanation referencing live injury/rest context and calibrated P(Cover)>"
 }}
 """
-        response = client.models.generate_content(
-            model='gemini-3.8-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.2
+
+    errors = []
+    for entry in GEMINI_MODEL_CHAIN:
+        model_name = entry["model"]
+        try:
+            retry_kwargs = {"attempts": entry["attempts"]}
+            if entry.get("initial_delay") is not None:
+                retry_kwargs["initial_delay"] = entry["initial_delay"]
+            http_options = types.HttpOptions(
+                timeout=entry["timeout_ms"],
+                retry_options=types.HttpRetryOptions(**retry_kwargs),
             )
-        )
+            client = genai.Client(api_key=GEMINI_API_KEY, http_options=http_options)
 
-        parsed = json.loads(response.text.strip())
-        verdict = "BET" if str(parsed.get("verdict", "")).upper() == "BET" else "VETO"
-        parsed["verdict"] = verdict
-        # Hard guard: LLM is strictly a veto auditor and may never scale stake above 1 unit
-        parsed["recommended_units"] = 1 if verdict == "BET" else 0
-        print(f"[CourtVision Veto] Gemini Verdict for {candidate['recommended_side']}: {verdict} ({parsed.get('confidence')}/100)")
-        return parsed
+            cfg_kwargs = {
+                "response_mime_type": "application/json",
+                "temperature": 0.2,
+            }
+            if entry.get("thinking_level"):
+                cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                    thinking_level=entry["thinking_level"]
+                )
 
-    except Exception as e:
-        print(f"[CourtVision Veto] Gemini API fallback triggered ({e}).")
-        return fallback_context_check(candidate, learned_rules, injury_meta=injury_meta)
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(**cfg_kwargs),
+            )
+
+            parsed = json.loads(response.text.strip())
+            verdict = "BET" if str(parsed.get("verdict", "")).upper() == "BET" else "VETO"
+            parsed["verdict"] = verdict
+            # Hard guard: LLM is strictly a veto auditor and may never scale stake above 1 unit
+            parsed["recommended_units"] = 1 if verdict == "BET" else 0
+            parsed["model_used"] = model_name
+            print(f"[CourtVision Veto] Gemini ({model_name}) Verdict for {candidate['recommended_side']}: {verdict} ({parsed.get('confidence')}/100)")
+            return parsed
+        except Exception as e:
+            err_msg = f"{model_name}: {type(e).__name__}: {e}"
+            errors.append(err_msg)
+            print(f"[CourtVision Veto] Gemini call failed ({err_msg}).")
+
+    print(f"[CourtVision Veto] All Gemini models failed ({' | '.join(errors)}); falling back to deterministic check.")
+    return fallback_context_check(candidate, learned_rules, injury_meta=injury_meta)
 
 
 def fallback_context_check(candidate, learned_rules, injury_meta=None):
@@ -151,6 +179,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
             "confidence": 55,
             "recommended_units": 0,
             "triggered_rule_id": "RULE-INJURY-001",
+            "model_used": "deterministic_fallback",
             "reasoning": (
                 f"VETOED by Live Injury Guard: {side} has {side_out} Out/Doubtful players "
                 f"(vs {opp_out} for opponent). Trailing rating likely overstates depleted roster."
@@ -164,6 +193,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
             "confidence": 62,
             "recommended_units": 0,
             "triggered_rule_id": "RULE-REST-003",
+            "model_used": "deterministic_fallback",
             "reasoning": (
                 f"VETOED by RULE-REST-003: {side} is an away team at a rest disadvantage "
                 f"({rest_diff:+g}d vs home) with marginal calibrated cover probability ({cover_prob}%)."
@@ -178,6 +208,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
             "confidence": confidence,
             "recommended_units": 1,
             "triggered_rule_id": "NONE",
+            "model_used": "deterministic_fallback",
             "reasoning": (
                 f"Calibrated Student-t cover probability of {cover_prob}% (+{ev_pct}% shrunk EV vs "
                 f"{isye.get('breakeven_prob_pct', 52.4)}% breakeven, SE_pred={isye.get('se_pred')}) passes injury & fatigue audit for {side}."
@@ -189,6 +220,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
             "confidence": confidence,
             "recommended_units": 0,
             "triggered_rule_id": "NONE",
+            "model_used": "deterministic_fallback",
             "reasoning": (
                 f"Vetoed: Calibrated cover probability ({cover_prob}%) or EV ({ev_pct}%) falls below +EV threshold."
             )
