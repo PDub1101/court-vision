@@ -78,6 +78,7 @@ def run_pipeline():
             "gemini_confidence": veto_result.get("confidence", 78),
             "gemini_units": veto_result.get("recommended_units", 1),
             "triggered_rule_id": veto_result.get("triggered_rule_id", "NONE"),
+            "gemini_model": veto_result.get("model_used", ""),
             "gemini_reasoning": veto_result.get("reasoning", "")
         }
         evaluated_picks.append(evaluated_item)
