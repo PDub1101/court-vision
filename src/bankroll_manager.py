@@ -20,22 +20,60 @@ DRAWDOWN_THROTTLE_PCT = 15.0     # Halve bet sizing once drawdown >= 15%
 DRAWDOWN_HALT_PCT = 25.0         # Halt new wagers once drawdown >= 25%
 
 
-def compute_current_drawdown_pct(state):
+def compute_drawdown_telemetry(state):
     """
-    Computes current peak-to-trough drawdown percentage (>= 0.0) across starting capital,
-    equity history, and current balance.
+    Computes active peak-to-trough drawdown telemetry, honoring an optional
+    bankroll.drawdown_peak_reset_date (e.g. when resetting watermark for a new model era).
+    Returns current_drawdown_percent, drawdown_peak_balance, drawdown_peak_reset_date,
+    drawdown_throttle_floor, drawdown_halt_floor, and risk_status.
     """
     bankroll = state.get("bankroll", {})
     start_cap = float(bankroll.get("starting_capital", 1000.0))
     current_balance = float(bankroll.get("current_balance", start_cap))
-    peak = max(start_cap, current_balance)
-    for h in state.get("equity_history", []):
-        bal = float(h.get("balance", start_cap))
-        if bal > peak:
-            peak = bal
-    if peak <= 0.0:
-        return 0.0
-    return round(max(0.0, ((peak - current_balance) / peak) * 100.0), 2)
+    reset_date = bankroll.get("drawdown_peak_reset_date")
+
+    if reset_date:
+        peak = current_balance
+        for h in state.get("equity_history", []):
+            h_date = h.get("date") or ""
+            if h_date >= reset_date:
+                bal = float(h.get("balance", current_balance))
+                if bal > peak:
+                    peak = bal
+    else:
+        peak = max(start_cap, current_balance)
+        for h in state.get("equity_history", []):
+            bal = float(h.get("balance", start_cap))
+            if bal > peak:
+                peak = bal
+
+    current_dd_pct = round(max(0.0, ((peak - current_balance) / peak) * 100.0), 2) if peak > 0.0 else 0.0
+    throttle_floor = round(peak * (1.0 - DRAWDOWN_THROTTLE_PCT / 100.0), 2)
+    halt_floor = round(peak * (1.0 - DRAWDOWN_HALT_PCT / 100.0), 2)
+
+    if current_dd_pct >= DRAWDOWN_HALT_PCT:
+        risk_status = "DRAWDOWN_HALT"
+    elif current_dd_pct >= DRAWDOWN_THROTTLE_PCT:
+        risk_status = "DRAWDOWN_THROTTLED"
+    else:
+        risk_status = "NORMAL"
+
+    return {
+        "current_drawdown_percent": current_dd_pct,
+        "drawdown_peak_balance": round(peak, 2),
+        "drawdown_peak_reset_date": reset_date,
+        "drawdown_throttle_floor": throttle_floor,
+        "drawdown_halt_floor": halt_floor,
+        "risk_status": risk_status,
+    }
+
+
+def compute_current_drawdown_pct(state):
+    """
+    Computes current peak-to-trough drawdown percentage (>= 0.0) using active
+    drawdown telemetry.
+    """
+    return compute_drawdown_telemetry(state)["current_drawdown_percent"]
 
 
 def calculate_risk_managed_stake(state, isye_telemetry):
@@ -169,6 +207,7 @@ def place_simulated_wager(candidate, veto_verdict):
                 active["pi_80"] = isye.get("pi_80", [-8.0, 18.0])
                 active["triggered_rule_id"] = veto_verdict.get("triggered_rule_id", "RULE-001")
                 active["gemini_confidence"] = veto_verdict.get("confidence", active.get("gemini_confidence", 78))
+                active["gemini_model"] = veto_verdict.get("model_used", active.get("gemini_model", ""))
                 active["gemini_reasoning"] = veto_verdict.get("reasoning", active.get("gemini_reasoning", ""))
                 save_bankroll_state(state)
                 print(f"[Bankroll] Synced ISyE 4031 telemetry for active bet on {candidate['recommended_side']}.")
@@ -226,6 +265,7 @@ def place_simulated_wager(candidate, veto_verdict):
         "pi_80": isye.get("pi_80", [-8.0, 18.0]),
         "triggered_rule_id": veto_verdict.get("triggered_rule_id", "RULE-001"),
         "gemini_confidence": veto_verdict.get("confidence", 78),
+        "gemini_model": veto_verdict.get("model_used", ""),
         "gemini_reasoning": veto_verdict.get("reasoning", ""),
         "status": "PENDING"
     }
@@ -451,6 +491,8 @@ def recompute_metrics(state):
     current_bal = float(state.get("bankroll", {}).get("current_balance", 0.0))
     in_play = float(state.get("bankroll", {}).get("in_play_equity", 0.0))
 
+    dd_telemetry = compute_drawdown_telemetry(state)
+
     metrics = state.setdefault("metrics", {})
     metrics["total_bets"] = len(settled_chron)
     metrics["wins"] = wins
@@ -461,7 +503,12 @@ def recompute_metrics(state):
     metrics["longest_win_streak"] = longest_w
     metrics["longest_loss_streak"] = longest_l
     metrics["max_drawdown_percent"] = round(max_dd_pct, 2)
-    metrics["current_drawdown_percent"] = compute_current_drawdown_pct(state)
+    metrics["current_drawdown_percent"] = dd_telemetry["current_drawdown_percent"]
+    metrics["drawdown_peak_balance"] = dd_telemetry["drawdown_peak_balance"]
+    metrics["drawdown_peak_reset_date"] = dd_telemetry["drawdown_peak_reset_date"]
+    metrics["drawdown_throttle_floor"] = dd_telemetry["drawdown_throttle_floor"]
+    metrics["drawdown_halt_floor"] = dd_telemetry["drawdown_halt_floor"]
+    metrics["risk_status"] = dd_telemetry["risk_status"]
     metrics["in_play_exposure_percent"] = round((in_play / current_bal) * 100.0, 2) if current_bal > 0 else 0.0
     metrics["average_edge_points"] = avg_edge
     metrics["clv_beat_rate_percent"] = clv_rate
