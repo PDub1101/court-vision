@@ -879,6 +879,9 @@ function renderDashboard() {
   document.getElementById('record-val').textContent = `${metrics.wins} - ${metrics.losses} - ${metrics.pushes}`;
   document.getElementById('winrate-sub').innerHTML = `<span>Win Rate: ${metrics.win_rate_percent.toFixed(1)}%</span> • <span>TS: ${tsVal > 0 ? '+' : ''}${tsVal} (Unbiased)</span>`;
 
+  // 4b. Render Risk Gate / Drawdown Status Banner
+  renderRiskStatusBanner(metrics, bankroll);
+
   // 5. Update Tab Badges
   const edgeCount = slate.filter(g => g.has_edge).length;
   const learnedRules = decisionBasis.learned_rules || [];
@@ -927,6 +930,66 @@ function renderDashboard() {
 
   // 9. Render Tab 4: Settled Ledger
   renderSettledTable(settledBets);
+}
+
+function renderRiskStatusBanner(metrics, bankroll) {
+  const bannerEl = document.getElementById('risk-status-banner');
+  if (!bannerEl) return;
+
+  const ddPct = typeof metrics.current_drawdown_percent === 'number'
+    ? metrics.current_drawdown_percent
+    : 0.0;
+
+  let riskStatus = metrics.risk_status;
+  if (!riskStatus) {
+    riskStatus = ddPct >= 25.0 ? 'DRAWDOWN_HALT' : (ddPct >= 15.0 ? 'DRAWDOWN_THROTTLED' : 'NORMAL');
+  }
+
+  const peakBalance = typeof metrics.drawdown_peak_balance === 'number'
+    ? metrics.drawdown_peak_balance
+    : (bankroll.starting_capital || 1000.0);
+  const resetDate = metrics.drawdown_peak_reset_date || bankroll.drawdown_peak_reset_date || '';
+  const throttleFloor = typeof metrics.drawdown_throttle_floor === 'number'
+    ? metrics.drawdown_throttle_floor
+    : (peakBalance * 0.85);
+  const haltFloor = typeof metrics.drawdown_halt_floor === 'number'
+    ? metrics.drawdown_halt_floor
+    : (peakBalance * 0.75);
+
+  const peakLabel = resetDate
+    ? `Peak $${peakBalance.toFixed(2)} (since ${resetDate})`
+    : `Peak $${peakBalance.toFixed(2)}`;
+
+  let cls = 'is-normal';
+  let pillText = 'RISK GATE ACTIVE';
+  let headline = 'Normal Quarter-Kelly sizing enabled (0.5%–2.0% cap per play).';
+
+  if (riskStatus === 'DRAWDOWN_HALT') {
+    cls = 'is-halt';
+    pillText = 'WAGERING HALTED';
+    headline = '25% Drawdown Circuit Breaker active — new simulated wagers are paused.';
+  } else if (riskStatus === 'DRAWDOWN_THROTTLED') {
+    cls = 'is-throttled';
+    pillText = 'STAKE THROTTLED';
+    headline = '15% Drawdown Throttle active — bet sizing is halved until recovery.';
+  }
+
+  bannerEl.className = `risk-status-banner ${cls}`;
+  bannerEl.innerHTML = `
+    <div class="risk-banner-left">
+      <span class="risk-pill">${pillText}</span>
+      <span>${headline}</span>
+    </div>
+    <div class="risk-meta">
+      <span>DD: <strong>${ddPct.toFixed(2)}%</strong></span>
+      <span>&bull;</span>
+      <span>${peakLabel}</span>
+      <span>&bull;</span>
+      <span>15% Throttle: $${throttleFloor.toFixed(2)}</span>
+      <span>&bull;</span>
+      <span>25% Halt Floor: $${haltFloor.toFixed(2)}</span>
+    </div>
+  `;
 }
 
 // ============================================================================
