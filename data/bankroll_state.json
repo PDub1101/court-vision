@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 937.29,
-    "available_cash": 937.29,
-    "in_play_equity": 0.0,
+    "available_cash": 918.54,
+    "in_play_equity": 18.75,
     "total_profit_loss": -62.71,
     "roi_percent": -6.27,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.92,
     "clv_beat_rate_percent": 14.3,
     "current_drawdown_percent": 1.68,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 2.0,
     "average_clv_points": -1.46,
     "drawdown_peak_balance": 953.34,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -30,7 +30,39 @@
     "drawdown_halt_floor": 715.0,
     "risk_status": "NORMAL"
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20261220_174105_uta",
+      "game_id": "espn_nba_401910152",
+      "date_placed": "2026-12-20 17:41:05",
+      "matchup": "Utah Jazz @ Cleveland Cavaliers",
+      "selection": "Utah Jazz",
+      "line": 7.5,
+      "odds": -110,
+      "sportsbook": "DraftKings",
+      "stake": 18.75,
+      "units": 2.0,
+      "potential_profit": 17.05,
+      "quarter_kelly_pct": 2.1,
+      "bet_bankroll_pct": 2.0,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -1.5,
+      "edge_points": 6.0,
+      "cover_prob_pct": 56.4,
+      "ev_pct": 7.64,
+      "se_pred": 14.94,
+      "se_mean": 0.66,
+      "pi_80": [
+        -17.6,
+        20.6
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "No key starters or vital rotation players on the recommended side (Utah Jazz) are listed as Out or Doubtful on the active injury report to invalidate the +7.5 spread cushion. With a calibrated cover probability of 56.4% exceeding the vig breakeven and no adverse schedule or structural rules triggered, the value play is approved.",
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261203_213026_chi",
@@ -3511,5 +3543,5 @@
       "note": "LOST: Chicago Bulls (Cleveland Cavaliers 116 - Chicago Bulls 104)"
     }
   ],
-  "last_updated": "2026-12-20T15:07:26.743197+00:00"
+  "last_updated": "2026-12-20T17:41:05.274649+00:00"
 }
