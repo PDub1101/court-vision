@@ -1,36 +1,37 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 937.29,
-    "available_cash": 918.54,
-    "in_play_equity": 18.75,
-    "total_profit_loss": -62.71,
-    "roi_percent": -6.27,
+    "current_balance": 954.34,
+    "available_cash": 954.34,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -45.66,
+    "roi_percent": -4.57,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 71,
-    "wins": 36,
+    "total_bets": 72,
+    "wins": 37,
     "losses": 35,
     "pushes": 0,
-    "win_rate_percent": 50.7,
-    "current_streak": "L2",
+    "win_rate_percent": 51.4,
+    "current_streak": "W1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.07,
-    "average_edge_points": 6.92,
-    "clv_beat_rate_percent": 14.3,
-    "current_drawdown_percent": 1.68,
-    "in_play_exposure_percent": 2.0,
-    "average_clv_points": -1.46,
-    "drawdown_peak_balance": 953.34,
+    "average_edge_points": 6.9,
+    "clv_beat_rate_percent": 12.5,
+    "current_drawdown_percent": 0.0,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -1.43,
+    "drawdown_peak_balance": 954.34,
     "drawdown_peak_reset_date": "2026-11-28",
-    "drawdown_throttle_floor": 810.34,
-    "drawdown_halt_floor": 715.0,
+    "drawdown_throttle_floor": 811.19,
+    "drawdown_halt_floor": 715.75,
     "risk_status": "NORMAL"
   },
-  "active_bets": [
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261220_174105_uta",
       "game_id": "espn_nba_401910152",
@@ -60,10 +61,18 @@
       "gemini_confidence": 78,
       "gemini_model": "gemini-3.5-flash-lite",
       "gemini_reasoning": "No key starters or vital rotation players on the recommended side (Utah Jazz) are listed as Out or Doubtful on the active injury report to invalidate the +7.5 spread cushion. With a calibrated cover probability of 56.4% exceeding the vig breakeven and no adverse schedule or structural rules triggered, the value play is approved.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 8.5,
+      "clv_points": -1.0,
+      "beat_clv": false,
+      "closing_provider": "DraftKings",
+      "result": "WON",
+      "final_score": "Utah Jazz 115 - Cleveland Cavaliers 119",
+      "cover_margin": 3.5,
+      "net_pnl": 17.05,
+      "bankroll_after": 954.34,
+      "settled_at": "2026-12-21 02:00:09"
+    },
     {
       "bet_id": "bet_20261203_213026_chi",
       "game_id": "espn_nba_401910087",
@@ -3541,7 +3550,28 @@
         }
       ],
       "note": "LOST: Chicago Bulls (Cleveland Cavaliers 116 - Chicago Bulls 104)"
+    },
+    {
+      "date": "2026-12-21",
+      "balance": 954.34,
+      "pnl": 17.05,
+      "bets": [
+        {
+          "bet_id": "bet_20261220_174105_uta",
+          "matchup": "Utah Jazz @ Cleveland Cavaliers",
+          "selection": "Utah Jazz",
+          "line": 7.5,
+          "odds": -110,
+          "stake": 18.75,
+          "units": 2.0,
+          "result": "WON",
+          "net_pnl": 17.05,
+          "final_score": "Utah Jazz 115 - Cleveland Cavaliers 119",
+          "sportsbook": "DraftKings"
+        }
+      ],
+      "note": "WON: Utah Jazz (Utah Jazz 115 - Cleveland Cavaliers 119)"
     }
   ],
-  "last_updated": "2026-12-20T21:30:37.780093+00:00"
+  "last_updated": "2026-12-21T02:00:15.720451+00:00"
 }
