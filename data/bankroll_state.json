@@ -59,7 +59,7 @@
       "triggered_rule_id": "NONE",
       "gemini_confidence": 78,
       "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "Brooklyn has no key starters listed as out or doubtful on the live injury report, avoiding the injury audit trap. With a calibrated cover probability of 55.3% exceeding the 52.4% breakeven threshold and a manageable +11.5 cushion, the +EV recommendation holds.",
+      "gemini_reasoning": "Brooklyn has no key starters listed as Out or Doubtful, while San Antonio is missing key contributors like De'Aaron Fox and Keldon Johnson. With a calibrated cover probability of 55.3% exceeding the 52.4% breakeven threshold and no active structural rule violations, the +11.5 home underdog spread offers a safe value play.",
       "status": "PENDING"
     }
   ],
@@ -3605,5 +3605,5 @@
       "note": "WON: Utah Jazz (Utah Jazz 115 - Cleveland Cavaliers 119)"
     }
   ],
-  "last_updated": "2026-12-23T19:32:25.226757+00:00"
+  "last_updated": "2026-12-23T21:30:31.099836+00:00"
 }
