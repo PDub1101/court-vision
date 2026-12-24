@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 967.7,
-    "available_cash": 967.7,
-    "in_play_equity": 0.0,
+    "available_cash": 954.15,
+    "in_play_equity": 13.55,
     "total_profit_loss": -32.3,
     "roi_percent": -3.23,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.88,
     "clv_beat_rate_percent": 12.5,
     "current_drawdown_percent": 0.0,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 1.4,
     "average_clv_points": -1.33,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -30,7 +30,39 @@
     "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20261224_192901_los",
+      "game_id": "espn_nba_401909099",
+      "date_placed": "2026-12-24 19:29:01",
+      "matchup": "Philadelphia 76ers @ Los Angeles Lakers",
+      "selection": "Los Angeles Lakers",
+      "line": -3.5,
+      "odds": -110,
+      "sportsbook": "DraftKings",
+      "stake": 13.55,
+      "units": 1.4,
+      "potential_profit": 12.32,
+      "quarter_kelly_pct": 1.4,
+      "bet_bankroll_pct": 1.4,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -8.2,
+      "edge_points": 4.7,
+      "cover_prob_pct": 55.1,
+      "ev_pct": 5.11,
+      "se_pred": 14.95,
+      "se_mean": 0.7,
+      "pi_80": [
+        -10.9,
+        27.4
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "Luka Doncic is listed as Day-To-Day with a minor quad contusion and no structural damage, meaning he is not ruled Out or Doubtful and does not trigger [RULE-INJURY-001]. With a positive calibrated cover probability of 55.1% and no schedule fatigue or adverse selection traps violated, the Los Angeles Lakers -3.5 spread is approved.",
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261223_193225_bro",
@@ -3635,5 +3667,5 @@
       "note": "WON: Brooklyn Nets (San Antonio Spurs 94 - Brooklyn Nets 90)"
     }
   ],
-  "last_updated": "2026-12-24T03:13:02.301841+00:00"
+  "last_updated": "2026-12-24T19:29:01.641111+00:00"
 }
