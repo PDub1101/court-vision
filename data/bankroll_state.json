@@ -1,36 +1,37 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 954.34,
-    "available_cash": 939.64,
-    "in_play_equity": 14.7,
-    "total_profit_loss": -45.66,
-    "roi_percent": -4.57,
+    "current_balance": 967.7,
+    "available_cash": 967.7,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -32.3,
+    "roi_percent": -3.23,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 72,
-    "wins": 37,
+    "total_bets": 73,
+    "wins": 38,
     "losses": 35,
     "pushes": 0,
-    "win_rate_percent": 51.4,
-    "current_streak": "W1",
+    "win_rate_percent": 52.1,
+    "current_streak": "W2",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.07,
-    "average_edge_points": 6.9,
+    "average_edge_points": 6.88,
     "clv_beat_rate_percent": 12.5,
     "current_drawdown_percent": 0.0,
-    "in_play_exposure_percent": 1.54,
-    "average_clv_points": -1.43,
-    "drawdown_peak_balance": 954.34,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -1.33,
+    "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
-    "drawdown_throttle_floor": 811.19,
-    "drawdown_halt_floor": 715.75,
+    "drawdown_throttle_floor": 822.55,
+    "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261223_193225_bro",
       "game_id": "espn_nba_401910176",
@@ -60,10 +61,18 @@
       "gemini_confidence": 78,
       "gemini_model": "gemini-3.5-flash-lite",
       "gemini_reasoning": "Brooklyn has no key starters listed as Out or Doubtful, while San Antonio is missing key contributors like De'Aaron Fox and Keldon Johnson. With a calibrated cover probability of 55.3% exceeding the 52.4% breakeven threshold and no active structural rule violations, the +11.5 home underdog spread offers a safe value play.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 11.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "DraftKings",
+      "result": "WON",
+      "final_score": "San Antonio Spurs 94 - Brooklyn Nets 90",
+      "cover_margin": 7.5,
+      "net_pnl": 13.36,
+      "bankroll_after": 967.7,
+      "settled_at": "2026-12-24 03:12:56"
+    },
     {
       "bet_id": "bet_20261220_174105_uta",
       "game_id": "espn_nba_401910152",
@@ -3603,7 +3612,28 @@
         }
       ],
       "note": "WON: Utah Jazz (Utah Jazz 115 - Cleveland Cavaliers 119)"
+    },
+    {
+      "date": "2026-12-24",
+      "balance": 967.7,
+      "pnl": 13.36,
+      "bets": [
+        {
+          "bet_id": "bet_20261223_193225_bro",
+          "matchup": "San Antonio Spurs @ Brooklyn Nets",
+          "selection": "Brooklyn Nets",
+          "line": 11.5,
+          "odds": -110,
+          "stake": 14.7,
+          "units": 1.54,
+          "result": "WON",
+          "net_pnl": 13.36,
+          "final_score": "San Antonio Spurs 94 - Brooklyn Nets 90",
+          "sportsbook": "DraftKings"
+        }
+      ],
+      "note": "WON: Brooklyn Nets (San Antonio Spurs 94 - Brooklyn Nets 90)"
     }
   ],
-  "last_updated": "2026-12-23T21:30:31.099836+00:00"
+  "last_updated": "2026-12-24T03:13:02.301841+00:00"
 }
