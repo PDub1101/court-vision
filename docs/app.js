@@ -1062,13 +1062,72 @@ function renderSlateCards(slate, evaluatedPicks) {
       const badgeTitle = isApproved
         ? `APPROVED (${evaluation.gemini_units}U • Conf: ${evaluation.gemini_confidence}/100)`
         : `VETOED (Conf: ${evaluation.gemini_confidence}/100)`;
+      const modelLabel = evaluation.gemini_model ? `Multi-Agent (${evaluation.gemini_model})` : 'Gemini Audit';
+      const trace = evaluation.agent_trace;
+
+      let traceHtml = '';
+      if (trace && trace.medic) {
+        const med = trace.medic;
+        const res = trace.rescore || {};
+        const sct = trace.scout;
+        const chr = trace.chair;
+
+        const appliedDelta = (res.applied_home_delta !== undefined && res.applied_home_delta !== null)
+          ? `${res.applied_home_delta >= 0 ? '+' : ''}${Number(res.applied_home_delta).toFixed(1)}`
+          : '0.0';
+        const medCls = med.medic_veto || med.uncertainty_level === 'HIGH'
+          ? 'veto'
+          : (med.uncertainty_level === 'MEDIUM' ? 'warn' : 'ok');
+        const medPill = `<span class="agent-pill ${medCls}">Medic: ${med.medic_veto ? 'VETO' : med.uncertainty_level} (Δ ${appliedDelta}pt)</span>`;
+
+        let sctPill = '<span class="agent-pill">Scout: skipped</span>';
+        if (sct) {
+          const mv = Number(sct.pick_line_move_pts || 0);
+          const mvTxt = sct.has_opening_snapshot ? ` ${mv >= 0 ? '+' : ''}${mv.toFixed(1)}pt` : '';
+          const sctCls = sct.scout_veto
+            ? 'veto'
+            : (sct.steam_against_pick || sct.fatigue_risk === 'MEDIUM' || sct.fatigue_risk === 'HIGH' ? 'warn' : 'ok');
+          sctPill = `<span class="agent-pill ${sctCls}">Scout: ${sct.scout_veto ? 'VETO' : sct.fatigue_risk}${mvTxt}</span>`;
+        }
+
+        let chrPill = '<span class="agent-pill">Chair: skipped</span>';
+        if (chr) {
+          const chrCls = chr.verdict === 'BET' ? 'ok' : 'veto';
+          chrPill = `<span class="agent-pill ${chrCls}">Chair: ${chr.verdict} (${chr.confidence}%)</span>`;
+        }
+
+        const pBefore = res.cover_prob_before !== undefined ? `${res.cover_prob_before}%` : '--';
+        const pAfter = res.cover_prob_after !== undefined ? `${res.cover_prob_after}%` : '--';
+        const detailRows = [
+          `<div><strong>Medic</strong> (${med.model_used || 'n/a'}): ${med.summary || ''}</div>`,
+          `<div><strong>Re-Score</strong> (0.5× damped): P(Cover) ${pBefore} → ${pAfter} • Edge ${res.edge_before !== undefined ? `+${res.edge_before}` : '--'} → ${res.edge_after !== undefined ? `+${res.edge_after}` : '--'} pts • SE<sub>pred</sub> ${res.se_pred_before ?? '--'} → ${res.se_pred_after ?? '--'}</div>`,
+        ];
+        if (sct) {
+          detailRows.push(`<div><strong>Scout</strong> (${sct.model_used || 'n/a'}): ${sct.summary || ''}</div>`);
+        }
+        if (chr) {
+          detailRows.push(`<div><strong>Chair</strong> (${chr.model_used || 'n/a'}): ${chr.reasoning || ''}</div>`);
+        }
+        if (trace.short_circuited_at) {
+          detailRows.push(`<div><strong>Short-Circuit:</strong> Stopped at <code>${trace.short_circuited_at}</code> (${trace.total_calls} LLM call${trace.total_calls === 1 ? '' : 's'}, ${trace.total_latency_ms || 0}ms)</div>`);
+        }
+
+        traceHtml = `
+          <div class="agent-pills-row">${medPill}${sctPill}${chrPill}</div>
+          <details class="agent-trace-details">
+            <summary>Inspect Agent Trace (${trace.total_calls || 0} calls • ${trace.total_latency_ms || 0}ms)</summary>
+            <div class="agent-trace-grid">${detailRows.join('')}</div>
+          </details>
+        `;
+      }
 
       vetoHtml = `
         <div class="veto-box ${badgeClass}">
-          <div style="font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 6px;">
-            <span>Gemini 2.5 Flash: ${badgeTitle}</span>
+          <div style="font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span>${modelLabel}: ${badgeTitle}</span>
             ${ruleTag}
           </div>
+          ${traceHtml}
           <div>${evaluation.gemini_reasoning}</div>
         </div>
       `;
