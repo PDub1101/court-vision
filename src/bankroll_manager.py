@@ -267,6 +267,7 @@ def place_simulated_wager(candidate, veto_verdict):
         "gemini_confidence": veto_verdict.get("confidence", 78),
         "gemini_model": veto_verdict.get("model_used", ""),
         "gemini_reasoning": veto_verdict.get("reasoning", ""),
+        "agent_trace": veto_verdict.get("agent_trace"),
         "status": "PENDING"
     }
 
@@ -280,7 +281,7 @@ def place_simulated_wager(candidate, veto_verdict):
     return new_bet
 
 
-def settle_bet(bet_id, actual_margin, final_score_str, closing_info=None):
+def settle_bet(bet_id, actual_margin, final_score_str, closing_info=None, boxscore_ctx=None):
     """
     Settles a pending bet given actual game margin (Home Score - Away Score),
     records real Closing Line Value (CLV) if closing_info is provided,
@@ -424,9 +425,9 @@ def settle_bet(bet_id, actual_margin, final_score_str, closing_info=None):
     sign = "+" if pnl >= 0 else "-"
     print(f"[Bankroll] Settled {bet_id} as {result} ({sign}${abs(pnl):.2f}). New balance: ${state['bankroll']['current_balance']:.2f}")
 
-    # Trigger ISyE 4031 Morning Post-Mortem & Self-Learning Rule Update
+    # Trigger ISyE 4031 Morning Post-Mortem & Loss Attribution Analyst
     try:
-        update_decision_basis_post_mortem(settled_entry, actual_margin, final_score_str)
+        update_decision_basis_post_mortem(settled_entry, actual_margin, final_score_str, boxscore_ctx=boxscore_ctx)
     except Exception as e:
         print(f"[Bankroll] Post-mortem update warning: {e}")
 
