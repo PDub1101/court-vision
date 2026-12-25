@@ -87,7 +87,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
         }
 
     # Check if road pick on compressed rest triggers RULE-REST-003
-    if direction == "AWAY" and rest_diff > 0 and cover_prob < 57.5:
+    if direction == "AWAY" and rest_diff > 0 and cover_prob < 56.0:
         return {
             "verdict": "VETO",
             "confidence": 62,
@@ -102,7 +102,7 @@ def fallback_context_check(candidate, learned_rules, injury_meta=None):
 
     confidence = max(40, min(90, int(round(55 + (cover_prob - 50.0) * 3.0))))
 
-    if cover_prob >= 54.0 and ev_pct > 0.0:
+    if cover_prob >= 53.0 and ev_pct > 0.0:
         return {
             "verdict": "BET",
             "confidence": confidence,
