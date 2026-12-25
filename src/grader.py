@@ -40,36 +40,108 @@ def _parse_espn_close_line(line_str):
         return None
 
 
-def fetch_espn_closing_spread(espn_event_id, session=None):
+def fetch_espn_postgame_summary(espn_event_id, session=None):
     """
-    Fetches the pre-tip closing spread from ESPN's summary pickcenter for a completed game.
-    Returns {"home_close": float, "away_close": float, "provider": str} or None.
+    Single ESPN summary request returning (closing_info, boxscore_ctx).
+    - closing_info: {"home_close": float, "away_close": float, "provider": str} or None
+    - boxscore_ctx: {"teams": {team_name: {...}}, "three_pt_gap": float|None} or None
     """
     if not espn_event_id:
-        return None
+        return None, None
     session = session or _build_http_session()
     url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={espn_event_id}"
     try:
         resp = session.get(url, timeout=10)
         if resp.status_code != 200:
-            return None
-        pickcenter = resp.json().get("pickcenter", [])
-        if not pickcenter:
-            return None
-        p0 = pickcenter[0]
-        ps = p0.get("pointSpread", {})
-        home_close = _parse_espn_close_line(ps.get("home", {}).get("close", {}).get("line"))
-        away_close = _parse_espn_close_line(ps.get("away", {}).get("close", {}).get("line"))
-        if home_close is None or away_close is None:
-            return None
-        return {
-            "home_close": home_close,
-            "away_close": away_close,
-            "provider": p0.get("provider", {}).get("name", "DraftKings"),
-        }
+            return None, None
+        data = resp.json()
+
+        # 1. Closing spread
+        closing_info = None
+        pickcenter = data.get("pickcenter", [])
+        if pickcenter:
+            p0 = pickcenter[0]
+            ps = p0.get("pointSpread", {})
+            home_close = _parse_espn_close_line(ps.get("home", {}).get("close", {}).get("line"))
+            away_close = _parse_espn_close_line(ps.get("away", {}).get("close", {}).get("line"))
+            if home_close is not None and away_close is not None:
+                closing_info = {
+                    "home_close": home_close,
+                    "away_close": away_close,
+                    "provider": p0.get("provider", {}).get("name", "DraftKings"),
+                }
+
+        # 2. Boxscore stats + DNPs + top scorers (for Morning Loss Post-Mortem Analyst)
+        boxscore_ctx = None
+        bs = data.get("boxscore") or {}
+        teams_map = {}
+        for t in bs.get("teams") or []:
+            tname = normalize_team_name((t.get("team") or {}).get("displayName", ""))
+            st_map = {st.get("name"): st.get("displayValue") for st in (t.get("statistics") or [])}
+            if tname:
+                teams_map[tname] = {
+                    "fg_pct": st_map.get("fieldGoalPct"),
+                    "three_pt_pct": st_map.get("threePointFieldGoalPct"),
+                    "ft_pct": st_map.get("freeThrowPct"),
+                    "turnovers": st_map.get("turnovers"),
+                    "rebounds": st_map.get("totalRebounds"),
+                    "dnps": [],
+                    "top_scorers": [],
+                }
+
+        for pteam in bs.get("players") or []:
+            tname = normalize_team_name((pteam.get("team") or {}).get("displayName", ""))
+            if tname not in teams_map:
+                continue
+            stat_block = (pteam.get("statistics") or [{}])[0]
+            labels = stat_block.get("labels") or []
+            pts_idx = labels.index("PTS") if "PTS" in labels else -1
+            min_idx = labels.index("MIN") if "MIN" in labels else -1
+            dnps = []
+            scorers = []
+            for ath in stat_block.get("athletes") or []:
+                aname = (ath.get("athlete") or {}).get("displayName", "")
+                if ath.get("didNotPlay"):
+                    if aname:
+                        dnps.append(aname)
+                elif pts_idx >= 0:
+                    st = ath.get("stats") or []
+                    if len(st) > pts_idx:
+                        try:
+                            pts = int(st[pts_idx])
+                            mins = st[min_idx] if min_idx >= 0 and len(st) > min_idx else ""
+                            scorers.append((pts, aname, mins))
+                        except (TypeError, ValueError):
+                            pass
+            scorers.sort(reverse=True)
+            teams_map[tname]["dnps"] = dnps
+            teams_map[tname]["top_scorers"] = [
+                {"player": n, "pts": p, "min": m} for p, n, m in scorers[:3]
+            ]
+
+        if teams_map:
+            three_vals = []
+            for st in teams_map.values():
+                try:
+                    if st.get("three_pt_pct") is not None:
+                        three_vals.append(float(st["three_pt_pct"]))
+                except (TypeError, ValueError):
+                    pass
+            three_pt_gap = round(three_vals[0] - three_vals[1], 1) if len(three_vals) == 2 else None
+            boxscore_ctx = {"teams": teams_map, "three_pt_gap": three_pt_gap}
+
+        return closing_info, boxscore_ctx
     except Exception as e:
-        print(f"[CourtVision Grader] Closing line fetch note (event {espn_event_id}): {e}")
-        return None
+        print(f"[CourtVision Grader] Postgame summary fetch note (event {espn_event_id}): {e}")
+        return None, None
+
+
+def fetch_espn_closing_spread(espn_event_id, session=None):
+    """
+    Backwards-compatible wrapper returning only the pre-tip closing spread.
+    """
+    closing_info, _ = fetch_espn_postgame_summary(espn_event_id, session=session)
+    return closing_info
 
 
 def grade_active_bets():
@@ -115,12 +187,12 @@ def grade_active_bets():
                 away_pts = game_result["away_pts"]
                 margin = home_pts - away_pts
                 score_str = f"{away} {away_pts} - {home} {home_pts}"
-                closing_info = fetch_espn_closing_spread(
+                closing_info, boxscore_ctx = fetch_espn_postgame_summary(
                     game_result.get("espn_event_id"), session=session
                 )
 
                 print(f"[CourtVision Grader] Grading {bet['bet_id']}: Final {score_str} (Margin: {margin})")
-                if settle_bet(bet["bet_id"], margin, score_str, closing_info=closing_info):
+                if settle_bet(bet["bet_id"], margin, score_str, closing_info=closing_info, boxscore_ctx=boxscore_ctx):
                     settled_count += 1
             else:
                 print(f"[CourtVision Grader] Game {matchup_key} is not final yet.")
