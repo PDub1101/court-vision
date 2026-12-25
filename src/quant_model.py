@@ -15,11 +15,11 @@ from src.data_fetcher import normalize_team_name, compute_schedule_density
 
 DECISION_BASIS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "decision_basis.json")
 
-EDGE_THRESHOLD = 3.0
+EDGE_THRESHOLD = 2.5
 MAX_PLAUSIBLE_EDGE = 7.5  # Guardrail: >7.5 pt gap vs Vegas almost always signals missing injury/lineup info
-CANDIDATE_PREFILTER_EDGE = 2.5  # Wider Stage 0 funnel sent to Medic before post-injury re-score
+CANDIDATE_PREFILTER_EDGE = 2.0  # Wider Stage 0 funnel sent to Medic before post-injury re-score
 MAX_AGENT_AUDIT_EDGE = 11.0     # Allow 7.5-11.0 pt edges into Medic to inspect opponent-injury opportunities
-MIN_COVER_PROB = 0.540    # 54.0% calibrated cover probability after 60% market-line shrinkage (~+3.1% EV at -110)
+MIN_COVER_PROB = 0.530    # 53.0% Active Lab cover probability after 60% market shrinkage (~+1.2% EV at -110)
 DEFAULT_MARKET_PRIOR_WEIGHT = 0.60
 
 # Large-df Student-t critical values (calibrated for multi-season NBA sample)
