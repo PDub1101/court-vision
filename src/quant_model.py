@@ -11,12 +11,14 @@ import os
 import json
 import math
 from datetime import datetime, timezone
-from src.data_fetcher import normalize_team_name
+from src.data_fetcher import normalize_team_name, compute_schedule_density
 
 DECISION_BASIS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "decision_basis.json")
 
 EDGE_THRESHOLD = 3.0
 MAX_PLAUSIBLE_EDGE = 7.5  # Guardrail: >7.5 pt gap vs Vegas almost always signals missing injury/lineup info
+CANDIDATE_PREFILTER_EDGE = 2.5  # Wider Stage 0 funnel sent to Medic before post-injury re-score
+MAX_AGENT_AUDIT_EDGE = 11.0     # Allow 7.5-11.0 pt edges into Medic to inspect opponent-injury opportunities
 MIN_COVER_PROB = 0.540    # 54.0% calibrated cover probability after 60% market-line shrinkage (~+3.1% EV at -110)
 DEFAULT_MARKET_PRIOR_WEIGHT = 0.60
 
@@ -194,6 +196,13 @@ def calculate_matchup_projection(game, team_metrics, basis=None):
 
     home_rest = _calc_rest_days(home_stats, game.get("commence_time", ""))
     away_rest = _calc_rest_days(away_stats, game.get("commence_time", ""))
+    home_sched = compute_schedule_density(home_stats, game.get("commence_time", ""))
+    away_sched = compute_schedule_density(away_stats, game.get("commence_time", ""))
+    schedule_context = {
+        "home": home_sched,
+        "away": away_sched,
+        "rest_diff": max(-3.0, min(3.0, float(home_rest - away_rest))),
+    }
 
     # Layer 1: Damped Holt Exponential Smoothing on real chronological Net Rating series
     home_series = home_stats["net_rating_series"]
@@ -361,6 +370,21 @@ def calculate_matchup_projection(game, team_metrics, basis=None):
 
     has_edge = recommended_side is not None
 
+    # Candidate metadata for Stage 0 -> Medic pre-filter (covers 2.5 - 11.0 pt band)
+    if home_edge >= away_edge:
+        candidate_side = home_team
+        candidate_spread = vegas_home_spread
+        candidate_odds = home_odds
+        candidate_direction = "HOME"
+        candidate_book = game.get("home_sportsbook", game["sportsbook"])
+    else:
+        candidate_side = away_team
+        candidate_spread = vegas_away_spread
+        candidate_odds = away_odds
+        candidate_direction = "AWAY"
+        candidate_book = game.get("away_sportsbook", game["sportsbook"])
+    is_agent_candidate = bool(CANDIDATE_PREFILTER_EDGE <= max_edge <= MAX_AGENT_AUDIT_EDGE)
+
     # Quarter-Kelly Optimal Bankroll Fraction (push-aware via calibrated EV)
     full_kelly = max(0.0, (best_ev_pct / 100.0) / best_b)
     quarter_kelly_pct = round(full_kelly * 0.25 * 100.0, 2)
@@ -373,12 +397,22 @@ def calculate_matchup_projection(game, team_metrics, basis=None):
         "sportsbook": selected_book,
         "vegas_home_spread": vegas_home_spread,
         "vegas_away_spread": vegas_away_spread,
+        "home_spread_odds": home_odds,
+        "away_spread_odds": away_odds,
+        "cross_book_spread_range": game.get("cross_book_spread_range", 0.0),
         "projected_home_spread": projected_home_spread,
         "projected_away_spread": projected_away_spread,
         "expected_home_margin": round(expected_home_margin, 1),
         "home_edge": home_edge,
         "away_edge": away_edge,
         "has_edge": has_edge,
+        "is_agent_candidate": is_agent_candidate,
+        "candidate_side": candidate_side,
+        "candidate_spread": candidate_spread,
+        "candidate_odds": candidate_odds,
+        "candidate_direction": candidate_direction,
+        "candidate_book": candidate_book,
+        "schedule_context": schedule_context,
         "edge_points": round(max_edge, 1),
         "recommended_side": recommended_side,
         "target_spread": target_spread,
@@ -415,6 +449,163 @@ def calculate_matchup_projection(game, team_metrics, basis=None):
             "quarter_kelly_pct": quarter_kelly_pct
         }
     }
+
+
+def apply_medic_injury_adjustment(candidate, medic_result, damping=0.5, basis=None):
+    """
+    Stage 1.5 Deterministic Python Re-Score:
+    Applies The Medic's clamped, damped unpriced injury point delta to the Ridge
+    expected margin, optionally widens SE_pred on MEDIUM lineup uncertainty,
+    and recomputes market-shrunk edge, Student-t P(Cover), +EV%, and Quarter-Kelly.
+    Returns (adjusted_candidate, rescore_summary).
+    """
+    if basis is None:
+        basis = load_decision_basis()
+
+    df = basis.get("model_metadata", {}).get("df", 1500)
+    isye = dict(candidate.get("isye_4031", {}))
+    market_prior_w = float(isye.get("market_prior_weight", DEFAULT_MARKET_PRIOR_WEIGHT))
+
+    direction = candidate.get("candidate_direction") or candidate.get("edge_direction") or "NONE"
+    if direction not in ("HOME", "AWAY"):
+        direction = "HOME" if float(candidate.get("home_edge", 0.0)) >= float(candidate.get("away_edge", 0.0)) else "AWAY"
+
+    side_name = candidate.get("candidate_side") or candidate.get("recommended_side") or (
+        candidate["home_team"] if direction == "HOME" else candidate["away_team"]
+    )
+    side_spread = candidate.get("candidate_spread")
+    if side_spread is None:
+        side_spread = candidate.get("target_spread")
+    if side_spread is None:
+        side_spread = candidate["vegas_home_spread"] if direction == "HOME" else candidate["vegas_away_spread"]
+    side_spread = float(side_spread)
+
+    side_odds = candidate.get("candidate_odds")
+    if side_odds is None:
+        side_odds = candidate.get("target_odds")
+    if side_odds is None:
+        side_odds = candidate.get("home_spread_odds" if direction == "HOME" else "away_spread_odds", -110)
+    side_odds = int(side_odds)
+    side_book = candidate.get("candidate_book") or candidate.get("sportsbook", "")
+
+    raw_home_delta = float(medic_result.get("home_unpriced_injury_pts", 0.0) or 0.0)
+    raw_away_delta = float(medic_result.get("away_unpriced_injury_pts", 0.0) or 0.0)
+    home_delta = max(-8.0, min(8.0, raw_home_delta))
+    away_delta = max(-8.0, min(8.0, raw_away_delta))
+
+    raw_net_delta = round(home_delta - away_delta, 2)
+    applied_delta = max(-6.0, min(6.0, round(float(damping) * raw_net_delta, 2)))
+
+    uncertainty = str(medic_result.get("uncertainty_level", "LOW")).upper()
+    if uncertainty not in ("LOW", "MEDIUM", "HIGH"):
+        uncertainty = "MEDIUM"
+    medic_veto = bool(medic_result.get("medic_veto", False))
+
+    raw_expected_margin = float(candidate.get("expected_home_margin", 0.0) or 0.0)
+    raw_edge_points = float(candidate.get("edge_points", 0.0) or 0.0)
+    raw_cover_prob = float(isye.get("cover_prob_pct", 50.0) or 50.0)
+    raw_ev_pct = float(isye.get("ev_pct", 0.0) or 0.0)
+    base_se_pred = float(isye.get("se_pred", 14.95) or 14.95)
+    consensus_home_spread = float(isye.get("consensus_home_spread", candidate.get("vegas_home_spread", 0.0)))
+
+    adj_expected_margin = round(raw_expected_margin + applied_delta, 2)
+    adj_proj_home_spread = round(-adj_expected_margin, 1)
+    adj_proj_away_spread = round(-adj_proj_home_spread, 1)
+    se_bump = 1.0 if uncertainty == "MEDIUM" else 0.0
+    adj_se_pred = round(base_se_pred + se_bump, 2)
+
+    vegas_home_margin = -consensus_home_spread
+    shrunk_home_margin = round((1.0 - market_prior_w) * adj_expected_margin + market_prior_w * vegas_home_margin, 2)
+    shrunk_side_margin = shrunk_home_margin if direction == "HOME" else round(-shrunk_home_margin, 2)
+    shrunk_edge_pts = round(shrunk_side_margin + side_spread, 2)
+
+    adj_raw_edge = round(
+        (float(candidate["vegas_home_spread"]) - adj_proj_home_spread)
+        if direction == "HOME"
+        else (float(candidate["vegas_away_spread"]) - adj_proj_away_spread),
+        1,
+    )
+
+    side_b = compute_decimal_profit_multiplier(side_odds)
+    side_breakeven = compute_implied_breakeven(side_odds)
+    adj_prob, adj_push, adj_ev_pct = _evaluate_side_cover(
+        shrunk_side_margin, side_spread, side_b, adj_se_pred, df
+    )
+    adj_prob_pct = round(adj_prob * 100.0, 1)
+    adj_ev_rounded = round(adj_ev_pct, 2)
+    full_kelly = max(0.0, (adj_ev_pct / 100.0) / side_b)
+    adj_q_kelly_pct = round(full_kelly * 0.25 * 100.0, 2)
+
+    gate_reasons = []
+    if medic_veto:
+        gate_reasons.append("Medic vetoed due to unpriced injury risk")
+    if uncertainty == "HIGH":
+        gate_reasons.append("High lineup uncertainty")
+    if adj_raw_edge < EDGE_THRESHOLD:
+        gate_reasons.append(f"Adjusted edge ({adj_raw_edge:+g} pts) below {EDGE_THRESHOLD} pt minimum")
+    if adj_raw_edge > MAX_PLAUSIBLE_EDGE:
+        gate_reasons.append(f"Adjusted edge ({adj_raw_edge:+g} pts) exceeds {MAX_PLAUSIBLE_EDGE} pt sanity cap")
+    if adj_prob < MIN_COVER_PROB:
+        gate_reasons.append(f"Adjusted P(Cover) ({adj_prob_pct}%) below {MIN_COVER_PROB*100:.1f}% threshold")
+    if adj_ev_pct <= 0.0:
+        gate_reasons.append(f"Adjusted EV ({adj_ev_rounded:+.2f}%) is non-positive")
+
+    passes_gate = len(gate_reasons) == 0
+
+    isye.update({
+        "raw_cover_prob_pct": raw_cover_prob,
+        "raw_ev_pct": raw_ev_pct,
+        "raw_se_pred": base_se_pred,
+        "medic_home_delta_pts": home_delta,
+        "medic_away_delta_pts": away_delta,
+        "medic_applied_delta_pts": applied_delta,
+        "shrunk_home_margin": shrunk_home_margin,
+        "shrunk_edge_points": shrunk_edge_pts,
+        "se_pred": adj_se_pred,
+        "push_prob_pct": round(adj_push * 100.0, 1),
+        "cover_prob_pct": adj_prob_pct,
+        "breakeven_prob_pct": round(side_breakeven * 100.0, 1),
+        "ev_pct": adj_ev_rounded,
+        "quarter_kelly_pct": adj_q_kelly_pct,
+    })
+
+    adjusted = dict(candidate)
+    adjusted.update({
+        "sportsbook": side_book,
+        "recommended_side": side_name,
+        "target_spread": side_spread,
+        "target_odds": side_odds,
+        "edge_direction": direction,
+        "projected_home_spread": adj_proj_home_spread,
+        "projected_away_spread": adj_proj_away_spread,
+        "expected_home_margin": round(adj_expected_margin, 1),
+        "edge_points": adj_raw_edge,
+        "raw_expected_home_margin": round(raw_expected_margin, 1),
+        "raw_edge_points": round(raw_edge_points, 1),
+        "medic_applied_delta_pts": applied_delta,
+        "isye_4031": isye,
+    })
+
+    rescore_summary = {
+        "damping": damping,
+        "home_delta_clamped": home_delta,
+        "away_delta_clamped": away_delta,
+        "raw_net_home_delta": raw_net_delta,
+        "applied_home_delta": applied_delta,
+        "uncertainty_level": uncertainty,
+        "se_pred_before": base_se_pred,
+        "se_pred_after": adj_se_pred,
+        "edge_before": round(raw_edge_points, 1),
+        "edge_after": adj_raw_edge,
+        "cover_prob_before": raw_cover_prob,
+        "cover_prob_after": adj_prob_pct,
+        "ev_before": raw_ev_pct,
+        "ev_after": adj_ev_rounded,
+        "quarter_kelly_after": adj_q_kelly_pct,
+        "passes_gate": passes_gate,
+        "gate_reasons": gate_reasons,
+    }
+    return adjusted, rescore_summary
 
 
 def analyze_slate(games, team_metrics):
