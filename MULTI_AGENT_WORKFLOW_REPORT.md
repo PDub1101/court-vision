@@ -48,7 +48,7 @@ flowchart TD
 
 ### Stage 0 — Quantitative Pre-Filter & Enrichment (`src/quant_model.py`, `src/data_fetcher.py`)
 - Evaluates the full daily NBA slate with `courtvision_srs_ridge_v3` (Opponent-Adjusted SRS + Damped Holt EWMA + Chronological Ridge + 60% Market-Line Shrinkage).
-- Routes candidates in the **`2.5–11.0` pt raw edge band** (up to **6 candidates/day**, sorted by edge) into the multi-agent funnel:
+- Routes candidates in the **`2.0–11.0` pt raw edge band** (up to **8 candidates/day**, sorted by edge) into the multi-agent funnel (Active Lab preset: `EDGE_THRESHOLD = 2.5` pts, `MIN_COVER_PROB = 53.0%`).
   - `2.5–3.0` pt borderline plays can be checked for returning-star boosts.
   - `7.5–11.0` pt extreme gaps can be audited for *opponent* injuries rather than blind-blocked.
 - Enriches each candidate matchup **only** (never the full 30-team injured pool):
@@ -66,6 +66,7 @@ flowchart TD
   - `uncertainty_level` (`"LOW" | "MEDIUM" | "HIGH"`)
   - `medic_veto` (`bool`)
   - `summary` (`str`)
+- **Active Lab policy:** Hard `medic_veto = True` applies strictly to **confirmed `Out` / `Doubtful`** fresh star/key-starter absences (`missed <= 2/5`). **`Questionable` / `Day-To-Day`** stars receive a probabilistic point haircut (`-1.5` to `-3.0` pts) + `uncertainty_level = "MEDIUM"` (triggering the `+1.0` pt `SE_pred` bump and smaller Quarter-Kelly stake) instead of an automatic veto.
 - **Hard Python guardrail:** Even if the LLM fails to flag it, Python forces `medic_veto = True` and `uncertainty_level = "HIGH"` if a **`≥ 22 PPG` player on the recommended side** is `Out` or `Doubtful` with **`missed_last_5 <= 1`**.
 
 ### Stage 1.5 — Deterministic Python Re-Score (`src/quant_model.py:apply_medic_injury_adjustment`)
@@ -75,8 +76,8 @@ flowchart TD
 - **Short-circuit gate:** Stops immediately and returns `VETO` if any of these fail:
   - `medic_veto == True`
   - `uncertainty_level == "HIGH"`
-  - `adj_raw_edge < 3.0` pts or `adj_raw_edge > 7.5` pts
-  - `adj_cover_prob < 54.0%` or `adj_ev_pct <= 0.0%`
+  - `adj_raw_edge < 2.5` pts or `adj_raw_edge > 7.5` pts
+  - `adj_cover_prob < 53.0%` or `adj_ev_pct <= 0.0%`
 
 ### Agent 2 — The Scout (`src/agents/scout.py`)
 - **Role:** Audit non-injury traps that cleared The Medic & Stage 1.5.
