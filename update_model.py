@@ -36,7 +36,7 @@ from src.forecaster import run_30day_monte_carlo, estimate_shrunk_win_rate
 DATA_OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "data", "courtvision_data.js")
 DOCS_DATA_PATH = os.path.join(os.path.dirname(__file__), "docs", "courtvision_data.js")
 ROOT_DATA_PATH = os.path.join(os.path.dirname(__file__), "courtvision_data.js")
-MAX_DAILY_CANDIDATES = 6
+MAX_DAILY_CANDIDATES = 8
 
 
 def export_web_payload(all_projections, evaluated_picks, mode="all"):
