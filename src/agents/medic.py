@@ -120,10 +120,9 @@ Rules for Your Valuation:
 1. If a player has `missed 4/5 recent` or `missed 5/5 recent`, their absence is **ALREADY baked into our trailing Holt EWMA rating** — assign `0.0` (do NOT double-count!).
 2. Only assign negative point deltas (between `-8.0` and `0.0`) for **brand-new or newly worsened** Out/Doubtful rotation absences (`missed 0/5`, `1/5`, or `2/5 recent`). Sign convention: negative hurts that team (e.g., `-3.5` for a newly out All-Star). Reserve positive values (`+0.5` to `+3.0`) strictly for a major starter returning after missing recent games.
 3. Deep bench players (<12 MPG, <6 PPG) are ~`0.0` pts.
-4. Set `medic_veto = true` ONLY if:
-   - A core star/key starter on the **recommended side ({side})** is newly Out/Doubtful (`missed <= 2/5`), OR
-   - A high-impact star on **{side}** (`>= 20 PPG`) is Questionable/Day-To-Day with a clear risk of sitting (`est_swing_if_out >= 4.0`).
-5. Set `uncertainty_level`: `"LOW"` (clear report), `"MEDIUM"` (minor/moderate Questionable rotation player), or `"HIGH"` (major star status unresolved or severe depleted roster).
+4. Set `medic_veto = true` ONLY when a core star/key starter on the **recommended side ({side})** is **confirmed `Out` or `Doubtful`** and newly absent (`missed <= 2/5 recent`).
+5. For **`Questionable` or `Day-To-Day`** stars on **{side}**, do **NOT** set `medic_veto = true` solely for Questionable/Day-To-Day status — instead list them in `key_questionable`, apply a probabilistic point haircut (e.g., `-1.5` to `-3.0` pts depending on likelihood and impact) to that team's `unpriced_injury_pts`, and set `uncertainty_level = "MEDIUM"` (reserve `"HIGH"` for confirmed fresh star absences or severely depleted rosters).
+6. Set `uncertainty_level`: `"LOW"` (clear report), `"MEDIUM"` (Questionable/Day-To-Day star or moderate rotation uncertainty), or `"HIGH"` (confirmed fresh core-star absence or severely depleted roster).
 
 Return ONLY valid JSON matching this schema:
 {{
