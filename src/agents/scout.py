@@ -32,7 +32,7 @@ def _fallback_scout(candidate, rescore, market_ctx, schedule_ctx, errors):
         triggered.append("RULE-STEAM-GUARD")
         reasons.append(f"Line moved {pick_move:+.1f} pts against {side} since morning snapshot.")
 
-    if direction == "AWAY" and (is_b2b or (is_3_in_4 and rest_diff > 0)) and cover_prob < 57.5:
+    if direction == "AWAY" and (is_b2b or (is_3_in_4 and rest_diff > 0)) and cover_prob < 56.0:
         fatigue_risk = "HIGH"
         scout_veto = True
         triggered.append("RULE-REST-003")
@@ -149,7 +149,7 @@ Return ONLY valid JSON:
     # Hard Python guardrail for RULE-REST-003
     side_sched = home_s if direction == "HOME" else away_s
     cover_prob = float((rescore or {}).get("cover_prob_after", 54.0))
-    if direction == "AWAY" and side_sched.get("is_b2b") and float(rest_diff or 0.0) > 0 and cover_prob < 56.5:
+    if direction == "AWAY" and side_sched.get("is_b2b") and float(rest_diff or 0.0) > 0 and cover_prob < 55.5:
         fatigue = "HIGH"
         scout_veto = True
         if "RULE-REST-003" not in triggered:
