@@ -2,11 +2,21 @@ name: CourtVision Daily Pipeline & Auto-Grader
 
 on:
   schedule:
-    # 8:07 AM EST (13:07 UTC) - Morning Auto-Grader & Settlement (off-peak cron minute)
+    # 8:07 AM EST (13:07 UTC) - Morning Auto-Grader, Loss Post-Mortems & Opening Line Snapshots
     - cron: '7 13 * * *'
-    # 6:15 PM EST (23:15 UTC) - Pre-Tip Odds, 30-Team Metrics, Live Injury Audit & Staking
+    # 6:15 PM EST (23:15 UTC) - Pre-Tip Multi-Agent Audit (Medic -> Re-Score -> Scout -> Chair) & Staking
     - cron: '15 23 * * *'
-  workflow_dispatch: # Allows manual trigger from GitHub UI anytime
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pipeline execution mode'
+        required: false
+        default: 'pretip'
+        type: choice
+        options:
+          - pretip
+          - morning
+          - all
 
 permissions:
   contents: write
@@ -31,12 +41,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Determine Pipeline Mode
+        id: mode_step
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode || 'pretip' }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "7 13 * * *" ]; then
+            echo "mode=morning" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=pretip" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Execute CourtVision Pipeline
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python update_model.py
+          python update_model.py --mode "${{ steps.mode_step.outputs.mode }}"
 
       - name: Commit & Push Updated Data to GitHub Pages
         run: |
@@ -46,7 +67,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Automated update: Bankroll ledger & daily predictions [skip ci]"
+            git commit -m "Automated update (${{ steps.mode_step.outputs.mode }}): Bankroll ledger & daily predictions [skip ci]"
             git pull --rebase origin main || true
             git push
           fi
