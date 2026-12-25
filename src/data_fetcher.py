@@ -6,8 +6,10 @@ and live NBA injury reports via ESPN Public Injuries API.
 """
 
 import os
+import re
+import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import numpy as np
 import requests
 from requests.adapters import HTTPAdapter
@@ -18,6 +20,8 @@ load_dotenv()
 
 ODDS_API_KEY = os.getenv("THE_ODDS_API_KEY", "")
 PREFERRED_BOOKMAKERS = ["draftkings", "fanduel", "betmgm", "williamhill_us"]
+LINE_SNAPSHOTS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "line_snapshots.json")
+_ATHLETE_OVERVIEW_CACHE = {}
 
 # Normalize team name discrepancies between The Odds API, nba_api, and ESPN
 TEAM_NAME_ALIASES = {
@@ -167,6 +171,7 @@ def get_espn_public_nba_slate(session=None):
                 "away_sportsbook": sportsbook,
                 "home_spread": round(float(home_spread), 1),
                 "consensus_home_spread": round(float(home_spread), 1),
+                "cross_book_spread_range": 0.0,
                 "home_spread_odds": -110,
                 "away_spread": round(float(-home_spread), 1),
                 "away_spread_odds": -110,
@@ -248,6 +253,7 @@ def parse_odds_response(events):
         best_home_spread, best_home_odds, home_book = max(home_offers, key=lambda x: (x[0], x[1]))
         best_away_spread, best_away_odds, away_book = max(away_offers, key=lambda x: (x[0], x[1]))
         consensus_home_spread = round(float(np.median(all_home_points)), 1) if all_home_points else round(best_home_spread, 1)
+        cross_book_spread_range = round(float(max(all_home_points) - min(all_home_points)), 1) if len(all_home_points) >= 2 else 0.0
         sportsbook_label = home_book if home_book == away_book else f"{home_book} / {away_book}"
 
         home_ml = None
@@ -274,6 +280,7 @@ def parse_odds_response(events):
             "away_sportsbook": away_book,
             "home_spread": round(best_home_spread, 1),
             "consensus_home_spread": consensus_home_spread,
+            "cross_book_spread_range": cross_book_spread_range,
             "home_spread_odds": best_home_odds,
             "away_spread": round(best_away_spread, 1),
             "away_spread_odds": best_away_odds,
@@ -414,6 +421,7 @@ def _fetch_single_espn_team_profile(session, team_id, team_name):
 
         home_c = next((c for c in competitors if c.get("homeAway") == "home"), None)
         away_c = next((c for c in competitors if c.get("homeAway") == "away"), None)
+        is_home = bool(home_c and str(home_c.get("team", {}).get("id", "")) == str(team_id))
         ev_id = str(ev.get("id", ""))
         if home_c and away_c and ev_id:
             h_sc = _extract_score_value(home_c.get("score"))
@@ -429,7 +437,7 @@ def _fetch_single_espn_team_profile(session, team_id, team_name):
         margin = my_score - opp_score
         # Convert raw game margin to per-100-possession Net Rating estimate
         game_nrtg = round(margin * (100.0 / pace), 2)
-        completed_games.append((dt, margin, game_nrtg, my_score, opp_score))
+        completed_games.append((dt, margin, game_nrtg, my_score, opp_score, is_home))
 
     completed_games.sort(key=lambda x: x[0])
     if len(completed_games) < 3:
@@ -463,6 +471,14 @@ def _fetch_single_espn_team_profile(session, team_id, team_name):
     off_rating = round(avg_pts_for * (100.0 / pace), 2)
     def_rating = round(avg_pts_against * (100.0 / pace), 2)
 
+    recent_game_dates = [g[0].date().isoformat() for g in recent]
+    road_trip_games = 0
+    for g in reversed(completed_games):
+        if not g[5]:
+            road_trip_games += 1
+        else:
+            break
+
     profile = {
         "net_rating": avg_nrtg,
         "season_net_rating": season_nrtg,
@@ -474,6 +490,8 @@ def _fetch_single_espn_team_profile(session, team_id, team_name):
         "pace": pace,
         "rest_days": rest_days,
         "last_game_date": last_game_dt.isoformat(),
+        "recent_game_dates": recent_game_dates,
+        "road_trip_games": road_trip_games,
         "last_margin_shock": last_margin_shock,
         "games_played": len(completed_games),
         "source": "espn_live",
@@ -571,10 +589,75 @@ def get_team_advanced_metrics():
     return metrics
 
 
+def _extract_athlete_id(athlete_obj):
+    """Extracts ESPN numeric athlete ID from id field or profile links."""
+    if not isinstance(athlete_obj, dict):
+        return None
+    if athlete_obj.get("id"):
+        return str(athlete_obj["id"])
+    for link in athlete_obj.get("links") or []:
+        href = (link or {}).get("href") or ""
+        m = re.search(r"/id/(\d+)", href)
+        if m:
+            return m.group(1)
+    return None
+
+
+def compute_schedule_density(team_stats, commence_iso=""):
+    """
+    Computes deterministic schedule fatigue flags relative to game tipoff date:
+    rest_days, is_b2b, is_3_in_4, is_4_in_6, road_trip_games.
+    """
+    team_stats = team_stats or {}
+    recent_dates_raw = team_stats.get("recent_game_dates") or []
+    road_trip_games = int(team_stats.get("road_trip_games", 0) or 0)
+
+    tip_date = None
+    if commence_iso:
+        try:
+            tip_date = datetime.fromisoformat(commence_iso.replace("Z", "+00:00")).date()
+        except Exception:
+            tip_date = None
+    if tip_date is None:
+        tip_date = datetime.now(timezone.utc).date()
+
+    parsed_dates = []
+    for ds in recent_dates_raw:
+        try:
+            parsed_dates.append(datetime.fromisoformat(str(ds)[:10]).date())
+        except Exception:
+            continue
+
+    if parsed_dates:
+        prior_dates = [d for d in parsed_dates if d < tip_date]
+    else:
+        prior_dates = []
+
+    if prior_dates:
+        last_d = max(prior_dates)
+        rest_days = max(0, min(5, (tip_date - last_d).days - 1))
+        games_last_3d = sum(1 for d in prior_dates if 1 <= (tip_date - d).days <= 3)
+        games_last_5d = sum(1 for d in prior_dates if 1 <= (tip_date - d).days <= 5)
+    else:
+        rest_days = int(team_stats.get("rest_days", 1))
+        games_last_3d = 1 if rest_days == 0 else 0
+        games_last_5d = 1 if rest_days == 0 else 0
+
+    return {
+        "rest_days": rest_days,
+        "is_b2b": rest_days == 0,
+        "is_3_in_4": games_last_3d >= 2,
+        "is_4_in_6": games_last_5d >= 3,
+        "games_last_3d": games_last_3d,
+        "games_last_5d": games_last_5d,
+        "road_trip_games": road_trip_games,
+    }
+
+
 def get_live_nba_injuries():
     """
     Fetches live NBA injury reports for all teams from ESPN's public Injuries API.
-    Returns dict: {normalized_team_name: [{"player": str, "status": str, "comment": str}, ...]}
+    Preserves athlete_id, position, update date, short/long comments, and return date.
     """
     session = _build_http_session()
     injuries_by_team = {}
@@ -589,13 +672,26 @@ def get_live_nba_injuries():
             entries = []
             for inj in team_entry.get("injuries", []):
                 status = (inj.get("status") or "").strip()
-                athlete = (inj.get("athlete") or {}).get("displayName", "Unknown")
-                comment = (inj.get("shortComment") or "").strip()
+                athlete = inj.get("athlete") or {}
+                athlete_name = athlete.get("displayName", "Unknown")
+                athlete_id = _extract_athlete_id(athlete)
+                pos_obj = athlete.get("position") or {}
+                position = pos_obj.get("abbreviation") or pos_obj.get("displayName") or ""
+                short_comment = (inj.get("shortComment") or "").strip()
+                long_comment = (inj.get("longComment") or "").strip()
+                details = inj.get("details") or {}
                 if status in ("Out", "Doubtful", "Questionable", "Day-To-Day"):
                     entries.append({
-                        "player": athlete,
+                        "player": athlete_name,
+                        "athlete_id": athlete_id,
+                        "position": position,
                         "status": status,
-                        "comment": comment,
+                        "date": (inj.get("date") or "").strip(),
+                        "comment": short_comment,
+                        "long_comment": long_comment[:450],
+                        "injury_type": (details.get("type") or "").strip(),
+                        "injury_detail": (details.get("detail") or "").strip(),
+                        "return_date": (details.get("returnDate") or "").strip(),
                     })
             if team_name:
                 injuries_by_team[team_name] = entries
@@ -607,10 +703,166 @@ def get_live_nba_injuries():
     return injuries_by_team
 
 
+def _fetch_athlete_overview(session, athlete_id):
+    """
+    Fetches cached regular-season PPG/MPG/GP/REB/AST and recent game dates
+    from ESPN's public athlete overview API.
+    """
+    if not athlete_id:
+        return None
+    if athlete_id in _ATHLETE_OVERVIEW_CACHE:
+        return _ATHLETE_OVERVIEW_CACHE[athlete_id]
+
+    url = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{athlete_id}/overview"
+    try:
+        resp = session.get(url, timeout=6)
+        if resp.status_code != 200:
+            return None
+        data = resp.json()
+        stats_block = data.get("statistics") or {}
+        labels = stats_block.get("labels") or []
+        splits = stats_block.get("splits") or []
+        reg = next((sp for sp in splits if "regular" in str(sp.get("displayName", "")).lower()), None)
+        if reg is None and splits:
+            reg = splits[0]
+
+        def _get_stat(label):
+            if not reg or label not in labels:
+                return None
+            idx = labels.index(label)
+            vals = reg.get("stats") or []
+            if idx >= len(vals):
+                return None
+            try:
+                return float(str(vals[idx]).replace(",", ""))
+            except ValueError:
+                return None
+
+        gp = _get_stat("GP")
+        mpg = _get_stat("MIN")
+        ppg = _get_stat("PTS")
+        reb = _get_stat("REB")
+        ast = _get_stat("AST")
+
+        played_dates = set()
+        events = (data.get("gameLog") or {}).get("events") or {}
+        if isinstance(events, dict):
+            for ev in events.values():
+                gd = (ev or {}).get("gameDate") or ""
+                if gd:
+                    played_dates.add(str(gd)[:10])
+
+        result = {
+            "gp": int(gp) if gp is not None else None,
+            "mpg": round(mpg, 1) if mpg is not None else None,
+            "ppg": round(ppg, 1) if ppg is not None else None,
+            "reb": round(reb, 1) if reb is not None else None,
+            "ast": round(ast, 1) if ast is not None else None,
+            "played_dates": sorted(played_dates),
+        }
+        _ATHLETE_OVERVIEW_CACHE[athlete_id] = result
+        return result
+    except Exception:
+        return None
+
+
+def _compute_missed_last_5(played_dates, team_recent_dates):
+    """
+    Counts how many of the team's last 5 completed games the player missed,
+    using +/- 1 day tolerance for UTC/local date boundary shifts.
+    """
+    if not team_recent_dates:
+        return None
+    last_5 = team_recent_dates[-5:]
+    if not played_dates:
+        return len(last_5)
+
+    p_dates = []
+    for ds in played_dates:
+        try:
+            p_dates.append(datetime.fromisoformat(str(ds)[:10]).date())
+        except Exception:
+            continue
+
+    missed = 0
+    for ts in last_5:
+        try:
+            td = datetime.fromisoformat(str(ts)[:10]).date()
+        except Exception:
+            continue
+        if not any(abs((td - pd).days) <= 1 for pd in p_dates):
+            missed += 1
+    return missed
+
+
+def enrich_matchup_injuries(home_team, away_team, injuries_by_team, team_metrics=None, session=None):
+    """
+    Enriches live injury records ONLY for the two teams in a candidate matchup with
+    regular-season PPG/MPG/GP/REB/AST and missed_last_5 (new vs baked-in absence).
+    """
+    session = session or _build_http_session()
+    team_metrics = team_metrics or {}
+    home_key = normalize_team_name(home_team)
+    away_key = normalize_team_name(away_team)
+
+    home_raw = [dict(i) for i in injuries_by_team.get(home_key, [])]
+    away_raw = [dict(i) for i in injuries_by_team.get(away_key, [])]
+
+    priority = {"Out": 0, "Doubtful": 1, "Questionable": 2, "Day-To-Day": 3}
+    home_raw.sort(key=lambda x: priority.get(x["status"], 9))
+    away_raw.sort(key=lambda x: priority.get(x["status"], 9))
+
+    to_fetch = []
+    for item in (home_raw[:8] + away_raw[:8]):
+        aid = item.get("athlete_id")
+        if aid and aid not in _ATHLETE_OVERVIEW_CACHE:
+            to_fetch.append(aid)
+
+    if to_fetch:
+        unique_ids = list(dict.fromkeys(to_fetch))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = {pool.submit(_fetch_athlete_overview, session, aid): aid for aid in unique_ids}
+            for fut in as_completed(futs):
+                try:
+                    fut.result()
+                except Exception:
+                    pass
+
+    home_dates = (team_metrics.get(home_key) or {}).get("recent_game_dates") or []
+    away_dates = (team_metrics.get(away_key) or {}).get("recent_game_dates") or []
+
+    def _apply(inj_list, team_dates):
+        enriched = []
+        for item in inj_list:
+            ov = _ATHLETE_OVERVIEW_CACHE.get(item.get("athlete_id"))
+            if ov:
+                item["ppg"] = ov.get("ppg")
+                item["mpg"] = ov.get("mpg")
+                item["gp"] = ov.get("gp")
+                item["reb"] = ov.get("reb")
+                item["ast"] = ov.get("ast")
+                item["missed_last_5"] = _compute_missed_last_5(ov.get("played_dates"), team_dates)
+            else:
+                item["ppg"] = item.get("ppg")
+                item["mpg"] = item.get("mpg")
+                item["gp"] = item.get("gp")
+                item["missed_last_5"] = item.get("missed_last_5")
+            enriched.append(item)
+        return enriched
+
+    home_inj = _apply(home_raw, home_dates)
+    away_inj = _apply(away_raw, away_dates)
+
+    # Return in unified structure via format_matchup_injury_context
+    return format_matchup_injury_context(
+        home_key, away_key, {home_key: home_inj, away_key: away_inj}
+    )
+
+
 def format_matchup_injury_context(home_team, away_team, injuries_by_team):
     """
-    Formats a concise, structured injury briefing for a matchup to pass into the veto engine.
-    Also returns counts of confirmed OUT/Doubtful players for each side.
+    Formats a concise, structured injury briefing for a matchup to pass into the Medic agent.
+    Preserves enriched PPG/MPG/missed_last_5/date/long_comment fields when present.
     """
     home_key = normalize_team_name(home_team)
     away_key = normalize_team_name(away_team)
@@ -621,8 +873,28 @@ def format_matchup_injury_context(home_team, away_team, injuries_by_team):
         if not inj_list:
             return f"{team_label}: No listed injuries."
         priority = {"Out": 0, "Doubtful": 1, "Questionable": 2, "Day-To-Day": 3}
-        sorted_inj = sorted(inj_list, key=lambda x: priority.get(x["status"], 9))
-        lines = [f"- {i['player']} ({i['status']}): {i['comment']}" for i in sorted_inj[:8]]
+        sorted_inj = sorted(
+            inj_list,
+            key=lambda x: (priority.get(x["status"], 9), -(float(x["ppg"]) if x.get("ppg") is not None else -1.0)),
+        )
+        lines = []
+        for i in sorted_inj[:8]:
+            stats_parts = []
+            if i.get("position"):
+                stats_parts.append(str(i["position"]))
+            if i.get("ppg") is not None:
+                stats_parts.append(f"{i['ppg']:.1f} PPG")
+            if i.get("mpg") is not None:
+                stats_parts.append(f"{i['mpg']:.1f} MPG")
+            if i.get("missed_last_5") is not None:
+                stats_parts.append(f"missed {i['missed_last_5']}/5 recent")
+            if i.get("date"):
+                stats_parts.append(f"upd {str(i['date'])[:10]}")
+            meta_str = f" [{', '.join(stats_parts)}]" if stats_parts else ""
+            note = i.get("long_comment") or i.get("comment") or ""
+            if len(note) > 220:
+                note = note[:217] + "..."
+            lines.append(f"- {i['player']} ({i['status']}){meta_str}: {note}")
         return f"{team_label} Injuries ({len(inj_list)} listed):\n" + "\n".join(lines)
 
     text = _fmt(away_key, away_inj) + "\n" + _fmt(home_key, home_inj)
@@ -634,4 +906,113 @@ def format_matchup_injury_context(home_team, away_team, injuries_by_team):
         "away_out_count": away_out,
         "home_injuries": home_inj,
         "away_injuries": away_inj,
+    }
+
+
+def _snapshot_matchup_key(home_team, away_team):
+    return f"{normalize_team_name(away_team)} @ {normalize_team_name(home_team)}"
+
+
+def load_line_snapshots():
+    if os.path.exists(LINE_SNAPSHOTS_PATH):
+        try:
+            with open(LINE_SNAPSHOTS_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {"days": {}}
+    return {"days": {}}
+
+
+def save_line_snapshots(games):
+    """
+    Saves earliest morning/opening spread snapshot per game per UTC date,
+    retaining the last 7 days for steam/line-movement tracking by the Scout agent.
+    """
+    if not games:
+        return load_line_snapshots()
+
+    store = load_line_snapshots()
+    days = store.setdefault("days", {})
+    now_iso = datetime.now(timezone.utc).isoformat()
+
+    for g in games:
+        day_key = (g.get("commence_time") or now_iso)[:10]
+        bucket = days.setdefault(day_key, {})
+        gid = str(g.get("game_id", ""))
+        mkey = _snapshot_matchup_key(g.get("home_team", ""), g.get("away_team", ""))
+        key = gid or mkey
+        if key not in bucket and mkey not in bucket:
+            bucket[key] = {
+                "game_id": gid,
+                "matchup": mkey,
+                "home_team": normalize_team_name(g.get("home_team", "")),
+                "away_team": normalize_team_name(g.get("away_team", "")),
+                "opening_home_spread": g.get("home_spread"),
+                "opening_consensus_home_spread": g.get("consensus_home_spread", g.get("home_spread")),
+                "opening_sportsbook": g.get("sportsbook", ""),
+                "captured_at": now_iso,
+            }
+
+    # Keep only the most recent 7 dates
+    sorted_days = sorted(days.keys())
+    for old_day in sorted_days[:-7]:
+        del days[old_day]
+
+    store["last_updated"] = now_iso
+    os.makedirs(os.path.dirname(LINE_SNAPSHOTS_PATH), exist_ok=True)
+    with open(LINE_SNAPSHOTS_PATH, "w", encoding="utf-8") as f:
+        json.dump(store, f, indent=2)
+    return store
+
+
+def compute_line_movement(game, edge_direction="NONE", snapshots_store=None):
+    """
+    Compares current spread against the earliest saved morning snapshot for the game.
+    pick_line_move_pts > 0 means the line moved in favor of our pick (good / steam with us);
+    pick_line_move_pts < 0 means the line moved against our pick (sharp steam warning).
+    """
+    store = snapshots_store if snapshots_store is not None else load_line_snapshots()
+    days = store.get("days", {})
+    day_key = (game.get("commence_time") or datetime.now(timezone.utc).isoformat())[:10]
+    bucket = days.get(day_key, {})
+
+    gid = str(game.get("game_id", ""))
+    mkey = _snapshot_matchup_key(game.get("home_team", ""), game.get("away_team", ""))
+    snap = bucket.get(gid)
+    if snap is None:
+        snap = next((v for v in bucket.values() if v.get("matchup") == mkey), None)
+
+    curr_home = game.get("consensus_home_spread", game.get("vegas_home_spread", game.get("home_spread")))
+    cross_range = float(game.get("cross_book_spread_range", 0.0) or 0.0)
+
+    if snap is None or curr_home is None or snap.get("opening_consensus_home_spread") is None:
+        return {
+            "has_opening_snapshot": False,
+            "opening_home_spread": None,
+            "current_home_spread": float(curr_home) if curr_home is not None else None,
+            "home_line_move_pts": 0.0,
+            "pick_line_move_pts": 0.0,
+            "cross_book_spread_range": cross_range,
+            "captured_at": None,
+        }
+
+    open_home = float(snap["opening_consensus_home_spread"])
+    curr_home_f = float(curr_home)
+    # If home spread moves from -3.5 to -5.5 (-2.0), market moved TOWARD home (+2.0 home strength)
+    home_strength_shift = round(open_home - curr_home_f, 1)
+    if edge_direction == "HOME":
+        pick_move = home_strength_shift
+    elif edge_direction == "AWAY":
+        pick_move = round(-home_strength_shift, 1)
+    else:
+        pick_move = 0.0
+
+    return {
+        "has_opening_snapshot": True,
+        "opening_home_spread": open_home,
+        "current_home_spread": curr_home_f,
+        "home_line_move_pts": round(curr_home_f - open_home, 1),
+        "pick_line_move_pts": pick_move,
+        "cross_book_spread_range": cross_range,
+        "captured_at": snap.get("captured_at"),
     }
