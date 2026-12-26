@@ -104,8 +104,18 @@
         "opening_consensus_home_spread": 8.5,
         "opening_sportsbook": "LowVig.ag / BetMGM",
         "captured_at": "2026-12-26T02:56:46.067248+00:00"
+      },
+      "3301eda55963f5f3b07831c63daf38c8": {
+        "game_id": "3301eda55963f5f3b07831c63daf38c8",
+        "matchup": "Detroit Pistons @ Chicago Bulls",
+        "home_team": "Chicago Bulls",
+        "away_team": "Detroit Pistons",
+        "opening_home_spread": 4.5,
+        "opening_consensus_home_spread": 4.5,
+        "opening_sportsbook": "LowVig.ag",
+        "captured_at": "2026-12-26T17:59:50.970247+00:00"
       }
     }
   },
-  "last_updated": "2026-12-26T02:56:46.067248+00:00"
+  "last_updated": "2026-12-26T17:59:50.970247+00:00"
 }
