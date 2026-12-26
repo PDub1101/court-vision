@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -7.9,
-    "mad": 11.96,
-    "tracking_signal": -0.66,
+    "cfe": -16.7,
+    "mad": 11.91,
+    "tracking_signal": -1.4,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 15.0,
-    "interval_coverage_50_pct": 39.7,
-    "interval_coverage_80_pct": 61.6,
-    "interval_coverage_95_pct": 83.6,
+    "out_of_sample_rmse": 14.93,
+    "interval_coverage_50_pct": 40.5,
+    "interval_coverage_80_pct": 62.2,
+    "interval_coverage_95_pct": 83.8,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1075,6 +1075,28 @@
           "latency_ms": 873,
           "errors": []
         }
+      },
+      {
+        "date": "2026-12-26",
+        "matchup": "Denver Nuggets @ Golden State Warriors",
+        "predicted_home_margin": 0.8,
+        "observed_home_margin": -8,
+        "residual_e": -8.8,
+        "studentized_r": -0.59,
+        "se_pred": 14.95,
+        "se_mean": 0.71,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "MODEL_MISS",
+          "key_factor": "The model projected a +0.8 home margin with neutral CLV, but Denver outperformed expectations resulting in a -8.8 residual loss.",
+          "actionable_takeaway": "No rule adjustment needed as the play met all structural criteria and zeroed out on CLV; variance in team power ratings occurred.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 3853,
+          "errors": []
+        }
       }
     ]
   },
@@ -1110,5 +1132,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-26T02:56:45Z"
+  "last_updated": "2026-12-26T16:03:13Z"
 }

@@ -1,29 +1,29 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 954.15,
+    "current_balance": 935.07,
     "available_cash": 924.48,
-    "in_play_equity": 29.67,
-    "total_profit_loss": -45.85,
-    "roi_percent": -4.58,
+    "in_play_equity": 10.59,
+    "total_profit_loss": -64.93,
+    "roi_percent": -6.49,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 74,
+    "total_bets": 75,
     "wins": 38,
-    "losses": 36,
+    "losses": 37,
     "pushes": 0,
-    "win_rate_percent": 51.4,
-    "current_streak": "L1",
+    "win_rate_percent": 50.7,
+    "current_streak": "L2",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
-    "max_drawdown_percent": -25.07,
-    "average_edge_points": 6.85,
+    "max_drawdown_percent": -25.24,
+    "average_edge_points": 6.81,
     "clv_beat_rate_percent": 11.1,
-    "current_drawdown_percent": 1.4,
-    "in_play_exposure_percent": 3.11,
-    "average_clv_points": -1.31,
+    "current_drawdown_percent": 3.37,
+    "in_play_exposure_percent": 1.13,
+    "average_clv_points": -1.24,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
@@ -119,7 +119,9 @@
         }
       },
       "status": "PENDING"
-    },
+    }
+  ],
+  "settled_bets": [
     {
       "bet_id": "bet_20261226_025659_gol",
       "game_id": "85a2379bc49135f2759709e55af0c4c6",
@@ -207,10 +209,18 @@
           "model_used": "gemini-3.5-flash-lite"
         }
       },
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 3.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Denver Nuggets 116 - Golden State Warriors 108",
+      "cover_margin": -4.5,
+      "net_pnl": -19.08,
+      "bankroll_after": 935.07,
+      "settled_at": "2026-12-26 16:03:05"
+    },
     {
       "bet_id": "bet_20261224_192901_los",
       "game_id": "espn_nba_401909099",
@@ -3856,8 +3866,8 @@
     },
     {
       "date": "2026-12-26",
-      "balance": 954.15,
-      "pnl": -13.55,
+      "balance": 935.07,
+      "pnl": -32.63,
       "bets": [
         {
           "bet_id": "bet_20261224_192901_los",
@@ -3871,10 +3881,23 @@
           "net_pnl": -13.55,
           "final_score": "Philadelphia 76ers 126 - Los Angeles Lakers 104",
           "sportsbook": "DraftKings"
+        },
+        {
+          "bet_id": "bet_20261226_025659_gol",
+          "matchup": "Denver Nuggets @ Golden State Warriors",
+          "selection": "Golden State Warriors",
+          "line": 3.5,
+          "odds": -102,
+          "stake": 19.08,
+          "units": 2.0,
+          "result": "LOST",
+          "net_pnl": -19.08,
+          "final_score": "Denver Nuggets 116 - Golden State Warriors 108",
+          "sportsbook": "BetMGM"
         }
       ],
-      "note": "LOST: Los Angeles Lakers (Philadelphia 76ers 126 - Los Angeles Lakers 104)"
+      "note": "Day Settlement: 2 bets (0W-2L, $-32.63)"
     }
   ],
-  "last_updated": "2026-12-26T04:45:26.755956+00:00"
+  "last_updated": "2026-12-26T16:03:27.824816+00:00"
 }
