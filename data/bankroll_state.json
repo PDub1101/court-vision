@@ -1,29 +1,29 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 967.7,
-    "available_cash": 954.15,
-    "in_play_equity": 13.55,
-    "total_profit_loss": -32.3,
-    "roi_percent": -3.23,
+    "current_balance": 954.15,
+    "available_cash": 924.48,
+    "in_play_equity": 29.67,
+    "total_profit_loss": -45.85,
+    "roi_percent": -4.58,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 73,
+    "total_bets": 74,
     "wins": 38,
-    "losses": 35,
+    "losses": 36,
     "pushes": 0,
-    "win_rate_percent": 52.1,
-    "current_streak": "W2",
+    "win_rate_percent": 51.4,
+    "current_streak": "L1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.07,
-    "average_edge_points": 6.88,
-    "clv_beat_rate_percent": 12.5,
-    "current_drawdown_percent": 0.0,
-    "in_play_exposure_percent": 1.4,
-    "average_clv_points": -1.33,
+    "average_edge_points": 6.85,
+    "clv_beat_rate_percent": 11.1,
+    "current_drawdown_percent": 1.4,
+    "in_play_exposure_percent": 3.11,
+    "average_clv_points": -1.31,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
@@ -31,6 +31,186 @@
     "risk_status": "NORMAL"
   },
   "active_bets": [
+    {
+      "bet_id": "bet_20261226_025657_bro",
+      "game_id": "d9c0710852c86a326f1fc450fb4c25cd",
+      "date_placed": "2026-12-26 02:56:57",
+      "matchup": "New Orleans Pelicans @ Brooklyn Nets",
+      "selection": "Brooklyn Nets",
+      "line": -2.0,
+      "odds": -106,
+      "sportsbook": "LowVig.ag",
+      "stake": 10.59,
+      "units": 1.11,
+      "potential_profit": 9.99,
+      "quarter_kelly_pct": 1.11,
+      "bet_bankroll_pct": 1.11,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -4.6,
+      "edge_points": 2.6,
+      "cover_prob_pct": 53.7,
+      "ev_pct": 4.18,
+      "se_pred": 14.94,
+      "se_mean": 0.42,
+      "pi_80": [
+        -14.5,
+        23.8
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirmed zero unpriced injury impact and Scout noted negligible adverse market steam with normal rest conditions. With an adjusted P(Cover) of 53.7% and a positive EV of +4.18%, the quantitative edge remains intact and clear of structural veto rules.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2229,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "All listed injuries for both teams (Karlo Matkovic, Bennedict Mathurin, and Nolan Traore) have missed 5/5 recent games and are fully priced into the trailing model ratings. No unpriced injury impact to apply for this matchup.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.94,
+          "se_pred_after": 14.94,
+          "edge_before": 2.6,
+          "edge_after": 2.6,
+          "cover_prob_before": 53.7,
+          "cover_prob_after": 53.7,
+          "ev_before": 4.24,
+          "ev_after": 4.18,
+          "quarter_kelly_after": 1.11,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -0.5,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement against the Nets is minimal at only 0.5 points, failing to trigger steam-based vetoes. Furthermore, schedule metrics show normal rest conditions for Brooklyn and no high-fatigue trip flags, allowing the +EV play to proceed.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed zero unpriced injury impact and Scout noted negligible adverse market steam with normal rest conditions. With an adjusted P(Cover) of 53.7% and a positive EV of +4.18%, the quantitative edge remains intact and clear of structural veto rules.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261226_025659_gol",
+      "game_id": "85a2379bc49135f2759709e55af0c4c6",
+      "date_placed": "2026-12-26 02:56:59",
+      "matchup": "Denver Nuggets @ Golden State Warriors",
+      "selection": "Golden State Warriors",
+      "line": 3.5,
+      "odds": -102,
+      "sportsbook": "BetMGM",
+      "stake": 19.08,
+      "units": 2.0,
+      "potential_profit": 18.71,
+      "quarter_kelly_pct": 2.04,
+      "bet_bankroll_pct": 2.0,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -0.8,
+      "edge_points": 4.3,
+      "cover_prob_pct": 54.5,
+      "ev_pct": 7.98,
+      "se_pred": 14.95,
+      "se_mean": 0.71,
+      "pi_80": [
+        -20.1,
+        18.2
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 82,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic and Scout validate that Golden State's absences are priced in while benefiting from fresh Denver injuries, keeping the high-EV edge intact despite scheduling fatigue. With an adjusted P(Cover) of 54.5% and a clean line movement, the play clears all structural rules for a 1-unit wager.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2390,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": -3.5,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "Golden State's key absences (Butler, Porzingis, Moody, Melton) are fully baked into their trailing ratings having missed 5/5 recent games. Meanwhile, Denver suffers fresh, unpriced blows with Rui Hachimura (illness) and DeMar DeRozan both ruled out.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": -3.5,
+          "raw_net_home_delta": 3.5,
+          "applied_home_delta": 1.75,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.95,
+          "se_pred_after": 14.95,
+          "edge_before": 2.5,
+          "edge_after": 4.3,
+          "cover_prob_before": 52.7,
+          "cover_prob_after": 54.5,
+          "ev_before": 4.35,
+          "ev_after": 7.98,
+          "quarter_kelly_after": 2.04,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 1.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "HIGH",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The line movement of +1.0 against our side does not trigger sharp steam thresholds, and despite Golden State's heavy schedule density (3-in-4, 4-in-6), the +4.3 edge remains clean. No structural rules are violated, allowing the play to proceed.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 82,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic and Scout validate that Golden State's absences are priced in while benefiting from fresh Denver injuries, keeping the high-EV edge intact despite scheduling fatigue. With an adjusted P(Cover) of 54.5% and a clean line movement, the play clears all structural rules for a 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    }
+  ],
+  "settled_bets": [
     {
       "bet_id": "bet_20261224_192901_los",
       "game_id": "espn_nba_401909099",
@@ -60,10 +240,18 @@
       "gemini_confidence": 78,
       "gemini_model": "gemini-3.5-flash-lite",
       "gemini_reasoning": "Luka Doncic is listed as Day-To-Day with a minor quad contusion and no structural damage, meaning he is not ruled Out or Doubtful and does not trigger [RULE-INJURY-001]. With a positive calibrated cover probability of 55.1% and no schedule fatigue or adverse selection traps violated, the Los Angeles Lakers -3.5 spread is approved.",
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": -2.5,
+      "clv_points": -1.0,
+      "beat_clv": false,
+      "closing_provider": "DraftKings",
+      "result": "LOST",
+      "final_score": "Philadelphia 76ers 126 - Los Angeles Lakers 104",
+      "cover_margin": -25.5,
+      "net_pnl": -13.55,
+      "bankroll_after": 954.15,
+      "settled_at": "2026-12-26 02:56:44"
+    },
     {
       "bet_id": "bet_20261223_193225_bro",
       "game_id": "espn_nba_401910176",
@@ -3665,7 +3853,28 @@
         }
       ],
       "note": "WON: Brooklyn Nets (San Antonio Spurs 94 - Brooklyn Nets 90)"
+    },
+    {
+      "date": "2026-12-26",
+      "balance": 954.15,
+      "pnl": -13.55,
+      "bets": [
+        {
+          "bet_id": "bet_20261224_192901_los",
+          "matchup": "Philadelphia 76ers @ Los Angeles Lakers",
+          "selection": "Los Angeles Lakers",
+          "line": -3.5,
+          "odds": -110,
+          "stake": 13.55,
+          "units": 1.4,
+          "result": "LOST",
+          "net_pnl": -13.55,
+          "final_score": "Philadelphia 76ers 126 - Los Angeles Lakers 104",
+          "sportsbook": "DraftKings"
+        }
+      ],
+      "note": "LOST: Los Angeles Lakers (Philadelphia 76ers 126 - Los Angeles Lakers 104)"
     }
   ],
-  "last_updated": "2026-12-25T22:26:59.375946+00:00"
+  "last_updated": "2026-12-26T02:57:02.201655+00:00"
 }

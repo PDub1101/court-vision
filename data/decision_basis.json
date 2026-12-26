@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": 22.3,
-    "mad": 11.7,
-    "tracking_signal": 1.91,
+    "cfe": -7.9,
+    "mad": 11.96,
+    "tracking_signal": -0.66,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.67,
-    "interval_coverage_50_pct": 40.3,
-    "interval_coverage_80_pct": 62.5,
-    "interval_coverage_95_pct": 84.7,
+    "out_of_sample_rmse": 15.0,
+    "interval_coverage_50_pct": 39.7,
+    "interval_coverage_80_pct": 61.6,
+    "interval_coverage_95_pct": 83.6,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1053,6 +1053,28 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-26",
+        "matchup": "Philadelphia 76ers @ Los Angeles Lakers",
+        "predicted_home_margin": 8.2,
+        "observed_home_margin": -22,
+        "residual_e": -30.2,
+        "studentized_r": -2.02,
+        "se_pred": 14.95,
+        "se_mean": 0.7,
+        "captured_50": false,
+        "captured_80": false,
+        "captured_95": false,
+        "loss_attribution": {
+          "primary_cause": "MODEL_MISS",
+          "key_factor": "The model projected a comfortable +8.2 margin for the Lakers, but they were blown out by 22 points despite positive CLV (-1.0).",
+          "actionable_takeaway": "Review core power ratings for both teams to identify potential overvaluation of the Lakers or undervaluation of the 76ers.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 873,
+          "errors": []
+        }
       }
     ]
   },
@@ -1088,5 +1110,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-24T03:12:56Z"
+  "last_updated": "2026-12-26T02:56:45Z"
 }
