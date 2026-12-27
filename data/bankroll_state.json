@@ -1,29 +1,29 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 935.07,
-    "available_cash": 906.15,
-    "in_play_equity": 28.92,
-    "total_profit_loss": -64.93,
-    "roi_percent": -6.49,
+    "current_balance": 945.06,
+    "available_cash": 907.83,
+    "in_play_equity": 37.23,
+    "total_profit_loss": -54.94,
+    "roi_percent": -5.49,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 75,
-    "wins": 38,
+    "total_bets": 76,
+    "wins": 39,
     "losses": 37,
     "pushes": 0,
-    "win_rate_percent": 50.7,
-    "current_streak": "L2",
+    "win_rate_percent": 51.3,
+    "current_streak": "W1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.24,
-    "average_edge_points": 6.81,
-    "clv_beat_rate_percent": 11.1,
-    "current_drawdown_percent": 3.37,
-    "in_play_exposure_percent": 3.09,
-    "average_clv_points": -1.24,
+    "average_edge_points": 6.76,
+    "clv_beat_rate_percent": 20.0,
+    "current_drawdown_percent": 2.34,
+    "in_play_exposure_percent": 3.94,
+    "average_clv_points": -1.14,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
@@ -31,95 +31,6 @@
     "risk_status": "NORMAL"
   },
   "active_bets": [
-    {
-      "bet_id": "bet_20261226_025657_bro",
-      "game_id": "d9c0710852c86a326f1fc450fb4c25cd",
-      "date_placed": "2026-12-26 02:56:57",
-      "matchup": "New Orleans Pelicans @ Brooklyn Nets",
-      "selection": "Brooklyn Nets",
-      "line": -2.0,
-      "odds": -106,
-      "sportsbook": "LowVig.ag",
-      "stake": 10.59,
-      "units": 1.11,
-      "potential_profit": 9.99,
-      "quarter_kelly_pct": 1.11,
-      "bet_bankroll_pct": 1.11,
-      "risk_status": "NORMAL",
-      "model_projected_spread": -4.6,
-      "edge_points": 2.6,
-      "cover_prob_pct": 53.4,
-      "ev_pct": 1.97,
-      "se_pred": 14.94,
-      "se_mean": 0.42,
-      "pi_80": [
-        -14.5,
-        23.8
-      ],
-      "triggered_rule_id": "NONE",
-      "gemini_confidence": 75,
-      "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic confirmed zero unpriced injury impacts and The Scout validated stable market conditions with no adverse steam or schedule fatigue. With a positive adjusted P(Cover) of 53.4% and an EV of +1.97%, the quantitative and qualitative telemetry fully support a 1-unit wager on the Brooklyn Nets.",
-      "agent_trace": {
-        "stages_run": [
-          "medic",
-          "python_rescore",
-          "scout",
-          "chair"
-        ],
-        "short_circuited_at": null,
-        "total_calls": 3,
-        "total_latency_ms": 2229,
-        "medic": {
-          "home_delta_pts": 0.0,
-          "away_delta_pts": 0.0,
-          "uncertainty_level": "LOW",
-          "medic_veto": false,
-          "key_questionable": [],
-          "summary": "All listed injuries for both teams (Karlo Matkovic, Bennedict Mathurin, and Nolan Traore) have missed 5/5 recent games and are fully priced into the trailing model ratings. No unpriced injury impact to apply for this matchup.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "rescore": {
-          "damping": 0.5,
-          "home_delta_clamped": 0.0,
-          "away_delta_clamped": 0.0,
-          "raw_net_home_delta": 0.0,
-          "applied_home_delta": 0.0,
-          "uncertainty_level": "LOW",
-          "se_pred_before": 14.94,
-          "se_pred_after": 14.94,
-          "edge_before": 2.6,
-          "edge_after": 2.6,
-          "cover_prob_before": 53.7,
-          "cover_prob_after": 53.7,
-          "ev_before": 4.24,
-          "ev_after": 4.18,
-          "quarter_kelly_after": 1.11,
-          "passes_gate": true,
-          "gate_reasons": []
-        },
-        "scout": {
-          "steam_against_pick": false,
-          "pick_line_move_pts": -0.5,
-          "has_opening_snapshot": true,
-          "fatigue_risk": "LOW",
-          "triggered_rule_ids": [
-            "NONE"
-          ],
-          "scout_veto": false,
-          "summary": "Market movement against the Nets is minimal at only 0.5 points, failing to trigger steam-based vetoes. Furthermore, schedule metrics show normal rest conditions for Brooklyn and no high-fatigue trip flags, allowing the +EV play to proceed.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "chair": {
-          "verdict": "BET",
-          "confidence": 78,
-          "triggered_rule_id": "NONE",
-          "reasoning": "The Medic confirmed zero unpriced injury impact and Scout noted negligible adverse market steam with normal rest conditions. With an adjusted P(Cover) of 53.7% and a positive EV of +4.18%, the quantitative edge remains intact and clear of structural veto rules.",
-          "model_used": "gemini-3.5-flash-lite"
-        }
-      },
-      "status": "PENDING"
-    },
     {
       "bet_id": "bet_20261226_213050_chi",
       "game_id": "espn_nba_401910192",
@@ -309,9 +220,197 @@
         }
       },
       "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261227_023203_bro",
+      "game_id": "0bc6f06ce733090aebc162502efa0d7d",
+      "date_placed": "2026-12-27 02:32:03",
+      "matchup": "Brooklyn Nets @ New York Knicks",
+      "selection": "Brooklyn Nets",
+      "line": 11.5,
+      "odds": -110,
+      "sportsbook": "FanDuel",
+      "stake": 18.9,
+      "units": 2.0,
+      "potential_profit": 17.18,
+      "quarter_kelly_pct": 3.17,
+      "bet_bankroll_pct": 2.0,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -4.3,
+      "edge_points": 7.2,
+      "cover_prob_pct": 58.4,
+      "ev_pct": 11.53,
+      "se_pred": 14.95,
+      "se_mean": 0.69,
+      "pi_80": [
+        -14.8,
+        23.5
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 82,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 10364,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "All listed injuries for both the Nets and Knicks have missed 4 or more of their last 5 games and are already fully baked into the trailing model ratings. Therefore, no unpriced injury adjustments are required for this matchup.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.95,
+          "se_pred_after": 14.95,
+          "edge_before": 7.2,
+          "edge_after": 7.2,
+          "cover_prob_before": 58.4,
+          "cover_prob_after": 58.4,
+          "ev_before": 11.43,
+          "ev_after": 11.53,
+          "quarter_kelly_after": 3.17,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.5,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "HIGH",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The line has actually moved in favor of Brooklyn by 0.5 points, indicating no sharp steam against our pick. Despite severe schedule fatigue for the Nets (0 days rest, 3-in-4, 4-in-6), the robust +7.2 point model edge easily clears the threshold to proceed without a veto.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 82,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
     }
   ],
   "settled_bets": [
+    {
+      "bet_id": "bet_20261226_025657_bro",
+      "game_id": "d9c0710852c86a326f1fc450fb4c25cd",
+      "date_placed": "2026-12-26 02:56:57",
+      "matchup": "New Orleans Pelicans @ Brooklyn Nets",
+      "selection": "Brooklyn Nets",
+      "line": -2.0,
+      "odds": -106,
+      "sportsbook": "LowVig.ag",
+      "stake": 10.59,
+      "units": 1.11,
+      "potential_profit": 9.99,
+      "quarter_kelly_pct": 1.11,
+      "bet_bankroll_pct": 1.11,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -4.6,
+      "edge_points": 2.6,
+      "cover_prob_pct": 53.4,
+      "ev_pct": 1.97,
+      "se_pred": 14.94,
+      "se_mean": 0.42,
+      "pi_80": [
+        -14.5,
+        23.8
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 75,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirmed zero unpriced injury impacts and The Scout validated stable market conditions with no adverse steam or schedule fatigue. With a positive adjusted P(Cover) of 53.4% and an EV of +1.97%, the quantitative and qualitative telemetry fully support a 1-unit wager on the Brooklyn Nets.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2229,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "All listed injuries for both teams (Karlo Matkovic, Bennedict Mathurin, and Nolan Traore) have missed 5/5 recent games and are fully priced into the trailing model ratings. No unpriced injury impact to apply for this matchup.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.94,
+          "se_pred_after": 14.94,
+          "edge_before": 2.6,
+          "edge_after": 2.6,
+          "cover_prob_before": 53.7,
+          "cover_prob_after": 53.7,
+          "ev_before": 4.24,
+          "ev_after": 4.18,
+          "quarter_kelly_after": 1.11,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -0.5,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement against the Nets is minimal at only 0.5 points, failing to trigger steam-based vetoes. Furthermore, schedule metrics show normal rest conditions for Brooklyn and no high-fatigue trip flags, allowing the +EV play to proceed.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed zero unpriced injury impact and Scout noted negligible adverse market steam with normal rest conditions. With an adjusted P(Cover) of 53.7% and a positive EV of +4.18%, the quantitative edge remains intact and clear of structural veto rules.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "SETTLED",
+      "closing_line": -2.5,
+      "clv_points": 0.5,
+      "beat_clv": true,
+      "closing_provider": "Draft Kings",
+      "result": "WON",
+      "final_score": "New Orleans Pelicans 110 - Brooklyn Nets 113",
+      "cover_margin": 1.0,
+      "net_pnl": 9.99,
+      "bankroll_after": 945.06,
+      "settled_at": "2026-12-27 02:31:40"
+    },
     {
       "bet_id": "bet_20261226_025659_gol",
       "game_id": "85a2379bc49135f2759709e55af0c4c6",
@@ -4087,7 +4186,28 @@
         }
       ],
       "note": "Day Settlement: 2 bets (0W-2L, $-32.63)"
+    },
+    {
+      "date": "2026-12-27",
+      "balance": 945.06,
+      "pnl": 9.99,
+      "bets": [
+        {
+          "bet_id": "bet_20261226_025657_bro",
+          "matchup": "New Orleans Pelicans @ Brooklyn Nets",
+          "selection": "Brooklyn Nets",
+          "line": -2.0,
+          "odds": -106,
+          "stake": 10.59,
+          "units": 1.11,
+          "result": "WON",
+          "net_pnl": 9.99,
+          "final_score": "New Orleans Pelicans 110 - Brooklyn Nets 113",
+          "sportsbook": "LowVig.ag"
+        }
+      ],
+      "note": "WON: Brooklyn Nets (New Orleans Pelicans 110 - Brooklyn Nets 113)"
     }
   ],
-  "last_updated": "2026-12-26T21:31:21.931895+00:00"
+  "last_updated": "2026-12-27T02:32:13.549011+00:00"
 }
