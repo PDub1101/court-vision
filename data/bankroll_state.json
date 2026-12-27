@@ -48,8 +48,8 @@
       "risk_status": "NORMAL",
       "model_projected_spread": -4.3,
       "edge_points": 7.2,
-      "cover_prob_pct": 58.4,
-      "ev_pct": 11.53,
+      "cover_prob_pct": 56.6,
+      "ev_pct": 8.03,
       "se_pred": 14.95,
       "se_mean": 0.69,
       "pi_80": [
@@ -59,7 +59,7 @@
       "triggered_rule_id": "NONE",
       "gemini_confidence": 82,
       "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
+      "gemini_reasoning": "The Medic confirmed all injuries are fully priced into trailing ratings and The Scout noted no adverse steam despite severe fatigue. With an adjusted 56.6% probability of covering and a strong +8.03% EV that comfortably sits below our discrepancy threshold, the bet is approved.",
       "agent_trace": {
         "stages_run": [
           "medic",
@@ -4255,5 +4255,5 @@
       "note": "Day Settlement: 3 bets (2W-1L, +$14.34)"
     }
   ],
-  "last_updated": "2026-12-27T18:26:27.980429+00:00"
+  "last_updated": "2026-12-27T21:31:45.421716+00:00"
 }
