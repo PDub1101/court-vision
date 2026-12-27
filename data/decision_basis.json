@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -18.3,
-    "mad": 11.78,
-    "tracking_signal": -1.55,
+    "cfe": -25.5,
+    "mad": 11.59,
+    "tracking_signal": -2.2,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.83,
-    "interval_coverage_50_pct": 41.3,
-    "interval_coverage_80_pct": 62.7,
-    "interval_coverage_95_pct": 84.0,
+    "out_of_sample_rmse": 14.67,
+    "interval_coverage_50_pct": 42.9,
+    "interval_coverage_80_pct": 63.6,
+    "interval_coverage_95_pct": 84.4,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1110,6 +1110,41 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-27",
+        "matchup": "Detroit Pistons @ Chicago Bulls",
+        "predicted_home_margin": -0.8,
+        "observed_home_margin": -9,
+        "residual_e": -8.2,
+        "studentized_r": -0.51,
+        "se_pred": 15.96,
+        "se_mean": 0.97,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "SHOOTING_VARIANCE",
+          "key_factor": "Chicago shot just 19% from 3PT and 56% from the FT line while committing 14 turnovers despite out-rebounding Detroit 49 to 32.",
+          "actionable_takeaway": "Maintain current pricing and execution models, as poor shooting efficiency and high unforced turnovers drove the loss rather than structural mispricing.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 8660,
+          "errors": []
+        }
+      },
+      {
+        "date": "2026-12-27",
+        "matchup": "Phoenix Suns @ Dallas Mavericks",
+        "predicted_home_margin": 7.0,
+        "observed_home_margin": 8,
+        "residual_e": 1.0,
+        "studentized_r": 0.07,
+        "se_pred": 14.95,
+        "se_mean": 0.69,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1145,5 +1180,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-27T02:31:40Z"
+  "last_updated": "2026-12-27T04:45:25Z"
 }

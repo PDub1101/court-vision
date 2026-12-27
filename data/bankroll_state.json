@@ -1,29 +1,29 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 945.06,
-    "available_cash": 907.83,
-    "in_play_equity": 37.23,
-    "total_profit_loss": -54.94,
-    "roi_percent": -5.49,
+    "current_balance": 949.41,
+    "available_cash": 930.51,
+    "in_play_equity": 18.9,
+    "total_profit_loss": -50.59,
+    "roi_percent": -5.06,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 76,
-    "wins": 39,
-    "losses": 37,
+    "total_bets": 78,
+    "wins": 40,
+    "losses": 38,
     "pushes": 0,
     "win_rate_percent": 51.3,
     "current_streak": "W1",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.24,
-    "average_edge_points": 6.76,
+    "average_edge_points": 6.69,
     "clv_beat_rate_percent": 20.0,
-    "current_drawdown_percent": 2.34,
-    "in_play_exposure_percent": 3.94,
-    "average_clv_points": -1.14,
+    "current_drawdown_percent": 1.89,
+    "in_play_exposure_percent": 1.99,
+    "average_clv_points": -1.02,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
@@ -32,34 +32,34 @@
   },
   "active_bets": [
     {
-      "bet_id": "bet_20261226_213050_chi",
-      "game_id": "espn_nba_401910192",
-      "date_placed": "2026-12-26 21:30:50",
-      "matchup": "Detroit Pistons @ Chicago Bulls",
-      "selection": "Chicago Bulls",
-      "line": 4.5,
+      "bet_id": "bet_20261227_023203_bro",
+      "game_id": "0bc6f06ce733090aebc162502efa0d7d",
+      "date_placed": "2026-12-27 02:32:03",
+      "matchup": "Brooklyn Nets @ New York Knicks",
+      "selection": "Brooklyn Nets",
+      "line": 11.5,
       "odds": -110,
-      "sportsbook": "Draft Kings",
-      "stake": 6.45,
-      "units": 0.69,
-      "potential_profit": 5.86,
-      "quarter_kelly_pct": 0.69,
-      "bet_bankroll_pct": 0.69,
+      "sportsbook": "FanDuel",
+      "stake": 18.9,
+      "units": 2.0,
+      "potential_profit": 17.18,
+      "quarter_kelly_pct": 3.17,
+      "bet_bankroll_pct": 2.0,
       "risk_status": "NORMAL",
-      "model_projected_spread": 0.8,
-      "edge_points": 3.7,
-      "cover_prob_pct": 53.7,
-      "ev_pct": 2.51,
-      "se_pred": 15.96,
-      "se_mean": 0.97,
+      "model_projected_spread": -4.3,
+      "edge_points": 7.2,
+      "cover_prob_pct": 58.4,
+      "ev_pct": 11.53,
+      "se_pred": 14.95,
+      "se_mean": 0.69,
       "pi_80": [
-        -18.9,
-        19.4
+        -14.8,
+        23.5
       ],
       "triggered_rule_id": "NONE",
-      "gemini_confidence": 75,
+      "gemini_confidence": 82,
       "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic's adjusted P(Cover) of 53.7% maintains a positive EV of +2.51% despite fresh rotation losses for Chicago, while The Scout confirms no sharp steam or fatigue concerns. With no structural rules violated and the adjusted edge staying positive, the +4.5 home spread is approved for a 1-unit wager.",
+      "gemini_reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
       "agent_trace": {
         "stages_run": [
           "medic",
@@ -69,63 +69,59 @@
         ],
         "short_circuited_at": null,
         "total_calls": 3,
-        "total_latency_ms": 15832,
+        "total_latency_ms": 10364,
         "medic": {
-          "home_delta_pts": -2.0,
+          "home_delta_pts": 0.0,
           "away_delta_pts": 0.0,
-          "uncertainty_level": "MEDIUM",
+          "uncertainty_level": "LOW",
           "medic_veto": false,
-          "key_questionable": [
-            {
-              "player": "Noa Essengue",
-              "team": "Chicago Bulls",
-              "est_swing_if_out": 0.0
-            }
-          ],
-          "summary": "Chicago's Jalen Smith (missed 2/5) and Patrick Williams (missed 1/5) represent fresh rotation losses factored into our unpriced adjustment, alongside a questionable tag for Noa Essengue. Detroit's key absences (Cunningham, Duren, Prince) have all missed 4 to 5 of the last 5 games and are fully baked into trailing metrics.",
+          "key_questionable": [],
+          "summary": "All listed injuries for both the Nets and Knicks have missed 4 or more of their last 5 games and are already fully baked into the trailing model ratings. Therefore, no unpriced injury adjustments are required for this matchup.",
           "model_used": "gemini-3.5-flash-lite"
         },
         "rescore": {
           "damping": 0.5,
-          "home_delta_clamped": -2.0,
+          "home_delta_clamped": 0.0,
           "away_delta_clamped": 0.0,
-          "raw_net_home_delta": -2.0,
-          "applied_home_delta": -1.0,
-          "uncertainty_level": "MEDIUM",
-          "se_pred_before": 14.96,
-          "se_pred_after": 15.96,
-          "edge_before": 4.7,
-          "edge_after": 3.7,
-          "cover_prob_before": 55.1,
-          "cover_prob_after": 53.7,
-          "ev_before": 5.1,
-          "ev_after": 2.51,
-          "quarter_kelly_after": 0.69,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.95,
+          "se_pred_after": 14.95,
+          "edge_before": 7.2,
+          "edge_after": 7.2,
+          "cover_prob_before": 58.4,
+          "cover_prob_after": 58.4,
+          "ev_before": 11.43,
+          "ev_after": 11.53,
+          "quarter_kelly_after": 3.17,
           "passes_gate": true,
           "gate_reasons": []
         },
         "scout": {
           "steam_against_pick": false,
-          "pick_line_move_pts": 0.0,
+          "pick_line_move_pts": 0.5,
           "has_opening_snapshot": true,
-          "fatigue_risk": "LOW",
+          "fatigue_risk": "HIGH",
           "triggered_rule_ids": [
             "NONE"
           ],
           "scout_veto": false,
-          "summary": "Market movement shows no sharp steam against Chicago, resting on equal two-day recovery with no schedule disadvantages. The +4.5 home spread remains clean, allowing the positive +EV edge to proceed.",
+          "summary": "The line has actually moved in favor of Brooklyn by 0.5 points, indicating no sharp steam against our pick. Despite severe schedule fatigue for the Nets (0 days rest, 3-in-4, 4-in-6), the robust +7.2 point model edge easily clears the threshold to proceed without a veto.",
           "model_used": "gemini-3.5-flash-lite"
         },
         "chair": {
           "verdict": "BET",
-          "confidence": 75,
+          "confidence": 82,
           "triggered_rule_id": "NONE",
-          "reasoning": "The Medic's adjusted P(Cover) of 53.7% maintains a positive EV of +2.51% despite fresh rotation losses for Chicago, while The Scout confirms no sharp steam or fatigue concerns. With no structural rules violated and the adjusted edge staying positive, the +4.5 home spread is approved for a 1-unit wager.",
+          "reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
           "model_used": "gemini-3.5-flash-lite"
         }
       },
       "status": "PENDING"
-    },
+    }
+  ],
+  "settled_bets": [
     {
       "bet_id": "bet_20261226_213103_dal",
       "game_id": "espn_nba_401910193",
@@ -219,37 +215,47 @@
           "model_used": "gemini-3.5-flash-lite"
         }
       },
-      "status": "PENDING"
+      "status": "SETTLED",
+      "closing_line": -2.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "Draft Kings",
+      "result": "WON",
+      "final_score": "Phoenix Suns 109 - Dallas Mavericks 117",
+      "cover_margin": 5.5,
+      "net_pnl": 10.8,
+      "bankroll_after": 949.41,
+      "settled_at": "2026-12-27 04:45:25"
     },
     {
-      "bet_id": "bet_20261227_023203_bro",
-      "game_id": "0bc6f06ce733090aebc162502efa0d7d",
-      "date_placed": "2026-12-27 02:32:03",
-      "matchup": "Brooklyn Nets @ New York Knicks",
-      "selection": "Brooklyn Nets",
-      "line": 11.5,
+      "bet_id": "bet_20261226_213050_chi",
+      "game_id": "espn_nba_401910192",
+      "date_placed": "2026-12-26 21:30:50",
+      "matchup": "Detroit Pistons @ Chicago Bulls",
+      "selection": "Chicago Bulls",
+      "line": 4.5,
       "odds": -110,
-      "sportsbook": "FanDuel",
-      "stake": 18.9,
-      "units": 2.0,
-      "potential_profit": 17.18,
-      "quarter_kelly_pct": 3.17,
-      "bet_bankroll_pct": 2.0,
+      "sportsbook": "Draft Kings",
+      "stake": 6.45,
+      "units": 0.69,
+      "potential_profit": 5.86,
+      "quarter_kelly_pct": 0.69,
+      "bet_bankroll_pct": 0.69,
       "risk_status": "NORMAL",
-      "model_projected_spread": -4.3,
-      "edge_points": 7.2,
-      "cover_prob_pct": 58.4,
-      "ev_pct": 11.53,
-      "se_pred": 14.95,
-      "se_mean": 0.69,
+      "model_projected_spread": 0.8,
+      "edge_points": 3.7,
+      "cover_prob_pct": 53.7,
+      "ev_pct": 2.51,
+      "se_pred": 15.96,
+      "se_mean": 0.97,
       "pi_80": [
-        -14.8,
-        23.5
+        -18.9,
+        19.4
       ],
       "triggered_rule_id": "NONE",
-      "gemini_confidence": 82,
+      "gemini_confidence": 75,
       "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
+      "gemini_reasoning": "The Medic's adjusted P(Cover) of 53.7% maintains a positive EV of +2.51% despite fresh rotation losses for Chicago, while The Scout confirms no sharp steam or fatigue concerns. With no structural rules violated and the adjusted edge staying positive, the +4.5 home spread is approved for a 1-unit wager.",
       "agent_trace": {
         "stages_run": [
           "medic",
@@ -259,59 +265,73 @@
         ],
         "short_circuited_at": null,
         "total_calls": 3,
-        "total_latency_ms": 10364,
+        "total_latency_ms": 15832,
         "medic": {
-          "home_delta_pts": 0.0,
+          "home_delta_pts": -2.0,
           "away_delta_pts": 0.0,
-          "uncertainty_level": "LOW",
+          "uncertainty_level": "MEDIUM",
           "medic_veto": false,
-          "key_questionable": [],
-          "summary": "All listed injuries for both the Nets and Knicks have missed 4 or more of their last 5 games and are already fully baked into the trailing model ratings. Therefore, no unpriced injury adjustments are required for this matchup.",
+          "key_questionable": [
+            {
+              "player": "Noa Essengue",
+              "team": "Chicago Bulls",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Chicago's Jalen Smith (missed 2/5) and Patrick Williams (missed 1/5) represent fresh rotation losses factored into our unpriced adjustment, alongside a questionable tag for Noa Essengue. Detroit's key absences (Cunningham, Duren, Prince) have all missed 4 to 5 of the last 5 games and are fully baked into trailing metrics.",
           "model_used": "gemini-3.5-flash-lite"
         },
         "rescore": {
           "damping": 0.5,
-          "home_delta_clamped": 0.0,
+          "home_delta_clamped": -2.0,
           "away_delta_clamped": 0.0,
-          "raw_net_home_delta": 0.0,
-          "applied_home_delta": 0.0,
-          "uncertainty_level": "LOW",
-          "se_pred_before": 14.95,
-          "se_pred_after": 14.95,
-          "edge_before": 7.2,
-          "edge_after": 7.2,
-          "cover_prob_before": 58.4,
-          "cover_prob_after": 58.4,
-          "ev_before": 11.43,
-          "ev_after": 11.53,
-          "quarter_kelly_after": 3.17,
+          "raw_net_home_delta": -2.0,
+          "applied_home_delta": -1.0,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.96,
+          "se_pred_after": 15.96,
+          "edge_before": 4.7,
+          "edge_after": 3.7,
+          "cover_prob_before": 55.1,
+          "cover_prob_after": 53.7,
+          "ev_before": 5.1,
+          "ev_after": 2.51,
+          "quarter_kelly_after": 0.69,
           "passes_gate": true,
           "gate_reasons": []
         },
         "scout": {
           "steam_against_pick": false,
-          "pick_line_move_pts": 0.5,
+          "pick_line_move_pts": 0.0,
           "has_opening_snapshot": true,
-          "fatigue_risk": "HIGH",
+          "fatigue_risk": "LOW",
           "triggered_rule_ids": [
             "NONE"
           ],
           "scout_veto": false,
-          "summary": "The line has actually moved in favor of Brooklyn by 0.5 points, indicating no sharp steam against our pick. Despite severe schedule fatigue for the Nets (0 days rest, 3-in-4, 4-in-6), the robust +7.2 point model edge easily clears the threshold to proceed without a veto.",
+          "summary": "Market movement shows no sharp steam against Chicago, resting on equal two-day recovery with no schedule disadvantages. The +4.5 home spread remains clean, allowing the positive +EV edge to proceed.",
           "model_used": "gemini-3.5-flash-lite"
         },
         "chair": {
           "verdict": "BET",
-          "confidence": 82,
+          "confidence": 75,
           "triggered_rule_id": "NONE",
-          "reasoning": "The Medic confirmed no unpriced injury adjustments are needed, and the Scout noted favorable line movement despite severe schedule fatigue. With a robust adjusted edge of +7.2 points and a 58.4% probability of covering, the quantitative and qualitative evidence comfortably supports a 1-unit wager.",
+          "reasoning": "The Medic's adjusted P(Cover) of 53.7% maintains a positive EV of +2.51% despite fresh rotation losses for Chicago, while The Scout confirms no sharp steam or fatigue concerns. With no structural rules violated and the adjusted edge staying positive, the +4.5 home spread is approved for a 1-unit wager.",
           "model_used": "gemini-3.5-flash-lite"
         }
       },
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 4.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Detroit Pistons 115 - Chicago Bulls 106",
+      "cover_margin": -4.5,
+      "net_pnl": -6.45,
+      "bankroll_after": 938.61,
+      "settled_at": "2026-12-27 04:45:12"
+    },
     {
       "bet_id": "bet_20261226_025657_bro",
       "game_id": "d9c0710852c86a326f1fc450fb4c25cd",
@@ -4189,8 +4209,8 @@
     },
     {
       "date": "2026-12-27",
-      "balance": 945.06,
-      "pnl": 9.99,
+      "balance": 949.41,
+      "pnl": 14.34,
       "bets": [
         {
           "bet_id": "bet_20261226_025657_bro",
@@ -4204,10 +4224,36 @@
           "net_pnl": 9.99,
           "final_score": "New Orleans Pelicans 110 - Brooklyn Nets 113",
           "sportsbook": "LowVig.ag"
+        },
+        {
+          "bet_id": "bet_20261226_213050_chi",
+          "matchup": "Detroit Pistons @ Chicago Bulls",
+          "selection": "Chicago Bulls",
+          "line": 4.5,
+          "odds": -110,
+          "stake": 6.45,
+          "units": 0.69,
+          "result": "LOST",
+          "net_pnl": -6.45,
+          "final_score": "Detroit Pistons 115 - Chicago Bulls 106",
+          "sportsbook": "Draft Kings"
+        },
+        {
+          "bet_id": "bet_20261226_213103_dal",
+          "matchup": "Phoenix Suns @ Dallas Mavericks",
+          "selection": "Dallas Mavericks",
+          "line": -2.5,
+          "odds": -110,
+          "stake": 11.88,
+          "units": 1.27,
+          "result": "WON",
+          "net_pnl": 10.8,
+          "final_score": "Phoenix Suns 109 - Dallas Mavericks 117",
+          "sportsbook": "Draft Kings"
         }
       ],
-      "note": "WON: Brooklyn Nets (New Orleans Pelicans 110 - Brooklyn Nets 113)"
+      "note": "Day Settlement: 3 bets (2W-1L, +$14.34)"
     }
   ],
-  "last_updated": "2026-12-27T02:32:13.549011+00:00"
+  "last_updated": "2026-12-27T04:45:40.996718+00:00"
 }
