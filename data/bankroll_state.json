@@ -1,36 +1,37 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 949.41,
-    "available_cash": 930.51,
-    "in_play_equity": 18.9,
-    "total_profit_loss": -50.59,
-    "roi_percent": -5.06,
+    "current_balance": 966.59,
+    "available_cash": 966.59,
+    "in_play_equity": 0.0,
+    "total_profit_loss": -33.41,
+    "roi_percent": -3.34,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 78,
-    "wins": 40,
+    "total_bets": 79,
+    "wins": 41,
     "losses": 38,
     "pushes": 0,
-    "win_rate_percent": 51.3,
-    "current_streak": "W1",
+    "win_rate_percent": 51.9,
+    "current_streak": "W2",
     "longest_win_streak": 6,
     "longest_loss_streak": 4,
     "max_drawdown_percent": -25.24,
-    "average_edge_points": 6.69,
+    "average_edge_points": 6.7,
     "clv_beat_rate_percent": 20.0,
-    "current_drawdown_percent": 1.89,
-    "in_play_exposure_percent": 1.99,
-    "average_clv_points": -1.02,
+    "current_drawdown_percent": 0.11,
+    "in_play_exposure_percent": 0.0,
+    "average_clv_points": -0.98,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
     "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [
+  "active_bets": [],
+  "settled_bets": [
     {
       "bet_id": "bet_20261227_023203_bro",
       "game_id": "0bc6f06ce733090aebc162502efa0d7d",
@@ -118,10 +119,18 @@
           "model_used": "gemini-3.5-flash-lite"
         }
       },
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 11.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "DraftKings",
+      "result": "WON",
+      "final_score": "Brooklyn Nets 106 - New York Knicks 115",
+      "cover_margin": 2.5,
+      "net_pnl": 17.18,
+      "bankroll_after": 966.59,
+      "settled_at": "2026-12-28 02:49:35"
+    },
     {
       "bet_id": "bet_20261226_213103_dal",
       "game_id": "espn_nba_401910193",
@@ -4253,7 +4262,28 @@
         }
       ],
       "note": "Day Settlement: 3 bets (2W-1L, +$14.34)"
+    },
+    {
+      "date": "2026-12-28",
+      "balance": 966.59,
+      "pnl": 17.18,
+      "bets": [
+        {
+          "bet_id": "bet_20261227_023203_bro",
+          "matchup": "Brooklyn Nets @ New York Knicks",
+          "selection": "Brooklyn Nets",
+          "line": 11.5,
+          "odds": -110,
+          "stake": 18.9,
+          "units": 2.0,
+          "result": "WON",
+          "net_pnl": 17.18,
+          "final_score": "Brooklyn Nets 106 - New York Knicks 115",
+          "sportsbook": "FanDuel"
+        }
+      ],
+      "note": "WON: Brooklyn Nets (Brooklyn Nets 106 - New York Knicks 115)"
     }
   ],
-  "last_updated": "2026-12-27T21:31:45.421716+00:00"
+  "last_updated": "2026-12-28T02:49:47.989463+00:00"
 }

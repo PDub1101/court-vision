@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -25.5,
-    "mad": 11.59,
-    "tracking_signal": -2.2,
+    "cfe": -20.8,
+    "mad": 11.5,
+    "tracking_signal": -1.81,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.67,
-    "interval_coverage_50_pct": 42.9,
-    "interval_coverage_80_pct": 63.6,
-    "interval_coverage_95_pct": 84.4,
+    "out_of_sample_rmse": 14.58,
+    "interval_coverage_50_pct": 43.6,
+    "interval_coverage_80_pct": 64.1,
+    "interval_coverage_95_pct": 84.6,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1145,6 +1145,19 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-28",
+        "matchup": "Brooklyn Nets @ New York Knicks",
+        "predicted_home_margin": 4.3,
+        "observed_home_margin": 9,
+        "residual_e": 4.7,
+        "studentized_r": 0.31,
+        "se_pred": 14.95,
+        "se_mean": 0.69,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1180,5 +1193,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-27T04:45:25Z"
+  "last_updated": "2026-12-28T02:49:35Z"
 }
