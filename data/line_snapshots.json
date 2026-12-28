@@ -258,8 +258,50 @@
         "opening_consensus_home_spread": -9.5,
         "opening_sportsbook": "FanDuel",
         "captured_at": "2026-12-28T02:49:35.511083+00:00"
+      },
+      "df23cf6e2b3e81783be2f4e3a763b484": {
+        "game_id": "df23cf6e2b3e81783be2f4e3a763b484",
+        "matchup": "Golden State Warriors @ Phoenix Suns",
+        "home_team": "Phoenix Suns",
+        "away_team": "Golden State Warriors",
+        "opening_home_spread": -9.5,
+        "opening_consensus_home_spread": -9.5,
+        "opening_sportsbook": "Bovada / LowVig.ag",
+        "captured_at": "2026-12-28T23:18:34.747069+00:00"
+      },
+      "0089ab0a60332be8537d525b8b1f2d65": {
+        "game_id": "0089ab0a60332be8537d525b8b1f2d65",
+        "matchup": "Minnesota Timberwolves @ Denver Nuggets",
+        "home_team": "Denver Nuggets",
+        "away_team": "Minnesota Timberwolves",
+        "opening_home_spread": -6.0,
+        "opening_consensus_home_spread": -6.0,
+        "opening_sportsbook": "MyBookie.ag / DraftKings",
+        "captured_at": "2026-12-28T23:18:34.747069+00:00"
+      }
+    },
+    "2026-12-30": {
+      "4e44986e2a5932d1265491ca01915564": {
+        "game_id": "4e44986e2a5932d1265491ca01915564",
+        "matchup": "Chicago Bulls @ Atlanta Hawks",
+        "home_team": "Atlanta Hawks",
+        "away_team": "Chicago Bulls",
+        "opening_home_spread": -4.5,
+        "opening_consensus_home_spread": -4.5,
+        "opening_sportsbook": "DraftKings / LowVig.ag",
+        "captured_at": "2026-12-28T23:18:34.747069+00:00"
+      },
+      "b219621a6cfcc507d0aaf8290c2600e0": {
+        "game_id": "b219621a6cfcc507d0aaf8290c2600e0",
+        "matchup": "Miami Heat @ Dallas Mavericks",
+        "home_team": "Dallas Mavericks",
+        "away_team": "Miami Heat",
+        "opening_home_spread": 1.5,
+        "opening_consensus_home_spread": 1.5,
+        "opening_sportsbook": "LowVig.ag",
+        "captured_at": "2026-12-28T23:18:34.747069+00:00"
       }
     }
   },
-  "last_updated": "2026-12-28T02:49:35.511083+00:00"
+  "last_updated": "2026-12-28T23:18:34.747069+00:00"
 }
