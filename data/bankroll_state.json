@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 966.59,
-    "available_cash": 924.44,
-    "in_play_equity": 42.15,
+    "available_cash": 905.11,
+    "in_play_equity": 61.48,
     "total_profit_loss": -33.41,
     "roi_percent": -3.34,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.7,
     "clv_beat_rate_percent": 20.0,
     "current_drawdown_percent": 0.11,
-    "in_play_exposure_percent": 4.36,
+    "in_play_exposure_percent": 6.36,
     "average_clv_points": -0.98,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -317,6 +317,101 @@
           "triggered_rule_id": "NONE",
           "reasoning": "The adjusted +4.0 point edge provides a sufficient buffer against the identified fatigue and injury risks, comfortably clearing the 53.5% breakeven threshold. With the market moving in our favor and no structural rules violated, the positive EV justifies a 1-unit position.",
           "model_used": "gemini-3.1-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261229_213052_bro",
+      "game_id": "espn_nba_401910217",
+      "date_placed": "2026-12-29 21:30:52",
+      "matchup": "Brooklyn Nets @ Portland Trail Blazers",
+      "selection": "Brooklyn Nets",
+      "line": 9.5,
+      "odds": -110,
+      "sportsbook": "Draft Kings",
+      "stake": 19.33,
+      "units": 2.0,
+      "potential_profit": 17.57,
+      "quarter_kelly_pct": 2.23,
+      "bet_bankroll_pct": 2.0,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -3.2,
+      "edge_points": 6.3,
+      "cover_prob_pct": 56.6,
+      "ev_pct": 8.12,
+      "se_pred": 14.96,
+      "se_mean": 0.87,
+      "pi_80": [
+        -15.1,
+        23.2
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 88,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirmed clean injury adjustments and a minor unpriced haircut to Portland, while the Scout noted zero adverse steam and a rest advantage for Brooklyn. With a robust adjusted P(Cover) of 56.6% and an EV of +8.12%, all structural rules pass cleanly to justify the wager.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 11863,
+        "medic": {
+          "home_delta_pts": -1.5,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Donovan Clingan",
+              "team": "Portland Trail Blazers",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Brooklyn's Nolan Traore and Portland's Shaedon Sharpe and Vit Krejci have all missed 5/5 recent games, meaning their absences are already factored into trailing statistics. Portland center Donovan Clingan is day-to-day with an ankle sprain, prompting a minor unpriced haircut for the Trail Blazers.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": -1.5,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": -1.5,
+          "applied_home_delta": -0.75,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.96,
+          "se_pred_after": 14.96,
+          "edge_before": 5.5,
+          "edge_after": 6.3,
+          "cover_prob_before": 55.8,
+          "cover_prob_after": 56.6,
+          "ev_before": 6.51,
+          "ev_after": 8.12,
+          "quarter_kelly_after": 2.23,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement has remained completely stable at +9.5 with zero steam against the Brooklyn Nets. Brooklyn enters with a rest advantage (+1 day) and no schedule fatigue flags, supporting the +EV model projection.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 88,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed clean injury adjustments and a minor unpriced haircut to Portland, while the Scout noted zero adverse steam and a rest advantage for Brooklyn. With a robust adjusted P(Cover) of 56.6% and an EV of +8.12%, all structural rules pass cleanly to justify the wager.",
+          "model_used": "gemini-3.5-flash-lite"
         }
       },
       "status": "PENDING"
@@ -4576,5 +4671,5 @@
       "note": "WON: Brooklyn Nets (Brooklyn Nets 106 - New York Knicks 115)"
     }
   ],
-  "last_updated": "2026-12-29T20:44:03.154585+00:00"
+  "last_updated": "2026-12-29T21:31:17.420533+00:00"
 }
