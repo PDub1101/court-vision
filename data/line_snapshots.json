@@ -300,8 +300,78 @@
         "opening_consensus_home_spread": 1.5,
         "opening_sportsbook": "LowVig.ag",
         "captured_at": "2026-12-28T23:18:34.747069+00:00"
+      },
+      "e8c2d04da871e5407475648c46072552": {
+        "game_id": "e8c2d04da871e5407475648c46072552",
+        "matchup": "Orlando Magic @ Charlotte Hornets",
+        "home_team": "Charlotte Hornets",
+        "away_team": "Orlando Magic",
+        "opening_home_spread": 0.5,
+        "opening_consensus_home_spread": -1.0,
+        "opening_sportsbook": "BetRivers / FanDuel",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "0282962cfa784857a9b7ca32edb5a172": {
+        "game_id": "0282962cfa784857a9b7ca32edb5a172",
+        "matchup": "LA Clippers @ Indiana Pacers",
+        "home_team": "Indiana Pacers",
+        "away_team": "LA Clippers",
+        "opening_home_spread": -6.5,
+        "opening_consensus_home_spread": -6.5,
+        "opening_sportsbook": "LowVig.ag / DraftKings",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "0fbfb5212bfa372cab98c23f8177d015": {
+        "game_id": "0fbfb5212bfa372cab98c23f8177d015",
+        "matchup": "San Antonio Spurs @ Memphis Grizzlies",
+        "home_team": "Memphis Grizzlies",
+        "away_team": "San Antonio Spurs",
+        "opening_home_spread": 5.5,
+        "opening_consensus_home_spread": 5.5,
+        "opening_sportsbook": "LowVig.ag / Bovada",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "0e023bf1f7ff2a61820cef4bd15c82ba": {
+        "game_id": "0e023bf1f7ff2a61820cef4bd15c82ba",
+        "matchup": "Milwaukee Bucks @ Oklahoma City Thunder",
+        "home_team": "Oklahoma City Thunder",
+        "away_team": "Milwaukee Bucks",
+        "opening_home_spread": -11.5,
+        "opening_consensus_home_spread": -12.0,
+        "opening_sportsbook": "BetRivers / Bovada",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "aac71b496263ce2637259cbac589d7bd": {
+        "game_id": "aac71b496263ce2637259cbac589d7bd",
+        "matchup": "Brooklyn Nets @ Portland Trail Blazers",
+        "home_team": "Portland Trail Blazers",
+        "away_team": "Brooklyn Nets",
+        "opening_home_spread": -5.5,
+        "opening_consensus_home_spread": -6.0,
+        "opening_sportsbook": "FanDuel / BetRivers",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "c8bd3a929fd86a39fe412323fdc811af": {
+        "game_id": "c8bd3a929fd86a39fe412323fdc811af",
+        "matchup": "Philadelphia 76ers @ Sacramento Kings",
+        "home_team": "Sacramento Kings",
+        "away_team": "Philadelphia 76ers",
+        "opening_home_spread": 8.5,
+        "opening_consensus_home_spread": 8.5,
+        "opening_sportsbook": "MyBookie.ag / Bovada",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
+      },
+      "d71e6cdb6fb61191229763c7fbf314cb": {
+        "game_id": "d71e6cdb6fb61191229763c7fbf314cb",
+        "matchup": "Houston Rockets @ Los Angeles Lakers",
+        "home_team": "Los Angeles Lakers",
+        "away_team": "Houston Rockets",
+        "opening_home_spread": 2.0,
+        "opening_consensus_home_spread": 1.5,
+        "opening_sportsbook": "Bovada / LowVig.ag",
+        "captured_at": "2026-12-29T04:38:12.123896+00:00"
       }
     }
   },
-  "last_updated": "2026-12-28T23:18:34.747069+00:00"
+  "last_updated": "2026-12-29T04:38:12.123896+00:00"
 }

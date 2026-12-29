@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 966.59,
-    "available_cash": 966.59,
-    "in_play_equity": 0.0,
+    "available_cash": 924.44,
+    "in_play_equity": 42.15,
     "total_profit_loss": -33.41,
     "roi_percent": -3.34,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.7,
     "clv_beat_rate_percent": 20.0,
     "current_drawdown_percent": 0.11,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 4.36,
     "average_clv_points": -0.98,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -30,7 +30,298 @@
     "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20261229_043823_sac",
+      "game_id": "c8bd3a929fd86a39fe412323fdc811af",
+      "date_placed": "2026-12-29 04:38:23",
+      "matchup": "Philadelphia 76ers @ Sacramento Kings",
+      "selection": "Sacramento Kings",
+      "line": 8.5,
+      "odds": -110,
+      "sportsbook": "MyBookie.ag",
+      "stake": 18.75,
+      "units": 1.94,
+      "potential_profit": 17.05,
+      "quarter_kelly_pct": 1.94,
+      "bet_bankroll_pct": 1.94,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 2.4,
+      "edge_points": 6.1,
+      "cover_prob_pct": 56.1,
+      "ev_pct": 7.06,
+      "se_pred": 15.95,
+      "se_mean": 0.81,
+      "pi_80": [
+        -22.5,
+        15.8
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 82,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic's adjusted model confirms a solid +6.1 point edge and 56.1% P(Cover) backed by a healthy Sacramento rest advantage, while the Scout verifies zero adverse steam or fatigue. With no structural rules violated and positive EV intact, the 1-unit wager is approved.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2993,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": -2.0,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Joel Embiid",
+              "team": "Philadelphia 76ers",
+              "est_swing_if_out": 0.0
+            },
+            {
+              "player": "LeBron James",
+              "team": "Philadelphia 76ers",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Sacramento's injuries to Keegan Murray and Ben Simmons are already baked into their trailing metrics (missed 5/5). Philadelphia has new uncertainty with Joel Embiid and LeBron James listed as Day-To-Day, resulting in a moderate probabilistic point haircut for the 76ers.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": -2.0,
+          "raw_net_home_delta": 2.0,
+          "applied_home_delta": 1.0,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.95,
+          "se_pred_after": 15.95,
+          "edge_before": 5.1,
+          "edge_after": 6.1,
+          "cover_prob_before": 55.4,
+          "cover_prob_after": 56.1,
+          "ev_before": 5.81,
+          "ev_after": 7.06,
+          "quarter_kelly_after": 1.94,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The market has held steady at +8.5 with minimal cross-book variance, showing no sharp steam against our side. Sacramento enters with a rest advantage of two days and no schedule fatigue risks, supporting a clean pass through the scout audit.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 82,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic's adjusted model confirms a solid +6.1 point edge and 56.1% P(Cover) backed by a healthy Sacramento rest advantage, while the Scout verifies zero adverse steam or fatigue. With no structural rules violated and positive EV intact, the 1-unit wager is approved.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261229_043833_mem",
+      "game_id": "0fbfb5212bfa372cab98c23f8177d015",
+      "date_placed": "2026-12-29 04:38:33",
+      "matchup": "San Antonio Spurs @ Memphis Grizzlies",
+      "selection": "Memphis Grizzlies",
+      "line": 5.5,
+      "odds": -106,
+      "sportsbook": "LowVig.ag",
+      "stake": 16.63,
+      "units": 1.72,
+      "potential_profit": 15.69,
+      "quarter_kelly_pct": 1.72,
+      "bet_bankroll_pct": 1.72,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 0.7,
+      "edge_points": 4.8,
+      "cover_prob_pct": 54.8,
+      "ev_pct": 6.48,
+      "se_pred": 15.95,
+      "se_mean": 0.68,
+      "pi_80": [
+        -20.8,
+        17.5
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic notes stable Memphis personnel despite San Antonio's Wembanyama uncertainty, while the Scout confirms a clean line with zero adverse steam against the home underdog. With an adjusted 54.8% probability of covering and a solid +6.48% EV, the quantitative edge easily clears the threshold for a 1-unit play.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 9851,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": -2.0,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Victor Wembanyama",
+              "team": "San Antonio Spurs",
+              "est_swing_if_out": 6.5
+            }
+          ],
+          "summary": "Memphis has no fresh unpriced injuries, with Tyreke Jerome and others already missing 5/5 recent games. San Antonio's MVP frontrunner Victor Wembanyama is Day-To-Day, creating uncertainty while Fox and Johnson's extended absences are fully baked into trailing metrics.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": -2.0,
+          "raw_net_home_delta": 2.0,
+          "applied_home_delta": 1.0,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.95,
+          "se_pred_after": 15.95,
+          "edge_before": 3.8,
+          "edge_after": 4.8,
+          "cover_prob_before": 54.1,
+          "cover_prob_after": 54.8,
+          "ev_before": 5.14,
+          "ev_after": 6.48,
+          "quarter_kelly_after": 1.72,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "MEDIUM",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement shows no sharp steam against Memphis with zero line change from the morning open. Although the Grizzlies face a dense 3-in-4 schedule, standard 1-day rest parity and a solid +4.8 point edge keep the play clear of any mandatory veto.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic notes stable Memphis personnel despite San Antonio's Wembanyama uncertainty, while the Scout confirms a clean line with zero adverse steam against the home underdog. With an adjusted 54.8% probability of covering and a solid +6.48% EV, the quantitative edge easily clears the threshold for a 1-unit play.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261229_043855_orl",
+      "game_id": "e8c2d04da871e5407475648c46072552",
+      "date_placed": "2026-12-29 04:38:55",
+      "matchup": "Orlando Magic @ Charlotte Hornets",
+      "selection": "Orlando Magic",
+      "line": 1.5,
+      "odds": -115,
+      "sportsbook": "FanDuel",
+      "stake": 6.77,
+      "units": 0.7,
+      "potential_profit": 5.89,
+      "quarter_kelly_pct": 0.7,
+      "bet_bankroll_pct": 0.7,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 2.5,
+      "edge_points": 4.0,
+      "cover_prob_pct": 54.8,
+      "ev_pct": 2.44,
+      "se_pred": 15.94,
+      "se_mean": 0.55,
+      "pi_80": [
+        -19.9,
+        18.4
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.1-flash-lite",
+      "gemini_reasoning": "The adjusted +4.0 point edge provides a sufficient buffer against the identified fatigue and injury risks, comfortably clearing the 53.5% breakeven threshold. With the market moving in our favor and no structural rules violated, the positive EV justifies a 1-unit position.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 6362,
+        "medic": {
+          "home_delta_pts": -3.5,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Naz Reid",
+              "team": "Charlotte Hornets",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Orlando's key absences (Franz Wagner, Paolo Banchero, Goga Bitadze) have missed 4 to 5 of their last games and are fully baked into the trailing model. Charlotte is missing Coby White (missed 2/5 recent, contributing to the home unpriced penalty) while awaiting the return of Naz Reid.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": -3.5,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": -3.5,
+          "applied_home_delta": -1.75,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.94,
+          "se_pred_after": 15.94,
+          "edge_before": 2.3,
+          "edge_after": 4.0,
+          "cover_prob_before": 53.2,
+          "cover_prob_after": 54.8,
+          "ev_before": -0.54,
+          "ev_after": 2.44,
+          "quarter_kelly_after": 0.7,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 1.5,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "MEDIUM",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The market has moved slightly in favor of Orlando (+1 to +0.5), aligning with our pick rather than showing sharp counter-steam. Although Orlando is playing their third game in four nights, the rest advantage is even and the model's +4.0 pt edge easily clears situational thresholds without triggering any hard veto rules.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The adjusted +4.0 point edge provides a sufficient buffer against the identified fatigue and injury risks, comfortably clearing the 53.5% breakeven threshold. With the market moving in our favor and no structural rules violated, the positive EV justifies a 1-unit position.",
+          "model_used": "gemini-3.1-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261227_023203_bro",
@@ -4285,5 +4576,5 @@
       "note": "WON: Brooklyn Nets (Brooklyn Nets 106 - New York Knicks 115)"
     }
   ],
-  "last_updated": "2026-12-28T23:18:40.789982+00:00"
+  "last_updated": "2026-12-29T04:38:55.723211+00:00"
 }
