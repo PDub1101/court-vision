@@ -28,6 +28,7 @@ CODE_AND_UI_FILES = [
     "requirements.txt",
     "MULTI_AGENT_UPGRADE_PLAN.md",
     "MULTI_AGENT_WORKFLOW_REPORT.md",
+    "CourtVision_v3_Checkpoints.md",
     ".gitignore",
     ".nojekyll",
     ".github/workflows/daily_courtvision.yml",
