@@ -4,8 +4,10 @@ on:
   schedule:
     # 8:07 AM EST (13:07 UTC) - Morning Auto-Grader, Loss Post-Mortems & Opening Line Snapshots
     - cron: '7 13 * * *'
-    # 6:15 PM EST (23:15 UTC) - Pre-Tip Multi-Agent Audit (Medic -> Re-Score -> Scout -> Chair) & Staking
-    - cron: '15 23 * * *'
+    # 3:17 PM EST (20:17 UTC) - Early Pre-Tip Multi-Agent Run (buffer for GitHub cron lag before 7 PM ET tipoffs)
+    - cron: '17 20 * * *'
+    # 5:47 PM EST (22:47 UTC) - Late Pre-Tip / West Coast Multi-Agent Run (catches late injury news)
+    - cron: '47 22 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -45,12 +47,18 @@ jobs:
         id: mode_step
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode || 'pretip' }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "7 13 * * *" ]; then
-            echo "mode=morning" >> "$GITHUB_OUTPUT"
+            MODE="${{ inputs.mode || 'pretip' }}"
+            echo "Dispatch override: mode=$MODE"
           else
-            echo "mode=pretip" >> "$GITHUB_OUTPUT"
+            UTC_HOUR=$((10#$(date -u +%H)))
+            if [ "$UTC_HOUR" -ge 11 ] && [ "$UTC_HOUR" -lt 18 ]; then
+              MODE="morning"
+            else
+              MODE="pretip"
+            fi
+            echo "Schedule UTC_HOUR=$UTC_HOUR -> resolved mode=$MODE"
           fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
       - name: Execute CourtVision Pipeline
         env:
