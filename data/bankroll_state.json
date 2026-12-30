@@ -148,18 +148,18 @@
       "risk_status": "NORMAL",
       "model_projected_spread": 8.5,
       "edge_points": 3.0,
-      "cover_prob_pct": 53.2,
-      "ev_pct": 3.39,
-      "se_pred": 14.95,
+      "cover_prob_pct": 54.0,
+      "ev_pct": 3.08,
+      "se_pred": 15.95,
       "se_mean": 0.69,
       "pi_80": [
-        -27.7,
+        -27.6,
         10.7
       ],
       "triggered_rule_id": "NONE",
-      "gemini_confidence": 75,
+      "gemini_confidence": 72,
       "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic confirmed that injury absences are fully priced in with low uncertainty, and The Scout noted no adverse steam despite Chicago's high fatigue on a back-to-back. With a solid adjusted P(Cover) of 53.2% yielding a +3.39% EV, the positive edge safely clears the threshold for a 1-unit wager.",
+      "gemini_reasoning": "The Medic confirmed that Chicago's minor injuries are manageable and already accounted for, while the Scout noted that the modest line movement against the Bulls falls short of a sharp steam trigger. With an adjusted 54.0% probability of covering and a positive EV of +3.08%, the quantitative edge remains robust enough to proceed under Quarter-Kelly sizing.",
       "agent_trace": {
         "stages_run": [
           "medic",
@@ -5049,5 +5049,5 @@
       "note": "Day Settlement: 4 bets (0W-4L, $-61.48)"
     }
   ],
-  "last_updated": "2026-12-30T13:30:40.482053+00:00"
+  "last_updated": "2026-12-30T20:11:42.909517+00:00"
 }

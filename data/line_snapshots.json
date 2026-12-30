@@ -412,8 +412,28 @@
         "opening_consensus_home_spread": 4.5,
         "opening_sportsbook": "LowVig.ag / FanDuel",
         "captured_at": "2026-12-30T03:29:35.271568+00:00"
+      },
+      "2067f17f6f4960ab53cebd83111bac60": {
+        "game_id": "2067f17f6f4960ab53cebd83111bac60",
+        "matchup": "Philadelphia 76ers @ Phoenix Suns",
+        "home_team": "Phoenix Suns",
+        "away_team": "Philadelphia 76ers",
+        "opening_home_spread": -3.5,
+        "opening_consensus_home_spread": -4.0,
+        "opening_sportsbook": "MyBookie.ag / FanDuel",
+        "captured_at": "2026-12-30T20:11:20.160098+00:00"
+      },
+      "9391e1cfef8d16e9f36568a37301f825": {
+        "game_id": "9391e1cfef8d16e9f36568a37301f825",
+        "matchup": "Houston Rockets @ Golden State Warriors",
+        "home_team": "Golden State Warriors",
+        "away_team": "Houston Rockets",
+        "opening_home_spread": 8.5,
+        "opening_consensus_home_spread": 8.5,
+        "opening_sportsbook": "MyBookie.ag / LowVig.ag",
+        "captured_at": "2026-12-30T20:11:20.160098+00:00"
       }
     }
   },
-  "last_updated": "2026-12-30T03:29:35.271568+00:00"
+  "last_updated": "2026-12-30T20:11:20.160098+00:00"
 }
