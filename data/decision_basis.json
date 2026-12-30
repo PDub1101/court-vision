@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -20.8,
-    "mad": 11.5,
-    "tracking_signal": -1.81,
+    "cfe": -13.6,
+    "mad": 11.76,
+    "tracking_signal": -1.16,
     "tracking_signal_limit": 3.75,
     "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 14.58,
-    "interval_coverage_50_pct": 43.6,
-    "interval_coverage_80_pct": 64.1,
-    "interval_coverage_95_pct": 84.6,
+    "out_of_sample_rmse": 14.82,
+    "interval_coverage_50_pct": 42.5,
+    "interval_coverage_80_pct": 63.7,
+    "interval_coverage_95_pct": 85.0,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1158,6 +1158,50 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "date": "2026-12-30",
+        "matchup": "San Antonio Spurs @ Memphis Grizzlies",
+        "predicted_home_margin": -0.7,
+        "observed_home_margin": -19,
+        "residual_e": -18.3,
+        "studentized_r": -1.15,
+        "se_pred": 15.95,
+        "se_mean": 0.68,
+        "captured_50": false,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "SHOOTING_VARIANCE",
+          "key_factor": "Memphis shot an ice-cold 35% from the field and 29% from three, resulting in a massive -18.3 residual against the model.",
+          "actionable_takeaway": "Accept the extreme shooting outlier as normal variance given clean pre-game metrics and neutral CLV.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 2868,
+          "errors": []
+        }
+      },
+      {
+        "date": "2026-12-30",
+        "matchup": "Orlando Magic @ Charlotte Hornets",
+        "predicted_home_margin": -2.5,
+        "observed_home_margin": 23,
+        "residual_e": 25.5,
+        "studentized_r": 1.6,
+        "se_pred": 15.94,
+        "se_mean": 0.55,
+        "captured_50": false,
+        "captured_80": false,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "SHOOTING_VARIANCE",
+          "key_factor": "Orlando suffered a catastrophic offensive collapse, shooting just 37% from the field and 13% from three-point range in a 23-point blowout loss.",
+          "actionable_takeaway": "Accept the loss as extreme shooting variance, as the pre-game model edge and neutral CLV indicate the process was sound.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 4251,
+          "errors": []
+        }
       }
     ]
   },
@@ -1193,5 +1237,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-28T02:49:35Z"
+  "last_updated": "2026-12-30T03:29:35Z"
 }

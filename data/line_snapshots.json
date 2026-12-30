@@ -371,7 +371,49 @@
         "opening_sportsbook": "Bovada / LowVig.ag",
         "captured_at": "2026-12-29T04:38:12.123896+00:00"
       }
+    },
+    "2026-12-31": {
+      "9a72878e17a23550f37b45ef493181a6": {
+        "game_id": "9a72878e17a23550f37b45ef493181a6",
+        "matchup": "New Orleans Pelicans @ Detroit Pistons",
+        "home_team": "Detroit Pistons",
+        "away_team": "New Orleans Pelicans",
+        "opening_home_spread": -9.5,
+        "opening_consensus_home_spread": -9.5,
+        "opening_sportsbook": "FanDuel / BetRivers",
+        "captured_at": "2026-12-30T03:29:35.271568+00:00"
+      },
+      "4e10de9a396f152d6bb6b718c7a30d2f": {
+        "game_id": "4e10de9a396f152d6bb6b718c7a30d2f",
+        "matchup": "Washington Wizards @ Toronto Raptors",
+        "home_team": "Toronto Raptors",
+        "away_team": "Washington Wizards",
+        "opening_home_spread": -8.0,
+        "opening_consensus_home_spread": -8.5,
+        "opening_sportsbook": "LowVig.ag / FanDuel",
+        "captured_at": "2026-12-30T03:29:35.271568+00:00"
+      },
+      "79a6bc9f88e9fe5c3bd2da5b741ff0b6": {
+        "game_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+        "matchup": "Boston Celtics @ Chicago Bulls",
+        "home_team": "Chicago Bulls",
+        "away_team": "Boston Celtics",
+        "opening_home_spread": 11.5,
+        "opening_consensus_home_spread": 11.5,
+        "opening_sportsbook": "DraftKings / FanDuel",
+        "captured_at": "2026-12-30T03:29:35.271568+00:00"
+      },
+      "3a1916abebfd93832e2e4509c09135a8": {
+        "game_id": "3a1916abebfd93832e2e4509c09135a8",
+        "matchup": "New York Knicks @ Utah Jazz",
+        "home_team": "Utah Jazz",
+        "away_team": "New York Knicks",
+        "opening_home_spread": 5.0,
+        "opening_consensus_home_spread": 4.5,
+        "opening_sportsbook": "LowVig.ag / FanDuel",
+        "captured_at": "2026-12-30T03:29:35.271568+00:00"
+      }
     }
   },
-  "last_updated": "2026-12-29T20:43:56.694223+00:00"
+  "last_updated": "2026-12-30T03:29:35.271568+00:00"
 }
