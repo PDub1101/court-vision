@@ -37,6 +37,21 @@ DATA_OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "data", "courtvision_
 DOCS_DATA_PATH = os.path.join(os.path.dirname(__file__), "docs", "courtvision_data.js")
 ROOT_DATA_PATH = os.path.join(os.path.dirname(__file__), "courtvision_data.js")
 MAX_DAILY_CANDIDATES = 8
+MAX_HOURS_BEFORE_TIPOFF = 8.0
+
+
+def hours_until_tipoff(commence_iso, now_utc=None):
+    """Returns hours until tipoff (negative if already started), or None if unparseable."""
+    if not commence_iso:
+        return None
+    now_dt = now_utc or datetime.now(timezone.utc)
+    try:
+        tipoff_dt = datetime.fromisoformat(str(commence_iso).replace("Z", "+00:00"))
+        if tipoff_dt.tzinfo is None:
+            tipoff_dt = tipoff_dt.replace(tzinfo=timezone.utc)
+        return (tipoff_dt - now_dt).total_seconds() / 3600.0
+    except Exception:
+        return None
 
 
 def export_web_payload(all_projections, evaluated_picks, mode="all"):
@@ -131,13 +146,29 @@ def run_pipeline(mode="all", dry_run=False):
     skipped_missing = sum(1 for p in all_projections if p.get("data_missing"))
     blocked_sanity = sum(1 for p in all_projections if p.get("edge_sanity_blocked"))
 
-    candidates = [p for p in all_projections if p.get("is_agent_candidate")]
-    candidates.sort(key=lambda x: float(x.get("edge_points", 0.0) or 0.0), reverse=True)
+    raw_candidates = [p for p in all_projections if p.get("is_agent_candidate")]
+    raw_candidates.sort(key=lambda x: float(x.get("edge_points", 0.0) or 0.0), reverse=True)
+
+    now_utc = datetime.now(timezone.utc)
+    candidates = []
+    deferred_early = 0
+    deferred_started = 0
+    for cand in raw_candidates:
+        hrs = hours_until_tipoff(cand.get("commence_time"), now_utc=now_utc)
+        if hrs is not None:
+            if hrs <= 0.0:
+                deferred_started += 1
+                continue
+            if hrs > MAX_HOURS_BEFORE_TIPOFF:
+                deferred_early += 1
+                continue
+        candidates.append(cand)
     candidates = candidates[:MAX_DAILY_CANDIDATES]
 
     print(
         f"Analyzed {len(all_projections)} matchups ({skipped_missing} missing data, {blocked_sanity} >{7.5}pt sanity). "
-        f"Raw quant edges={len(flagged_edges)} | Stage-0 multi-agent candidates ({CANDIDATE_PREFILTER_EDGE}-{MAX_AGENT_AUDIT_EDGE} pts)={len(candidates)}."
+        f"Raw quant edges={len(flagged_edges)} | Stage-0 multi-agent candidates ({CANDIDATE_PREFILTER_EDGE}-{MAX_AGENT_AUDIT_EDGE} pts)={len(candidates)} "
+        f"(deferred: {deferred_early} >{MAX_HOURS_BEFORE_TIPOFF:.0f}h away, {deferred_started} already started)."
     )
 
     # Step 4: Pre-Tip Multi-Agent Funnel (skipped in morning mode)
