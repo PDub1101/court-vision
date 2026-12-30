@@ -18,6 +18,7 @@ MIN_STAKE_DOLLARS = 5.0
 MAX_IN_PLAY_EXPOSURE_PCT = 0.10  # 10.0% max simultaneous in-play exposure
 DRAWDOWN_THROTTLE_PCT = 15.0     # Halve bet sizing once drawdown >= 15%
 DRAWDOWN_HALT_PCT = 25.0         # Halt new wagers once drawdown >= 25%
+MAX_HOURS_BEFORE_TIPOFF = 8.0    # Never bet overnight openers >8h before tipoff
 
 
 def compute_drawdown_telemetry(state):
@@ -215,13 +216,22 @@ def place_simulated_wager(candidate, veto_verdict):
                 print(f"[Bankroll] Active bet already exists for {game_id} on {active['selection']}; skipping opposite side.")
             return active
 
-    # Guard against past-posting games that have already tipped off
+    # Guard against past-posting started games AND overnight early betting (>8h before tipoff)
     commence_str = candidate.get("commence_time", "")
     if commence_str:
         try:
             tipoff_dt = datetime.fromisoformat(commence_str.replace("Z", "+00:00"))
-            if datetime.now(timezone.utc) > tipoff_dt:
+            if tipoff_dt.tzinfo is None:
+                tipoff_dt = tipoff_dt.replace(tzinfo=timezone.utc)
+            hrs_to_tip = (tipoff_dt - datetime.now(timezone.utc)).total_seconds() / 3600.0
+            if hrs_to_tip <= 0.0:
                 print(f"[Bankroll] Skipping {candidate['recommended_side']} (tipoff {commence_str} already passed).")
+                return None
+            if hrs_to_tip > MAX_HOURS_BEFORE_TIPOFF:
+                print(
+                    f"[Bankroll] Skipping {candidate['recommended_side']} "
+                    f"(tipoff {commence_str} is {hrs_to_tip:.1f}h away > {MAX_HOURS_BEFORE_TIPOFF:.0f}h pre-tip window)."
+                )
                 return None
         except Exception:
             pass
