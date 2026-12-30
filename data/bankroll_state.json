@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 905.11,
-    "available_cash": 869.93,
-    "in_play_equity": 35.18,
+    "available_cash": 863.41,
+    "in_play_equity": 41.7,
     "total_profit_loss": -94.89,
     "roi_percent": -9.49,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.63,
     "clv_beat_rate_percent": 16.7,
     "current_drawdown_percent": 6.47,
-    "in_play_exposure_percent": 3.89,
+    "in_play_exposure_percent": 4.61,
     "average_clv_points": -0.94,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -304,6 +304,106 @@
           "confidence": 78,
           "triggered_rule_id": "NONE",
           "reasoning": "The Medic confirmed stable low-uncertainty injury impacts while the Scout verified favorable rest conditions and negligible market steam against the side. With an adjusted probability of covering at 53.9% yielding a +7.05% EV, the quantitative edge clears the threshold for a 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20261230_213100_chi",
+      "game_id": "espn_nba_401910222",
+      "date_placed": "2026-12-30 21:31:00",
+      "matchup": "Boston Celtics @ Chicago Bulls",
+      "selection": "Chicago Bulls",
+      "line": 12.5,
+      "odds": -110,
+      "sportsbook": "Draft Kings",
+      "stake": 6.52,
+      "units": 0.72,
+      "potential_profit": 5.93,
+      "quarter_kelly_pct": 0.72,
+      "bet_bankroll_pct": 0.72,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 8.8,
+      "edge_points": 3.7,
+      "cover_prob_pct": 53.7,
+      "ev_pct": 2.61,
+      "se_pred": 15.95,
+      "se_mean": 0.69,
+      "pi_80": [
+        -27.6,
+        10.7
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 72,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic's minor probabilistic haircut and the Scout's high fatigue warning on a back-to-back are already accounted for, leaving a viable adjusted edge. With an adjusted P(Cover) of 53.7% exceeding the 52.4% breakeven threshold and no hard rules violated, the 1-unit play is approved.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 16467,
+        "medic": {
+          "home_delta_pts": -0.5,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Nic Claxton",
+              "team": "Chicago Bulls",
+              "est_swing_if_out": 0.0
+            },
+            {
+              "player": "Zach Collins",
+              "team": "Chicago Bulls",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Jalen Smith and Devin Carter have missed recent games and are already priced into the model's trailing metrics. Nic Claxton and Zach Collins are listed as Day-To-Day for Chicago, prompting a minor probabilistic haircut.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": -0.5,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": -0.5,
+          "applied_home_delta": -0.25,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.95,
+          "se_pred_after": 15.95,
+          "edge_before": 4.0,
+          "edge_after": 3.7,
+          "cover_prob_before": 54.3,
+          "cover_prob_after": 53.7,
+          "ev_before": 3.59,
+          "ev_after": 2.61,
+          "quarter_kelly_after": 0.72,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "HIGH",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Chicago Bulls are on the second night of a back-to-back with zero days of rest, presenting a high fatigue risk despite holding a +12.5 spread. However, with no line movement against the pick and an edge within safe parameters, the play remains active.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 72,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic's minor probabilistic haircut and the Scout's high fatigue warning on a back-to-back are already accounted for, leaving a viable adjusted edge. With an adjusted P(Cover) of 53.7% exceeding the 52.4% breakeven threshold and no hard rules violated, the 1-unit play is approved.",
           "model_used": "gemini-3.5-flash-lite"
         }
       },
@@ -5049,5 +5149,5 @@
       "note": "Day Settlement: 4 bets (0W-4L, $-61.48)"
     }
   ],
-  "last_updated": "2026-12-30T20:11:42.909517+00:00"
+  "last_updated": "2026-12-30T21:31:13.870960+00:00"
 }
