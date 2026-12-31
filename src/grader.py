@@ -15,16 +15,27 @@ from src.bankroll_manager import load_bankroll_state, settle_bet
 def _candidate_game_dates(bet):
     """
     Returns acceptable UTC date strings (YYYY-MM-DD) for matching a bet's game.
-    Checks the bet's date_placed (and +1 day to handle evening EST games rolling past UTC midnight).
+    Checks commence_time (when stored) and date_placed with -1d/0d/+1d offsets
+    so UTC midnight rollovers or early-posted slates never strand an active bet.
     """
-    date_placed = (bet.get("date_placed") or "")[:10]
-    if not date_placed:
-        return []
-    try:
-        dt = datetime.strptime(date_placed, "%Y-%m-%d").date()
-        return [dt.strftime("%Y-%m-%d"), (dt + timedelta(days=1)).strftime("%Y-%m-%d")]
-    except ValueError:
-        return [date_placed]
+    ordered = []
+    seen = set()
+    for field in ("commence_time", "date_placed"):
+        raw = (bet.get(field) or "")[:10]
+        if not raw:
+            continue
+        try:
+            dt = datetime.strptime(raw, "%Y-%m-%d").date()
+            for offset in (0, 1, -1):
+                ds = (dt + timedelta(days=offset)).strftime("%Y-%m-%d")
+                if ds not in seen:
+                    seen.add(ds)
+                    ordered.append(ds)
+        except ValueError:
+            if raw not in seen:
+                seen.add(raw)
+                ordered.append(raw)
+    return ordered
 
 
 def _parse_espn_close_line(line_str):
