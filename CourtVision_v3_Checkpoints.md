@@ -30,6 +30,13 @@
   - Added an **8-hour pre-tip wagering window** (`MAX_HOURS_BEFORE_TIPOFF = 8.0` in `update_model.py` and `src/bankroll_manager.py`). Opening lines for games `> 8h` away are still saved into `data/line_snapshots.json`, but wagering waits until real pre-tip runs so **The Scout** sees real opening-to-pre-tip steam.
   - Switched `.github/workflows/daily_courtvision.yml` mode selection from cron-string matching to **actual UTC hour** (`11–17 UTC` = `morning`, otherwise `pretip`) and staggered pre-tip crons (`20:17` & `22:47 UTC`) to absorb GitHub Actions cron lag (~270 Odds API credits/month, still well inside the 500-credit free tier).
   - **All Active Lab strategy thresholds remained 100% frozen.**
+- **`2026-12-31` (Dual-Scheduler & Dedupe Hardening — Operational Fix Only):**
+  - Fixed cross-provider double-bet bug in `src/bankroll_manager.py`: added `_same_game_window()` matching `game_id` **or** normalized matchup within `±1` calendar day (catching Odds API hex ID vs ESPN `espn_nba_...` ID across UTC midnight) and stored `commence_time` on every new/synced bet.
+  - Added `residual_history` dedupe guard (`bet_id` and `(date, matchup)`) in `src/gemini_veto.py`, `±1` day snapshot lookup in `src/data_fetcher.py`, and expanded `-1d/0d/+1d` grader date window in `src/grader.py`.
+  - Added `concurrency: courtvision-pipeline` lock in `.github/workflows/daily_courtvision.yml` and `--mode auto` (UTC-hour based) default in `update_model.py`.
+  - Updated `master_daily_sync.py` so local failover skips re-running CourtVision whenever GitHub Actions already updated `< 3h` ago, pulls `data/line_snapshots.json`, invokes `--mode auto` if acting as failover, and mirrors `index.html`/`app.js` to the portfolio hub.
+  - **Known duplicate bet to note/exclude at Checkpoint 1:** `Boston Celtics @ Chicago Bulls` (`Chicago Bulls +12.5`, `2026-12-30 21:31:00`, `-$6.52`, placed by local ESPN fallback before this guard). Also note `decision_basis.json` `TS = -3.88` (`RETRAIN_ALERT`) was inflated by that duplicate residual and the pre-fix Kings blowout — leave Ridge weights frozen until Checkpoint 1/2 per the Golden Rule.
+  - **All Active Lab strategy thresholds remained 100% frozen.**
 
 ---
 
