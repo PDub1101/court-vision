@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -46.3,
-    "mad": 11.94,
-    "tracking_signal": -3.88,
+    "cfe": -48.1,
+    "mad": 11.82,
+    "tracking_signal": -4.07,
     "tracking_signal_limit": 3.75,
     "status": "RETRAIN_ALERT (Tracking Signal Exceeded)",
-    "out_of_sample_rmse": 15.15,
-    "interval_coverage_50_pct": 43.5,
-    "interval_coverage_80_pct": 64.7,
-    "interval_coverage_95_pct": 84.7,
+    "out_of_sample_rmse": 15.06,
+    "interval_coverage_50_pct": 44.2,
+    "interval_coverage_80_pct": 65.1,
+    "interval_coverage_95_pct": 84.9,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1312,6 +1312,20 @@
           "latency_ms": 3809,
           "errors": []
         }
+      },
+      {
+        "bet_id": "bet_20261230_033008_uta",
+        "date": "2026-12-31",
+        "matchup": "New York Knicks @ Utah Jazz",
+        "predicted_home_margin": -2.2,
+        "observed_home_margin": -4,
+        "residual_e": -1.8,
+        "studentized_r": -0.12,
+        "se_pred": 14.94,
+        "se_mean": 0.44,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
       }
     ]
   },
@@ -1347,5 +1361,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-31T04:45:30Z"
+  "last_updated": "2026-12-31T13:30:10Z"
 }
