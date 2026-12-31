@@ -40,6 +40,12 @@ MAX_DAILY_CANDIDATES = 8
 MAX_HOURS_BEFORE_TIPOFF = 8.0
 
 
+def resolve_auto_mode(now_utc=None):
+    """Resolves --mode auto from actual UTC clock hour (11-17 UTC = morning, else pretip)."""
+    dt_now = now_utc or datetime.now(timezone.utc)
+    return "morning" if 11 <= dt_now.hour < 18 else "pretip"
+
+
 def hours_until_tipoff(commence_iso, now_utc=None):
     """Returns hours until tipoff (negative if already started), or None if unparseable."""
     if not commence_iso:
@@ -113,10 +119,11 @@ def export_web_payload(all_projections, evaluated_picks, mode="all"):
     print(f"Successfully exported web payload to {DOCS_DATA_PATH}")
 
 
-def run_pipeline(mode="all", dry_run=False):
-    mode = (mode or "all").lower()
+def run_pipeline(mode="auto", dry_run=False):
+    raw_mode = (mode or "auto").lower()
+    mode = resolve_auto_mode() if raw_mode == "auto" else raw_mode
     print("=" * 72)
-    print(f" CourtVision Multi-Agent Pipeline | mode={mode} | dry_run={dry_run}")
+    print(f" CourtVision Multi-Agent Pipeline | mode={mode} (arg={raw_mode}) | dry_run={dry_run}")
     print("=" * 72)
 
     # Step 1: Grade pending overnight bets (+ Loss Post-Mortem Analyst on losses)
@@ -237,9 +244,9 @@ def main():
     parser = argparse.ArgumentParser(description="CourtVision NBA Multi-Agent Pipeline")
     parser.add_argument(
         "--mode",
-        choices=["morning", "pretip", "all"],
-        default="all",
-        help="Execution mode: morning (grade + snapshots), pretip (multi-agent + bets), or all",
+        choices=["auto", "morning", "pretip", "all"],
+        default="auto",
+        help="Execution mode: auto (UTC-hour based), morning (grade + snapshots), pretip (multi-agent + bets), or all",
     )
     parser.add_argument(
         "--dry-run",
