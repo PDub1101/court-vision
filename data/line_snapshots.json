@@ -470,6 +470,16 @@
         "opening_consensus_home_spread": 1.5,
         "opening_sportsbook": "LowVig.ag / BetRivers",
         "captured_at": "2026-12-31T01:07:17.606080+00:00"
+      },
+      "b7ccf8b2dade04b0ca055b43a1591b9b": {
+        "game_id": "b7ccf8b2dade04b0ca055b43a1591b9b",
+        "matchup": "Brooklyn Nets @ Sacramento Kings",
+        "home_team": "Sacramento Kings",
+        "away_team": "Brooklyn Nets",
+        "opening_home_spread": 4.5,
+        "opening_consensus_home_spread": 4.5,
+        "opening_sportsbook": "LowVig.ag / FanDuel",
+        "captured_at": "2026-12-31T03:05:05.783735+00:00"
       }
     },
     "2027-01-01": {
@@ -495,5 +505,5 @@
       }
     }
   },
-  "last_updated": "2026-12-31T01:07:17.606080+00:00"
+  "last_updated": "2026-12-31T03:05:05.783735+00:00"
 }
