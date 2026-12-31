@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -43.4,
-    "mad": 12.1,
-    "tracking_signal": -3.59,
+    "cfe": -46.3,
+    "mad": 11.94,
+    "tracking_signal": -3.88,
     "tracking_signal_limit": 3.75,
-    "status": "IN_CONTROL (Unbiased)",
-    "out_of_sample_rmse": 15.36,
-    "interval_coverage_50_pct": 41.5,
-    "interval_coverage_80_pct": 63.4,
-    "interval_coverage_95_pct": 84.1,
+    "status": "RETRAIN_ALERT (Tracking Signal Exceeded)",
+    "out_of_sample_rmse": 15.15,
+    "interval_coverage_50_pct": 43.5,
+    "interval_coverage_80_pct": 64.7,
+    "interval_coverage_95_pct": 84.7,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1246,6 +1246,72 @@
           "latency_ms": 8446,
           "errors": []
         }
+      },
+      {
+        "date": "2026-12-31",
+        "matchup": "Washington Wizards @ Toronto Raptors",
+        "predicted_home_margin": 3.2,
+        "observed_home_margin": 13,
+        "residual_e": 9.8,
+        "studentized_r": 0.61,
+        "se_pred": 15.96,
+        "se_mean": 0.9,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "MODEL_MISS",
+          "key_factor": "The Raptors dominated the glass with 44 rebounds to the Wizards' 29, leading to a double-digit loss despite positive CLV.",
+          "actionable_takeaway": "Re-evaluate rebounding differentials and second-chance points in the core rating model for bottom-tier defensive matchups.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 4422,
+          "errors": []
+        }
+      },
+      {
+        "date": "2026-12-31",
+        "matchup": "Boston Celtics @ Chicago Bulls",
+        "predicted_home_margin": -8.5,
+        "observed_home_margin": -15,
+        "residual_e": -6.5,
+        "studentized_r": -0.43,
+        "se_pred": 14.95,
+        "se_mean": 0.69,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "SHOOTING_VARIANCE",
+          "key_factor": "Chicago shot a miserable 35% from the field and 29% from beyond the arc, falling well short of expected offensive output.",
+          "actionable_takeaway": "Accept the cold shooting night since pre-game metrics and positive CLV (-1.0) validated the process.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 3782,
+          "errors": []
+        }
+      },
+      {
+        "date": "2026-12-31",
+        "matchup": "Boston Celtics @ Chicago Bulls",
+        "predicted_home_margin": -8.8,
+        "observed_home_margin": -15,
+        "residual_e": -6.2,
+        "studentized_r": -0.39,
+        "se_pred": 15.95,
+        "se_mean": 0.69,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "SHOOTING_VARIANCE",
+          "key_factor": "Chicago shot a miserable 35% from the field and 29% from three, falling well short of expected offensive efficiency.",
+          "actionable_takeaway": "Retain the current modeling rules as poor shooting splits rather than structural flaws drove the 15-point margin.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 3809,
+          "errors": []
+        }
       }
     ]
   },
@@ -1281,5 +1347,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2026-12-30T13:30:25Z"
+  "last_updated": "2026-12-31T04:45:30Z"
 }

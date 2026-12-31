@@ -1,29 +1,29 @@
 {
   "bankroll": {
     "starting_capital": 1000.0,
-    "current_balance": 905.11,
+    "current_balance": 880.2,
     "available_cash": 863.41,
-    "in_play_equity": 41.7,
-    "total_profit_loss": -94.89,
-    "roi_percent": -9.49,
+    "in_play_equity": 16.79,
+    "total_profit_loss": -119.8,
+    "roi_percent": -11.98,
     "currency": "USD",
     "drawdown_peak_reset_date": "2026-11-28"
   },
   "metrics": {
-    "total_bets": 83,
+    "total_bets": 86,
     "wins": 41,
-    "losses": 42,
+    "losses": 45,
     "pushes": 0,
-    "win_rate_percent": 49.4,
-    "current_streak": "L4",
+    "win_rate_percent": 47.7,
+    "current_streak": "L7",
     "longest_win_streak": 6,
-    "longest_loss_streak": 4,
-    "max_drawdown_percent": -27.64,
-    "average_edge_points": 6.63,
-    "clv_beat_rate_percent": 16.7,
-    "current_drawdown_percent": 6.47,
-    "in_play_exposure_percent": 4.61,
-    "average_clv_points": -0.94,
+    "longest_loss_streak": 7,
+    "max_drawdown_percent": -29.63,
+    "average_edge_points": 6.54,
+    "clv_beat_rate_percent": 21.4,
+    "current_drawdown_percent": 9.04,
+    "in_play_exposure_percent": 1.91,
+    "average_clv_points": -0.84,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
     "drawdown_throttle_floor": 822.55,
@@ -31,195 +31,6 @@
     "risk_status": "NORMAL"
   },
   "active_bets": [
-    {
-      "bet_id": "bet_20261230_032946_was",
-      "game_id": "4e10de9a396f152d6bb6b718c7a30d2f",
-      "date_placed": "2026-12-30 03:29:46",
-      "matchup": "Washington Wizards @ Toronto Raptors",
-      "selection": "Washington Wizards",
-      "line": 8.5,
-      "odds": -114,
-      "sportsbook": "FanDuel",
-      "stake": 9.9,
-      "units": 1.05,
-      "potential_profit": 8.68,
-      "quarter_kelly_pct": 1.05,
-      "bet_bankroll_pct": 1.05,
-      "risk_status": "NORMAL",
-      "model_projected_spread": -3.2,
-      "edge_points": 5.3,
-      "cover_prob_pct": 55.2,
-      "ev_pct": 3.68,
-      "se_pred": 15.96,
-      "se_mean": 0.9,
-      "pi_80": [
-        -15.6,
-        22.7
-      ],
-      "triggered_rule_id": "NONE",
-      "gemini_confidence": 72,
-      "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic and Scout confirm no hard rule violations while validating a positive adjusted EV of +3.68% and a 55.2% cover probability. Furthermore, favorable line movement and a significant rest advantage for the Wizards outweigh the moderate rotation uncertainty.",
-      "agent_trace": {
-        "stages_run": [
-          "medic",
-          "python_rescore",
-          "scout",
-          "chair"
-        ],
-        "short_circuited_at": null,
-        "total_calls": 3,
-        "total_latency_ms": 2817,
-        "medic": {
-          "home_delta_pts": -2.0,
-          "away_delta_pts": -1.5,
-          "uncertainty_level": "MEDIUM",
-          "medic_veto": false,
-          "key_questionable": [
-            {
-              "player": "Kyshawn George",
-              "team": "Washington Wizards",
-              "est_swing_if_out": 2.0
-            },
-            {
-              "player": "Immanuel Quickley",
-              "team": "Toronto Raptors",
-              "est_swing_if_out": 2.5
-            }
-          ],
-          "summary": "Long-term absences for both teams like Porzingis, Moody, Barnes, and Leonard are already priced into trailing metrics. Fresh uncertainty surrounds questionable contributors Kyshawn George and Immanuel Quickley, introducing moderate rotation risk for both sides.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "rescore": {
-          "damping": 0.5,
-          "home_delta_clamped": -2.0,
-          "away_delta_clamped": -1.5,
-          "raw_net_home_delta": -0.5,
-          "applied_home_delta": -0.25,
-          "uncertainty_level": "MEDIUM",
-          "se_pred_before": 14.96,
-          "se_pred_after": 15.96,
-          "edge_before": 5.0,
-          "edge_after": 5.3,
-          "cover_prob_before": 55.3,
-          "cover_prob_after": 55.2,
-          "ev_before": 3.74,
-          "ev_after": 3.68,
-          "quarter_kelly_after": 1.05,
-          "passes_gate": true,
-          "gate_reasons": []
-        },
-        "scout": {
-          "steam_against_pick": false,
-          "pick_line_move_pts": 0.5,
-          "has_opening_snapshot": true,
-          "fatigue_risk": "LOW",
-          "triggered_rule_ids": [
-            "NONE"
-          ],
-          "scout_veto": false,
-          "summary": "Market movement shows a slight favorable tick toward the Wizards (+0.5 pts) with minimal cross-book divergence. Furthermore, Washington holds a significant rest advantage (+2 days) and shows no schedule fatigue.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "chair": {
-          "verdict": "BET",
-          "confidence": 72,
-          "triggered_rule_id": "NONE",
-          "reasoning": "The Medic and Scout confirm no hard rule violations while validating a positive adjusted EV of +3.68% and a 55.2% cover probability. Furthermore, favorable line movement and a significant rest advantage for the Wizards outweigh the moderate rotation uncertainty.",
-          "model_used": "gemini-3.5-flash-lite"
-        }
-      },
-      "status": "PENDING"
-    },
-    {
-      "bet_id": "bet_20261230_032951_chi",
-      "game_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
-      "date_placed": "2026-12-30 03:29:51",
-      "matchup": "Boston Celtics @ Chicago Bulls",
-      "selection": "Chicago Bulls",
-      "line": 11.5,
-      "odds": -106,
-      "sportsbook": "DraftKings",
-      "stake": 8.49,
-      "units": 0.9,
-      "potential_profit": 8.01,
-      "quarter_kelly_pct": 0.9,
-      "bet_bankroll_pct": 0.9,
-      "risk_status": "NORMAL",
-      "model_projected_spread": 8.5,
-      "edge_points": 3.0,
-      "cover_prob_pct": 55.7,
-      "ev_pct": 6.23,
-      "se_pred": 14.95,
-      "se_mean": 0.69,
-      "pi_80": [
-        -27.6,
-        10.7
-      ],
-      "triggered_rule_id": "NONE",
-      "gemini_confidence": 72,
-      "gemini_model": "gemini-3.5-flash-lite",
-      "gemini_reasoning": "The Medic confirms clean injury accounting with zero unpriced impact, while The Scout acknowledges high fatigue and steam against the Bulls but notes the +4.5 pt edge remains intact. With an adjusted 55.7% P(Cover) and positive EV, the play proceeds as no hard structural rules were breached.",
-      "agent_trace": {
-        "stages_run": [
-          "medic",
-          "python_rescore",
-          "scout",
-          "chair"
-        ],
-        "short_circuited_at": null,
-        "total_calls": 3,
-        "total_latency_ms": 2645,
-        "medic": {
-          "home_delta_pts": 0.0,
-          "away_delta_pts": 0.0,
-          "uncertainty_level": "LOW",
-          "medic_veto": false,
-          "key_questionable": [],
-          "summary": "Chicago's Jalen Smith has missed 4 of the last 5 games and is already baked into the trailing model. Boston's Devin Carter has missed 5 straight, making his absence fully priced in as well.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "rescore": {
-          "damping": 0.5,
-          "home_delta_clamped": 0.0,
-          "away_delta_clamped": 0.0,
-          "raw_net_home_delta": 0.0,
-          "applied_home_delta": 0.0,
-          "uncertainty_level": "LOW",
-          "se_pred_before": 14.95,
-          "se_pred_after": 14.95,
-          "edge_before": 3.0,
-          "edge_after": 3.0,
-          "cover_prob_before": 53.2,
-          "cover_prob_after": 53.2,
-          "ev_before": 3.39,
-          "ev_after": 3.39,
-          "quarter_kelly_after": 0.9,
-          "passes_gate": true,
-          "gate_reasons": []
-        },
-        "scout": {
-          "steam_against_pick": false,
-          "pick_line_move_pts": 0.0,
-          "has_opening_snapshot": true,
-          "fatigue_risk": "HIGH",
-          "triggered_rule_ids": [
-            "NONE"
-          ],
-          "scout_veto": false,
-          "summary": "The line has remained stable at +11.5 with zero sharp movement against the Bulls, though Chicago plays on zero days of rest in a back-to-back situation. Despite the high fatigue risk, the +3.0 pt edge is retained as no active structural rule violations were triggered.",
-          "model_used": "gemini-3.5-flash-lite"
-        },
-        "chair": {
-          "verdict": "BET",
-          "confidence": 75,
-          "triggered_rule_id": "NONE",
-          "reasoning": "The Medic confirmed that injury absences are fully priced in with low uncertainty, and The Scout noted no adverse steam despite Chicago's high fatigue on a back-to-back. With a solid adjusted P(Cover) of 53.2% yielding a +3.39% EV, the positive edge safely clears the threshold for a 1-unit wager.",
-          "model_used": "gemini-3.5-flash-lite"
-        }
-      },
-      "status": "PENDING"
-    },
     {
       "bet_id": "bet_20261230_033008_uta",
       "game_id": "3a1916abebfd93832e2e4509c09135a8",
@@ -308,7 +119,9 @@
         }
       },
       "status": "PENDING"
-    },
+    }
+  ],
+  "settled_bets": [
     {
       "bet_id": "bet_20261230_213100_chi",
       "game_id": "espn_nba_401910222",
@@ -407,10 +220,227 @@
           "model_used": "gemini-3.5-flash-lite"
         }
       },
-      "status": "PENDING"
-    }
-  ],
-  "settled_bets": [
+      "status": "SETTLED",
+      "closing_line": 12.5,
+      "clv_points": 0.0,
+      "beat_clv": null,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Boston Celtics 115 - Chicago Bulls 100",
+      "cover_margin": -2.5,
+      "net_pnl": -6.52,
+      "bankroll_after": 880.2,
+      "settled_at": "2026-12-31 04:45:26"
+    },
+    {
+      "bet_id": "bet_20261230_032951_chi",
+      "game_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+      "date_placed": "2026-12-30 03:29:51",
+      "matchup": "Boston Celtics @ Chicago Bulls",
+      "selection": "Chicago Bulls",
+      "line": 11.5,
+      "odds": -106,
+      "sportsbook": "DraftKings",
+      "stake": 8.49,
+      "units": 0.9,
+      "potential_profit": 8.01,
+      "quarter_kelly_pct": 0.9,
+      "bet_bankroll_pct": 0.9,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 8.5,
+      "edge_points": 3.0,
+      "cover_prob_pct": 55.7,
+      "ev_pct": 6.23,
+      "se_pred": 14.95,
+      "se_mean": 0.69,
+      "pi_80": [
+        -27.6,
+        10.7
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 72,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirms clean injury accounting with zero unpriced impact, while The Scout acknowledges high fatigue and steam against the Bulls but notes the +4.5 pt edge remains intact. With an adjusted 55.7% P(Cover) and positive EV, the play proceeds as no hard structural rules were breached.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2645,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "Chicago's Jalen Smith has missed 4 of the last 5 games and is already baked into the trailing model. Boston's Devin Carter has missed 5 straight, making his absence fully priced in as well.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.95,
+          "se_pred_after": 14.95,
+          "edge_before": 3.0,
+          "edge_after": 3.0,
+          "cover_prob_before": 53.2,
+          "cover_prob_after": 53.2,
+          "ev_before": 3.39,
+          "ev_after": 3.39,
+          "quarter_kelly_after": 0.9,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "HIGH",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The line has remained stable at +11.5 with zero sharp movement against the Bulls, though Chicago plays on zero days of rest in a back-to-back situation. Despite the high fatigue risk, the +3.0 pt edge is retained as no active structural rule violations were triggered.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 75,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed that injury absences are fully priced in with low uncertainty, and The Scout noted no adverse steam despite Chicago's high fatigue on a back-to-back. With a solid adjusted P(Cover) of 53.2% yielding a +3.39% EV, the positive edge safely clears the threshold for a 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "SETTLED",
+      "closing_line": 12.5,
+      "clv_points": -1.0,
+      "beat_clv": false,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Boston Celtics 115 - Chicago Bulls 100",
+      "cover_margin": -3.5,
+      "net_pnl": -8.49,
+      "bankroll_after": 886.72,
+      "settled_at": "2026-12-31 04:45:22"
+    },
+    {
+      "bet_id": "bet_20261230_032946_was",
+      "game_id": "4e10de9a396f152d6bb6b718c7a30d2f",
+      "date_placed": "2026-12-30 03:29:46",
+      "matchup": "Washington Wizards @ Toronto Raptors",
+      "selection": "Washington Wizards",
+      "line": 8.5,
+      "odds": -114,
+      "sportsbook": "FanDuel",
+      "stake": 9.9,
+      "units": 1.05,
+      "potential_profit": 8.68,
+      "quarter_kelly_pct": 1.05,
+      "bet_bankroll_pct": 1.05,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -3.2,
+      "edge_points": 5.3,
+      "cover_prob_pct": 55.2,
+      "ev_pct": 3.68,
+      "se_pred": 15.96,
+      "se_mean": 0.9,
+      "pi_80": [
+        -15.6,
+        22.7
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 72,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic and Scout confirm no hard rule violations while validating a positive adjusted EV of +3.68% and a 55.2% cover probability. Furthermore, favorable line movement and a significant rest advantage for the Wizards outweigh the moderate rotation uncertainty.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2817,
+        "medic": {
+          "home_delta_pts": -2.0,
+          "away_delta_pts": -1.5,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Kyshawn George",
+              "team": "Washington Wizards",
+              "est_swing_if_out": 2.0
+            },
+            {
+              "player": "Immanuel Quickley",
+              "team": "Toronto Raptors",
+              "est_swing_if_out": 2.5
+            }
+          ],
+          "summary": "Long-term absences for both teams like Porzingis, Moody, Barnes, and Leonard are already priced into trailing metrics. Fresh uncertainty surrounds questionable contributors Kyshawn George and Immanuel Quickley, introducing moderate rotation risk for both sides.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": -2.0,
+          "away_delta_clamped": -1.5,
+          "raw_net_home_delta": -0.5,
+          "applied_home_delta": -0.25,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.96,
+          "se_pred_after": 15.96,
+          "edge_before": 5.0,
+          "edge_after": 5.3,
+          "cover_prob_before": 55.3,
+          "cover_prob_after": 55.2,
+          "ev_before": 3.74,
+          "ev_after": 3.68,
+          "quarter_kelly_after": 1.05,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": 0.5,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement shows a slight favorable tick toward the Wizards (+0.5 pts) with minimal cross-book divergence. Furthermore, Washington holds a significant rest advantage (+2 days) and shows no schedule fatigue.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 72,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic and Scout confirm no hard rule violations while validating a positive adjusted EV of +3.68% and a 55.2% cover probability. Furthermore, favorable line movement and a significant rest advantage for the Wizards outweigh the moderate rotation uncertainty.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "SETTLED",
+      "closing_line": 7.5,
+      "clv_points": 1.0,
+      "beat_clv": true,
+      "closing_provider": "Draft Kings",
+      "result": "LOST",
+      "final_score": "Washington Wizards 100 - Toronto Raptors 113",
+      "cover_margin": -4.5,
+      "net_pnl": -9.9,
+      "bankroll_after": 895.21,
+      "settled_at": "2026-12-31 04:45:13"
+    },
     {
       "bet_id": "bet_20261229_213052_bro",
       "game_id": "espn_nba_401910217",
@@ -5147,7 +5177,54 @@
         }
       ],
       "note": "Day Settlement: 4 bets (0W-4L, $-61.48)"
+    },
+    {
+      "date": "2026-12-31",
+      "balance": 880.2,
+      "pnl": -24.91,
+      "bets": [
+        {
+          "bet_id": "bet_20261230_032946_was",
+          "matchup": "Washington Wizards @ Toronto Raptors",
+          "selection": "Washington Wizards",
+          "line": 8.5,
+          "odds": -114,
+          "stake": 9.9,
+          "units": 1.05,
+          "result": "LOST",
+          "net_pnl": -9.9,
+          "final_score": "Washington Wizards 100 - Toronto Raptors 113",
+          "sportsbook": "FanDuel"
+        },
+        {
+          "bet_id": "bet_20261230_032951_chi",
+          "matchup": "Boston Celtics @ Chicago Bulls",
+          "selection": "Chicago Bulls",
+          "line": 11.5,
+          "odds": -106,
+          "stake": 8.49,
+          "units": 0.9,
+          "result": "LOST",
+          "net_pnl": -8.49,
+          "final_score": "Boston Celtics 115 - Chicago Bulls 100",
+          "sportsbook": "DraftKings"
+        },
+        {
+          "bet_id": "bet_20261230_213100_chi",
+          "matchup": "Boston Celtics @ Chicago Bulls",
+          "selection": "Chicago Bulls",
+          "line": 12.5,
+          "odds": -110,
+          "stake": 6.52,
+          "units": 0.72,
+          "result": "LOST",
+          "net_pnl": -6.52,
+          "final_score": "Boston Celtics 115 - Chicago Bulls 100",
+          "sportsbook": "Draft Kings"
+        }
+      ],
+      "note": "Day Settlement: 3 bets (0W-3L, $-24.91)"
     }
   ],
-  "last_updated": "2026-12-31T03:05:12.026282+00:00"
+  "last_updated": "2026-12-31T04:45:45.933868+00:00"
 }
