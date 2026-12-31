@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 896.82,
-    "available_cash": 896.82,
-    "in_play_equity": 0.0,
+    "available_cash": 884.26,
+    "in_play_equity": 12.56,
     "total_profit_loss": -103.18,
     "roi_percent": -10.32,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.49,
     "clv_beat_rate_percent": 20.0,
     "current_drawdown_percent": 7.32,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 1.4,
     "average_clv_points": -0.83,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -30,7 +30,104 @@
     "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20261231_202931_okl",
+      "game_id": "8d621fd7ab8d2863f8d1423ea8953741",
+      "commence_time": "2027-01-01T01:10:00Z",
+      "date_placed": "2026-12-31 20:29:31",
+      "matchup": "Miami Heat @ Oklahoma City Thunder",
+      "selection": "Oklahoma City Thunder",
+      "line": -1.5,
+      "odds": -118,
+      "sportsbook": "BetRivers",
+      "stake": 12.56,
+      "units": 1.4,
+      "potential_profit": 10.64,
+      "quarter_kelly_pct": 1.4,
+      "bet_bankroll_pct": 1.4,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -7.0,
+      "edge_points": 5.5,
+      "cover_prob_pct": 56.7,
+      "ev_pct": 4.74,
+      "se_pred": 14.95,
+      "se_mean": 0.7,
+      "pi_80": [
+        -12.4,
+        25.9
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 88,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic and The Scout confirm that OKC's injuries are fully baked into the model with no active structural rule violations or sharp steam against them. Backed by a strong post-Medic adjusted P(Cover) of 56.7% and a solid +4.74% EV, the -1.5 spread warrants a full 1-unit wager.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 2380,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": -0.5,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Tim Hardaway Jr.",
+              "team": "Miami Heat",
+              "est_swing_if_out": 0.5
+            }
+          ],
+          "summary": "Oklahoma City's major rotation absences (Mitchell, Jalen Williams, Holmgren, Wallace) have all missed 5/5 recent games and are fully baked into our trailing model. Miami's Tim Hardaway Jr. is day-to-day with an illness, introducing minimal unpriced downside if he sits.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": -0.5,
+          "raw_net_home_delta": 0.5,
+          "applied_home_delta": 0.25,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.95,
+          "se_pred_after": 14.95,
+          "edge_before": 5.3,
+          "edge_after": 5.5,
+          "cover_prob_before": 56.4,
+          "cover_prob_after": 56.7,
+          "ev_before": 4.2,
+          "ev_after": 4.74,
+          "quarter_kelly_after": 1.4,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -1.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "LOW",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "The 1.0-point reverse line movement does not meet the threshold for significant sharp steam, and both teams are on standard 1-day rest with no schedule fatigue. The +5.5 edge and health status remain favorable for the Oklahoma City Thunder pick.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 88,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic and The Scout confirm that OKC's injuries are fully baked into the model with no active structural rule violations or sharp steam against them. Backed by a strong post-Medic adjusted P(Cover) of 56.7% and a solid +4.74% EV, the -1.5 spread warrants a full 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261230_033008_uta",
@@ -5248,5 +5345,5 @@
       "note": "Day Settlement: 4 bets (1W-3L, $-8.29)"
     }
   ],
-  "last_updated": "2026-12-31T13:30:24.831116+00:00"
+  "last_updated": "2026-12-31T20:29:42.273421+00:00"
 }

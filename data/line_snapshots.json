@@ -502,8 +502,18 @@
         "opening_consensus_home_spread": -2.5,
         "opening_sportsbook": "BetRivers / LowVig.ag",
         "captured_at": "2026-12-31T01:07:17.606080+00:00"
+      },
+      "3d321437ea99e86cb237f71333fad8fc": {
+        "game_id": "3d321437ea99e86cb237f71333fad8fc",
+        "matchup": "New York Knicks @ Phoenix Suns",
+        "home_team": "Phoenix Suns",
+        "away_team": "New York Knicks",
+        "opening_home_spread": -1.5,
+        "opening_consensus_home_spread": -1.5,
+        "opening_sportsbook": "DraftKings / LowVig.ag",
+        "captured_at": "2026-12-31T20:29:22.107825+00:00"
       }
     }
   },
-  "last_updated": "2026-12-31T03:05:05.783735+00:00"
+  "last_updated": "2026-12-31T20:29:22.107825+00:00"
 }
