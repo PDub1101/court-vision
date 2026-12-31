@@ -156,9 +156,23 @@ def update_decision_basis_post_mortem(settled_bet, actual_home_margin, final_sco
     captured_80 = abs_e <= (1.2816 * se_pred)
     captured_95 = abs_e <= (1.9600 * se_pred)
 
+    entry_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entry_bet_id = settled_bet.get("bet_id", "")
+    entry_matchup = settled_bet.get("matchup", "")
+
+    # Dedupe guard: never double-count the same bet_id or same (date, matchup) residual in CFE/TS
+    for existing in history:
+        if entry_bet_id and existing.get("bet_id") == entry_bet_id:
+            print(f"[CourtVision Post-Mortem] Skipping duplicate residual for bet_id={entry_bet_id}.")
+            return
+        if existing.get("date") == entry_date and existing.get("matchup") == entry_matchup:
+            print(f"[CourtVision Post-Mortem] Skipping duplicate residual for {entry_matchup} ({entry_date}).")
+            return
+
     new_diag_entry = {
-        "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "matchup": settled_bet.get("matchup", ""),
+        "bet_id": entry_bet_id,
+        "date": entry_date,
+        "matchup": entry_matchup,
         "predicted_home_margin": pred_home_margin,
         "observed_home_margin": actual_home_margin,
         "residual_e": residual_e,
