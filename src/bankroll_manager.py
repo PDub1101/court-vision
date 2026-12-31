@@ -174,6 +174,54 @@ def calculate_potential_profit(stake, american_odds):
         return round(stake * (american_odds / 100.0), 2)
 
 
+def _normalize_matchup_str(matchup):
+    if not matchup or " @ " not in matchup:
+        return (matchup or "").strip()
+    away, home = matchup.split(" @ ", 1)
+    from src.data_fetcher import normalize_team_name
+    return f"{normalize_team_name(away)} @ {normalize_team_name(home)}"
+
+
+def _extract_date_obj(iso_str):
+    if not iso_str:
+        return None
+    try:
+        return datetime.fromisoformat(str(iso_str)[:10]).date()
+    except Exception:
+        return None
+
+
+def _same_game_window(existing_bet, game_id, cand_matchup, cand_commence_iso=""):
+    """
+    Returns True if existing_bet refers to the same NBA game — either matching game_id
+    or matching normalized matchup within +/- 1 calendar day across UTC/provider boundaries.
+    """
+    if existing_bet.get("game_id") == game_id:
+        return True
+
+    if _normalize_matchup_str(existing_bet.get("matchup", "")) != _normalize_matchup_str(cand_matchup):
+        return False
+
+    cand_dates = set()
+    cand_dt = _extract_date_obj(cand_commence_iso)
+    if cand_dt:
+        cand_dates.add(cand_dt)
+    else:
+        cand_dates.add(datetime.now(timezone.utc).date())
+
+    existing_dates = set()
+    for ds in (existing_bet.get("commence_time"), existing_bet.get("date_placed")):
+        d = _extract_date_obj(ds)
+        if d:
+            existing_dates.add(d)
+
+    for cd in cand_dates:
+        for ed in existing_dates:
+            if abs((ed - cd).days) <= 1:
+                return True
+    return False
+
+
 def place_simulated_wager(candidate, veto_verdict):
     """
     Places a paper bet if approved by the ISyE 4031 + Gemini veto engine.
@@ -181,24 +229,18 @@ def place_simulated_wager(candidate, veto_verdict):
     state = load_bankroll_state()
     isye = candidate.get("isye_4031", {})
 
-    # Check if game_id OR same (matchup, date) is already settled so we never re-bet a finished game
+    # Check if game_id OR same normalized matchup within +/- 1 day is already settled
     game_id = candidate["game_id"]
-    cand_matchup = f"{candidate['away_team']} @ {candidate['home_team']}"
-    cand_date = (candidate.get("commence_time") or datetime.now(timezone.utc).isoformat())[:10]
+    cand_matchup = _normalize_matchup_str(f"{candidate['away_team']} @ {candidate['home_team']}")
+    cand_commence = candidate.get("commence_time") or ""
     for settled in state.get("settled_bets", []):
-        if settled.get("game_id") == game_id or (
-            settled.get("matchup") == cand_matchup
-            and (settled.get("date_placed") or "")[:10] == cand_date
-        ):
-            print(f"[Bankroll] Skipping {candidate['recommended_side']} ({game_id} already settled).")
+        if _same_game_window(settled, game_id, cand_matchup, cand_commence):
+            print(f"[Bankroll] Skipping {candidate['recommended_side']} ({cand_matchup} / {game_id} already settled).")
             return None
 
-    # Check if an active bet already exists for this game_id or same matchup today
+    # Check if an active bet already exists for this game_id or same matchup within +/- 1 day
     for idx, active in enumerate(state.get("active_bets", [])):
-        if active["game_id"] == game_id or (
-            active.get("matchup") == cand_matchup
-            and (active.get("date_placed") or "")[:10] == cand_date
-        ):
+        if _same_game_window(active, game_id, cand_matchup, cand_commence):
             if active["selection"] == candidate["recommended_side"]:
                 # Enrich existing active bet with latest ISyE 4031 telemetry
                 active["cover_prob_pct"] = isye.get("cover_prob_pct", 60.5)
@@ -210,10 +252,12 @@ def place_simulated_wager(candidate, veto_verdict):
                 active["gemini_confidence"] = veto_verdict.get("confidence", active.get("gemini_confidence", 78))
                 active["gemini_model"] = veto_verdict.get("model_used", active.get("gemini_model", ""))
                 active["gemini_reasoning"] = veto_verdict.get("reasoning", active.get("gemini_reasoning", ""))
+                if not active.get("commence_time") and cand_commence:
+                    active["commence_time"] = cand_commence
                 save_bankroll_state(state)
                 print(f"[Bankroll] Synced ISyE 4031 telemetry for active bet on {candidate['recommended_side']}.")
             else:
-                print(f"[Bankroll] Active bet already exists for {game_id} on {active['selection']}; skipping opposite side.")
+                print(f"[Bankroll] Active bet already exists for {cand_matchup} ({game_id}) on {active['selection']}; skipping opposite side.")
             return active
 
     # Guard against past-posting started games AND overnight early betting (>8h before tipoff)
@@ -254,6 +298,7 @@ def place_simulated_wager(candidate, veto_verdict):
     new_bet = {
         "bet_id": f"bet_{now_utc.strftime('%Y%m%d_%H%M%S')}_{candidate['recommended_side'][:3].lower()}",
         "game_id": game_id,
+        "commence_time": cand_commence,
         "date_placed": now_utc.strftime("%Y-%m-%d %H:%M:%S"),
         "matchup": f"{candidate['away_team']} @ {candidate['home_team']}",
         "selection": candidate["recommended_side"],
