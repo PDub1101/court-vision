@@ -974,13 +974,29 @@ def compute_line_movement(game, edge_direction="NONE", snapshots_store=None):
     store = snapshots_store if snapshots_store is not None else load_line_snapshots()
     days = store.get("days", {})
     day_key = (game.get("commence_time") or datetime.now(timezone.utc).isoformat())[:10]
-    bucket = days.get(day_key, {})
 
     gid = str(game.get("game_id", ""))
     mkey = _snapshot_matchup_key(game.get("home_team", ""), game.get("away_team", ""))
-    snap = bucket.get(gid)
-    if snap is None:
-        snap = next((v for v in bucket.values() if v.get("matchup") == mkey), None)
+
+    # Search day_key, day_key - 1d, and day_key + 1d to handle UTC date boundary shifts
+    candidate_keys = [day_key]
+    try:
+        d_obj = datetime.strptime(day_key, "%Y-%m-%d").date()
+        candidate_keys.append((d_obj - timedelta(days=1)).strftime("%Y-%m-%d"))
+        candidate_keys.append((d_obj + timedelta(days=1)).strftime("%Y-%m-%d"))
+    except ValueError:
+        pass
+
+    snap = None
+    for dk in candidate_keys:
+        bucket = days.get(dk, {})
+        if not bucket:
+            continue
+        snap = bucket.get(gid)
+        if snap is None:
+            snap = next((v for v in bucket.values() if v.get("matchup") == mkey), None)
+        if snap is not None:
+            break
 
     curr_home = game.get("consensus_home_spread", game.get("vegas_home_spread", game.get("home_spread")))
     cross_range = float(game.get("cross_book_spread_range", 0.0) or 0.0)
