@@ -1,67 +1,5 @@
 {
   "days": {
-    "2026-12-26": {
-      "2b7218aa25cf98318a40e6f2469a5c5d": {
-        "game_id": "2b7218aa25cf98318a40e6f2469a5c5d",
-        "matchup": "Oklahoma City Thunder @ Minnesota Timberwolves",
-        "home_team": "Minnesota Timberwolves",
-        "away_team": "Oklahoma City Thunder",
-        "opening_home_spread": -4.0,
-        "opening_consensus_home_spread": -4.5,
-        "opening_sportsbook": "LowVig.ag / BetMGM",
-        "captured_at": "2026-12-25T22:26:53.523891+00:00"
-      },
-      "85a2379bc49135f2759709e55af0c4c6": {
-        "game_id": "85a2379bc49135f2759709e55af0c4c6",
-        "matchup": "Denver Nuggets @ Golden State Warriors",
-        "home_team": "Golden State Warriors",
-        "away_team": "Denver Nuggets",
-        "opening_home_spread": 4.5,
-        "opening_consensus_home_spread": 4.5,
-        "opening_sportsbook": "LowVig.ag / Bovada",
-        "captured_at": "2026-12-25T22:26:53.523891+00:00"
-      },
-      "de67d90d643a0a3e7b6c41da95a1a0a5": {
-        "game_id": "de67d90d643a0a3e7b6c41da95a1a0a5",
-        "matchup": "Portland Trail Blazers @ Washington Wizards",
-        "home_team": "Washington Wizards",
-        "away_team": "Portland Trail Blazers",
-        "opening_home_spread": 6.5,
-        "opening_consensus_home_spread": 5.5,
-        "opening_sportsbook": "FanDuel / Bovada",
-        "captured_at": "2026-12-26T02:56:46.067248+00:00"
-      },
-      "9309de3312832381732f0c61d63dbf50": {
-        "game_id": "9309de3312832381732f0c61d63dbf50",
-        "matchup": "Charlotte Hornets @ Atlanta Hawks",
-        "home_team": "Atlanta Hawks",
-        "away_team": "Charlotte Hornets",
-        "opening_home_spread": -4.5,
-        "opening_consensus_home_spread": -4.5,
-        "opening_sportsbook": "LowVig.ag",
-        "captured_at": "2026-12-26T02:56:46.067248+00:00"
-      },
-      "6d44f442ccd625d5aa74066003030039": {
-        "game_id": "6d44f442ccd625d5aa74066003030039",
-        "matchup": "Indiana Pacers @ Utah Jazz",
-        "home_team": "Utah Jazz",
-        "away_team": "Indiana Pacers",
-        "opening_home_spread": 3.0,
-        "opening_consensus_home_spread": 3.0,
-        "opening_sportsbook": "LowVig.ag / DraftKings",
-        "captured_at": "2026-12-26T02:56:46.067248+00:00"
-      },
-      "d9c0710852c86a326f1fc450fb4c25cd": {
-        "game_id": "d9c0710852c86a326f1fc450fb4c25cd",
-        "matchup": "New Orleans Pelicans @ Brooklyn Nets",
-        "home_team": "Brooklyn Nets",
-        "away_team": "New Orleans Pelicans",
-        "opening_home_spread": -2.0,
-        "opening_consensus_home_spread": -2.5,
-        "opening_sportsbook": "LowVig.ag / DraftKings",
-        "captured_at": "2026-12-26T02:56:46.067248+00:00"
-      }
-    },
     "2026-12-27": {
       "a6fc2e76df6f3a0287aa5dd686ed7adf": {
         "game_id": "a6fc2e76df6f3a0287aa5dd686ed7adf",
@@ -513,7 +451,29 @@
         "opening_sportsbook": "DraftKings / LowVig.ag",
         "captured_at": "2026-12-31T20:29:22.107825+00:00"
       }
+    },
+    "2027-01-02": {
+      "73848306120bddb1683f27c1ce84357a": {
+        "game_id": "73848306120bddb1683f27c1ce84357a",
+        "matchup": "Dallas Mavericks @ Houston Rockets",
+        "home_team": "Houston Rockets",
+        "away_team": "Dallas Mavericks",
+        "opening_home_spread": -15.5,
+        "opening_consensus_home_spread": -16.5,
+        "opening_sportsbook": "FanDuel / LowVig.ag",
+        "captured_at": "2027-01-01T01:27:54.181274+00:00"
+      },
+      "1ab2241c43e97bc22420e000a1521e9e": {
+        "game_id": "1ab2241c43e97bc22420e000a1521e9e",
+        "matchup": "Boston Celtics @ Utah Jazz",
+        "home_team": "Utah Jazz",
+        "away_team": "Boston Celtics",
+        "opening_home_spread": 7.5,
+        "opening_consensus_home_spread": 7.5,
+        "opening_sportsbook": "LowVig.ag / FanDuel",
+        "captured_at": "2027-01-01T01:27:54.181274+00:00"
+      }
     }
   },
-  "last_updated": "2026-12-31T20:29:22.107825+00:00"
+  "last_updated": "2027-01-01T01:27:54.181274+00:00"
 }
