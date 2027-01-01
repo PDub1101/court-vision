@@ -472,8 +472,18 @@
         "opening_consensus_home_spread": 7.5,
         "opening_sportsbook": "LowVig.ag / FanDuel",
         "captured_at": "2027-01-01T01:27:54.181274+00:00"
+      },
+      "8e77ce35933c6111ecd32e5cfd7bf93f": {
+        "game_id": "8e77ce35933c6111ecd32e5cfd7bf93f",
+        "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+        "home_team": "Milwaukee Bucks",
+        "away_team": "Philadelphia 76ers",
+        "opening_home_spread": 11.5,
+        "opening_consensus_home_spread": 11.5,
+        "opening_sportsbook": "LowVig.ag / FanDuel",
+        "captured_at": "2027-01-01T03:15:04.231745+00:00"
       }
     }
   },
-  "last_updated": "2027-01-01T01:27:54.181274+00:00"
+  "last_updated": "2027-01-01T03:15:04.231745+00:00"
 }
