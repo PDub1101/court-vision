@@ -450,6 +450,16 @@
         "opening_consensus_home_spread": -1.5,
         "opening_sportsbook": "DraftKings / LowVig.ag",
         "captured_at": "2026-12-31T20:29:22.107825+00:00"
+      },
+      "6aaf2faa33b42f9639075b084d480ddb": {
+        "game_id": "6aaf2faa33b42f9639075b084d480ddb",
+        "matchup": "San Antonio Spurs @ Washington Wizards",
+        "home_team": "Washington Wizards",
+        "away_team": "San Antonio Spurs",
+        "opening_home_spread": 12.0,
+        "opening_consensus_home_spread": 12.0,
+        "opening_sportsbook": "LowVig.ag / BetRivers",
+        "captured_at": "2027-01-01T20:48:22.085056+00:00"
       }
     },
     "2027-01-02": {
@@ -482,8 +492,28 @@
         "opening_consensus_home_spread": 11.5,
         "opening_sportsbook": "LowVig.ag / FanDuel",
         "captured_at": "2027-01-01T03:15:04.231745+00:00"
+      },
+      "fd7f1e2627194d4c3aac56e52b2313f2": {
+        "game_id": "fd7f1e2627194d4c3aac56e52b2313f2",
+        "matchup": "Orlando Magic @ Detroit Pistons",
+        "home_team": "Detroit Pistons",
+        "away_team": "Orlando Magic",
+        "opening_home_spread": -6.5,
+        "opening_consensus_home_spread": -6.5,
+        "opening_sportsbook": "LowVig.ag / MyBookie.ag",
+        "captured_at": "2027-01-01T20:48:22.085056+00:00"
+      },
+      "4bf3ad85e25b0ca7e0a5a6931312fc6c": {
+        "game_id": "4bf3ad85e25b0ca7e0a5a6931312fc6c",
+        "matchup": "LA Clippers @ Toronto Raptors",
+        "home_team": "Toronto Raptors",
+        "away_team": "LA Clippers",
+        "opening_home_spread": -9.5,
+        "opening_consensus_home_spread": -9.5,
+        "opening_sportsbook": "DraftKings / BetRivers",
+        "captured_at": "2027-01-01T20:48:22.085056+00:00"
       }
     }
   },
-  "last_updated": "2027-01-01T03:15:04.231745+00:00"
+  "last_updated": "2027-01-01T20:48:22.085056+00:00"
 }

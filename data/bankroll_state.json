@@ -2,8 +2,8 @@
   "bankroll": {
     "starting_capital": 1000.0,
     "current_balance": 907.46,
-    "available_cash": 907.46,
-    "in_play_equity": 0.0,
+    "available_cash": 874.79,
+    "in_play_equity": 32.67,
     "total_profit_loss": -92.54,
     "roi_percent": -9.25,
     "currency": "USD",
@@ -22,7 +22,7 @@
     "average_edge_points": 6.48,
     "clv_beat_rate_percent": 25.0,
     "current_drawdown_percent": 6.23,
-    "in_play_exposure_percent": 0.0,
+    "in_play_exposure_percent": 3.6,
     "average_clv_points": -0.77,
     "drawdown_peak_balance": 967.7,
     "drawdown_peak_reset_date": "2026-11-28",
@@ -30,7 +30,204 @@
     "drawdown_halt_floor": 725.78,
     "risk_status": "NORMAL"
   },
-  "active_bets": [],
+  "active_bets": [
+    {
+      "bet_id": "bet_20270101_204839_mil",
+      "game_id": "8e77ce35933c6111ecd32e5cfd7bf93f",
+      "commence_time": "2027-01-02T01:10:00Z",
+      "date_placed": "2027-01-01 20:48:39",
+      "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+      "selection": "Milwaukee Bucks",
+      "line": 12.5,
+      "odds": -110,
+      "sportsbook": "MyBookie.ag",
+      "stake": 18.15,
+      "units": 2.0,
+      "potential_profit": 16.5,
+      "quarter_kelly_pct": 2.67,
+      "bet_bankroll_pct": 2.0,
+      "risk_status": "NORMAL",
+      "model_projected_spread": 5.8,
+      "edge_points": 6.7,
+      "cover_prob_pct": 57.5,
+      "ev_pct": 9.7,
+      "se_pred": 15.94,
+      "se_mean": 0.57,
+      "pi_80": [
+        -25.1,
+        13.2
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic and The Scout confirm that despite medium fatigue and minor lineup uncertainties, the adjusted +9.70% EV and 57.5% P(Cover) comfortably survive structural checks. With an adjusted edge of +6.7 points safely under the 7.5-point adversity guard, the robust +12.5 home cushion warrants a 1-unit wager.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 6216,
+        "medic": {
+          "home_delta_pts": -2.0,
+          "away_delta_pts": -2.5,
+          "uncertainty_level": "MEDIUM",
+          "medic_veto": false,
+          "key_questionable": [
+            {
+              "player": "Ryan Rollins",
+              "team": "Milwaukee Bucks",
+              "est_swing_if_out": 0.0
+            },
+            {
+              "player": "VJ Edgecombe",
+              "team": "Philadelphia 76ers",
+              "est_swing_if_out": 0.0
+            },
+            {
+              "player": "Kentavious Caldwell-Pope",
+              "team": "Philadelphia 76ers",
+              "est_swing_if_out": 0.0
+            }
+          ],
+          "summary": "Milwaukee's long-term injuries (Jaquez, Turner, Kuzma) are fully priced into trailing metrics, while Ryan Rollins carries a questionable tag into the back-to-back. Philadelphia deals with fresh day-to-day uncertainty surrounding VJ Edgecombe and Kentavious Caldwell-Pope, whereas Hukporti's absence is already baked in.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": -2.0,
+          "away_delta_clamped": -2.5,
+          "raw_net_home_delta": 0.5,
+          "applied_home_delta": 0.25,
+          "uncertainty_level": "MEDIUM",
+          "se_pred_before": 14.94,
+          "se_pred_after": 15.94,
+          "edge_before": 6.5,
+          "edge_after": 6.7,
+          "cover_prob_before": 57.7,
+          "cover_prob_after": 57.5,
+          "ev_before": 10.19,
+          "ev_after": 9.7,
+          "quarter_kelly_after": 2.67,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -1.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "MEDIUM",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement on the Bucks has been minimal at just 1.0 point, remaining well below the 1.5-point steam threshold. Despite a tight 3-in-4 schedule context, no structural rules are violated and the +EV edge remains intact.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic and The Scout confirm that despite medium fatigue and minor lineup uncertainties, the adjusted +9.70% EV and 57.5% P(Cover) comfortably survive structural checks. With an adjusted edge of +6.7 points safely under the 7.5-point adversity guard, the robust +12.5 home cushion warrants a 1-unit wager.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    },
+    {
+      "bet_id": "bet_20270101_204848_orl",
+      "game_id": "fd7f1e2627194d4c3aac56e52b2313f2",
+      "commence_time": "2027-01-02T00:40:00Z",
+      "date_placed": "2027-01-01 20:48:48",
+      "matchup": "Orlando Magic @ Detroit Pistons",
+      "selection": "Orlando Magic",
+      "line": 7.0,
+      "odds": -110,
+      "sportsbook": "MyBookie.ag",
+      "stake": 14.52,
+      "units": 1.6,
+      "potential_profit": 13.2,
+      "quarter_kelly_pct": 1.6,
+      "bet_bankroll_pct": 1.6,
+      "risk_status": "NORMAL",
+      "model_projected_spread": -2.7,
+      "edge_points": 4.3,
+      "cover_prob_pct": 55.5,
+      "ev_pct": 5.83,
+      "se_pred": 14.94,
+      "se_mean": 0.65,
+      "pi_80": [
+        -16.5,
+        21.8
+      ],
+      "triggered_rule_id": "NONE",
+      "gemini_confidence": 78,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_reasoning": "The Medic confirmed zero unpriced injury risks and the Scout noted stagnant market movement against Orlando, leaving the robust +4.3 pt adjusted edge intact. With a healthy 55.5% calibrated probability of covering, the solid margin comfortably absorbs the moderate fatigue of a 3-in-4 schedule.",
+      "agent_trace": {
+        "stages_run": [
+          "medic",
+          "python_rescore",
+          "scout",
+          "chair"
+        ],
+        "short_circuited_at": null,
+        "total_calls": 3,
+        "total_latency_ms": 9643,
+        "medic": {
+          "home_delta_pts": 0.0,
+          "away_delta_pts": 0.0,
+          "uncertainty_level": "LOW",
+          "medic_veto": false,
+          "key_questionable": [],
+          "summary": "All currently listed injuries for both the Magic and Pistons have already missed 5 or more recent games, meaning their absences are fully priced into the trailing models. No brand-new or newly worsened rotation absences require adjustment.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "rescore": {
+          "damping": 0.5,
+          "home_delta_clamped": 0.0,
+          "away_delta_clamped": 0.0,
+          "raw_net_home_delta": 0.0,
+          "applied_home_delta": 0.0,
+          "uncertainty_level": "LOW",
+          "se_pred_before": 14.94,
+          "se_pred_after": 14.94,
+          "edge_before": 4.3,
+          "edge_after": 4.3,
+          "cover_prob_before": 55.5,
+          "cover_prob_after": 55.5,
+          "ev_before": 5.83,
+          "ev_after": 5.83,
+          "quarter_kelly_after": 1.6,
+          "passes_gate": true,
+          "gate_reasons": []
+        },
+        "scout": {
+          "steam_against_pick": false,
+          "pick_line_move_pts": -0.0,
+          "has_opening_snapshot": true,
+          "fatigue_risk": "MEDIUM",
+          "triggered_rule_ids": [
+            "NONE"
+          ],
+          "scout_veto": false,
+          "summary": "Market movement has remained completely stagnant at +6.5, showing no sharp steam against Orlando. While the Magic are playing their 3rd game in 4 nights, the +4.3 edge provides enough cushion to absorb the moderate fatigue risk without triggering an automatic veto.",
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        "chair": {
+          "verdict": "BET",
+          "confidence": 78,
+          "triggered_rule_id": "NONE",
+          "reasoning": "The Medic confirmed zero unpriced injury risks and the Scout noted stagnant market movement against Orlando, leaving the robust +4.3 pt adjusted edge intact. With a healthy 55.5% calibrated probability of covering, the solid margin comfortably absorbs the moderate fatigue of a 3-in-4 schedule.",
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      },
+      "status": "PENDING"
+    }
+  ],
   "settled_bets": [
     {
       "bet_id": "bet_20261231_202931_okl",
@@ -5375,5 +5572,5 @@
       "note": "WON: Oklahoma City Thunder (Miami Heat 109 - Oklahoma City Thunder 114)"
     }
   ],
-  "last_updated": "2027-01-01T13:30:23.584475+00:00"
+  "last_updated": "2027-01-01T20:48:56.604288+00:00"
 }
