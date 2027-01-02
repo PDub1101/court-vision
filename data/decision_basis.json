@@ -108,15 +108,15 @@
     "interval_coverage_95_pct": 94.9
   },
   "diagnostics": {
-    "cfe": -50.1,
-    "mad": 11.71,
-    "tracking_signal": -4.28,
+    "cfe": -44.0,
+    "mad": 11.65,
+    "tracking_signal": -3.78,
     "tracking_signal_limit": 3.75,
     "status": "RETRAIN_ALERT (Tracking Signal Exceeded)",
-    "out_of_sample_rmse": 14.98,
-    "interval_coverage_50_pct": 44.8,
-    "interval_coverage_80_pct": 65.5,
-    "interval_coverage_95_pct": 85.1,
+    "out_of_sample_rmse": 14.88,
+    "interval_coverage_50_pct": 44.9,
+    "interval_coverage_80_pct": 66.3,
+    "interval_coverage_95_pct": 85.4,
     "residual_history": [
       {
         "date": "2026-11-10",
@@ -1340,6 +1340,43 @@
         "captured_50": true,
         "captured_80": true,
         "captured_95": true
+      },
+      {
+        "bet_id": "bet_20270101_204839_mil",
+        "date": "2027-01-02",
+        "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+        "predicted_home_margin": -5.8,
+        "observed_home_margin": -12,
+        "residual_e": -6.2,
+        "studentized_r": -0.39,
+        "se_pred": 15.94,
+        "se_mean": 0.57,
+        "captured_50": true,
+        "captured_80": true,
+        "captured_95": true
+      },
+      {
+        "bet_id": "bet_20270101_204848_orl",
+        "date": "2027-01-02",
+        "matchup": "Orlando Magic @ Detroit Pistons",
+        "predicted_home_margin": 2.7,
+        "observed_home_margin": 15,
+        "residual_e": 12.3,
+        "studentized_r": 0.82,
+        "se_pred": 14.94,
+        "se_mean": 0.65,
+        "captured_50": false,
+        "captured_80": true,
+        "captured_95": true,
+        "loss_attribution": {
+          "primary_cause": "MODEL_MISS",
+          "key_factor": "Despite positive CLV of 0.5 pts, the model predicted a home margin of +2.7 while the Pistons won by 15.",
+          "actionable_takeaway": "Review team ratings and matchup interactions for Orlando, as the underlying power rankings significantly underestimated Detroit's offensive ceiling.",
+          "should_adjust_rules": false,
+          "model_used": "gemini-3.5-flash-lite",
+          "latency_ms": 3795,
+          "errors": []
+        }
       }
     ]
   },
@@ -1375,5 +1412,5 @@
       "parameter_delta": 0
     }
   ],
-  "last_updated": "2027-01-01T13:30:09Z"
+  "last_updated": "2027-01-02T13:30:17Z"
 }
